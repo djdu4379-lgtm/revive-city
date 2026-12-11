@@ -250,6 +250,12 @@
       border-color: rgba(245, 158, 11, 0.35);
     }
 
+    .btn-ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
     section {
       padding: 46px 0;
     }
@@ -400,10 +406,10 @@
       border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
-    .status-limited {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+    .status-closed {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
     .app-link-box {
@@ -431,7 +437,7 @@
 
     .code-gate {
       display: none;
-      max-width: 440px;
+      max-width: 420px;
       margin: 18px auto 0;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -442,16 +448,6 @@
 
     .code-gate.active {
       display: block;
-    }
-
-    .code-hint {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid var(--card-border);
-      font-size: 0.88rem;
-      color: var(--accent-strong);
     }
 
     .code-error {
@@ -675,63 +671,26 @@
       <div class="container">
         <div class="section-top">
           <h2 class="section-title">التقديمات</h2>
-          <p class="section-sub">اختر المسار المناسب وضع رابط التقديم لفتحه مباشرة</p>
+          <p class="section-sub">حالة التقديمات وروابطها المباشرة</p>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <div>
-              <span class="app-status status-open">التقديم مفتوح</span>
-              <h3>تقديم القطاعات</h3>
-              <p>التقديم على القطاعات المعتمدة داخل المدينة.</p>
-            </div>
-            <div class="app-link-box">
-              <input type="url" id="link-sectors" placeholder="https://..." />
-              <button type="button" class="btn btn-primary btn-sm" onclick="openAppLink('link-sectors')">فتح</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div>
-              <span class="app-status status-limited">حسب الشواغر</span>
-              <h3>تقديم الإدارة والمود</h3>
-              <p>مخصص للأعضاء الملتزمين بالقوانين.</p>
-            </div>
-            <div class="app-link-box">
-              <input type="url" id="link-staff" placeholder="https://..." />
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openAppLink('link-staff')">فتح</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div>
-              <span class="app-status status-open">التقديم مفتوح</span>
-              <h3>تقديم المشاريع</h3>
-              <p>تقديم أفكار المشاريع والكيانات.</p>
-            </div>
-            <div class="app-link-box">
-              <input type="url" id="link-projects" placeholder="https://..." />
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openAppLink('link-projects')">فتح</button>
-            </div>
-          </div>
-        </div>
+        <div id="appsGrid" class="grid-3"></div>
       </div>
     </section>
 
-    <!-- زر المود في آخر الصفحة + رمز الدخول -->
+    <!-- زر المود في آخر الصفحة + رمز الدخول المخفي -->
     <section id="modBottom" class="bottom-mod">
       <div class="container">
         <button type="button" id="modTriggerBtn" class="btn btn-primary">قائمة المود</button>
 
         <div id="codeGate" class="code-gate">
-          <strong>رمز الوصول لقائمة المود</strong>
-          <div class="code-hint">الرمز المطلوب: <strong>Sa654124</strong></div>
+          <strong>إدخال رمز المود</strong>
           <form id="codeForm" style="margin-top: 12px;">
             <div class="field">
-              <label for="modCodeInput">أدخل الرمز</label>
-              <input type="text" id="modCodeInput" placeholder="Sa654124" autocomplete="off" required />
+              <label for="modCodeInput">الرمز السري</label>
+              <input type="password" id="modCodeInput" placeholder="أدخل الرمز" autocomplete="off" required />
             </div>
             <div class="card-actions" style="margin-top: 12px;">
-              <button type="submit" class="btn btn-primary btn-sm">دخول القائمة</button>
+              <button type="submit" class="btn btn-primary btn-sm">دخول</button>
               <button type="button" id="cancelCodeBtn" class="btn btn-secondary btn-sm">إغلاق</button>
             </div>
             <div id="codeError" class="code-error"></div>
@@ -742,7 +701,7 @@
           <div class="mod-head">
             <div>
               <strong>قائمة المود المنظمة</strong>
-              <p class="section-sub">إضافة وتعديل وحذف الأونرات والقوانين بحفظ تلقائي</p>
+              <p class="section-sub">إدارة الأونرات، القوانين، وفتح/قفل التقديمات</p>
             </div>
             <button type="button" id="lockModBtn" class="btn btn-secondary btn-sm">إغلاق القائمة</button>
           </div>
@@ -750,24 +709,25 @@
           <div class="mod-tabs">
             <button type="button" class="mod-tab active" data-tab="owners">إدارة الأونرات</button>
             <button type="button" class="mod-tab" data-tab="rules">إدارة القوانين</button>
+            <button type="button" class="mod-tab" data-tab="apps">التقديمات</button>
           </div>
 
           <!-- إدارة الأونرات -->
           <div id="modOwnersSection" class="mod-section active">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>إضافة أو تعديل أونر</strong>
-              <button type="button" id="resetOwnersBtn" class="btn btn-warn btn-sm">استعادة الافتراضي</button>
+              <strong>الأونرات (شقى و saleh ثابتين)</strong>
+              <button type="button" id="resetOwnersBtn" class="btn btn-warn btn-sm">استعادة الأونرات الثابتة</button>
             </div>
 
             <form id="ownerForm" class="mod-form">
               <input type="hidden" id="editOwnerIndex" value="-1" />
               <div class="field">
                 <label for="ownerName">اسم الأونر</label>
-                <input type="text" id="ownerName" placeholder="مثال: أبو فهد" required />
+                <input type="text" id="ownerName" placeholder="اسم الأونر" required />
               </div>
               <div class="field">
                 <label for="ownerDesc">الوصف المختصر</label>
-                <input type="text" id="ownerDesc" placeholder="مثال: الإشراف العام على السيرفر" required />
+                <input type="text" id="ownerDesc" placeholder="وصف مختصر" required />
               </div>
               <div class="field" style="justify-content: flex-end;">
                 <div class="card-actions">
@@ -784,14 +744,14 @@
           <div id="modRulesSection" class="mod-section">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
               <strong>إضافة أو تعديل قانون</strong>
-              <button type="button" id="resetRulesBtn" class="btn btn-warn btn-sm">استعادة الافتراضي</button>
+              <button type="button" id="resetRulesBtn" class="btn btn-warn btn-sm">استعادة القوانين الافتراضية</button>
             </div>
 
             <form id="ruleForm" class="mod-form">
               <input type="hidden" id="editRuleIndex" value="-1" />
               <div class="field">
                 <label for="ruleTitle">عنوان القانون</label>
-                <input type="text" id="ruleTitle" placeholder="مثال: الالتزام بالواقعية" required />
+                <input type="text" id="ruleTitle" placeholder="عنوان القانون" required />
               </div>
               <div class="field">
                 <label for="ruleLevel">المستوى</label>
@@ -802,7 +762,7 @@
               </div>
               <div class="field">
                 <label for="ruleDesc">شرح القانون</label>
-                <input type="text" id="ruleDesc" placeholder="مثال: التصرف بواقعية أثناء السيناريوهات" required />
+                <input type="text" id="ruleDesc" placeholder="شرح القانون" required />
               </div>
               <div class="field" style="justify-content: flex-end;">
                 <div class="card-actions">
@@ -813,6 +773,15 @@
             </form>
 
             <div id="modRulesList" class="mod-list"></div>
+          </div>
+
+          <!-- فتح وقفل التقديمات -->
+          <div id="modAppsSection" class="mod-section">
+            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
+              <strong>فتح وقفل التقديمات</strong>
+              <button type="button" id="resetAppsBtn" class="btn btn-warn btn-sm">استعادة التقديمات</button>
+            </div>
+            <div id="modAppsList" class="mod-list"></div>
           </div>
         </div>
       </div>
@@ -826,14 +795,14 @@
   </footer>
 
   <script>
-    const MOD_CODE = "Sa654124";
-    const OWNERS_KEY = "revive_city_owners_v3";
-    const RULES_KEY = "revive_city_rules_v3";
+    const MOD_CODE = "Sa654123";
+    const OWNERS_KEY = "revive_city_owners_v4";
+    const RULES_KEY = "revive_city_rules_v4";
+    const APPS_KEY = "revive_city_apps_v4";
 
     const defaultOwners = [
-      { name: "أونر 1", desc: "الإشراف العام ومتابعة السيرفر." },
-      { name: "أونر 2", desc: "متابعة التشغيل اليومي والتنظيم." },
-      { name: "أونر 3", desc: "تنظيم المجتمع وتطبيق القوانين." }
+      { name: "شقى", desc: "أونر رفايف سيتي" },
+      { name: "saleh", desc: "أونر رفايف سيتي" }
     ];
 
     const defaultRules = [
@@ -859,14 +828,35 @@
       }
     ];
 
+    const defaultApps = [
+      {
+        title: "تقديم القطاعات",
+        desc: "التقديم على القطاعات المعتمدة داخل المدينة.",
+        open: true,
+        url: ""
+      },
+      {
+        title: "تقديم الإدارة والمود",
+        desc: "مخصص للأعضاء الملتزمين بالقوانين.",
+        open: true,
+        url: ""
+      },
+      {
+        title: "تقديم المشاريع",
+        desc: "تقديم أفكار المشاريع والكيانات.",
+        open: false,
+        url: ""
+      }
+    ];
+
     function loadList(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
-        if (!raw) return [...fallback];
+        if (!raw) return fallback.map((x) => ({ ...x }));
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...fallback];
+        return Array.isArray(parsed) && parsed.length ? parsed : fallback.map((x) => ({ ...x }));
       } catch (e) {
-        return [...fallback];
+        return fallback.map((x) => ({ ...x }));
       }
     }
 
@@ -876,6 +866,7 @@
 
     let owners = loadList(OWNERS_KEY, defaultOwners);
     let rules = loadList(RULES_KEY, defaultRules);
+    let apps = loadList(APPS_KEY, defaultApps);
 
     /* Drawer */
     const navDrawer = document.getElementById("navDrawer");
@@ -934,7 +925,7 @@
         modPanel.classList.add("active");
         codeForm.reset();
       } else {
-        codeError.textContent = "الرمز غير صحيح، الرمز هو: Sa654124";
+        codeError.textContent = "الرمز غير صحيح";
       }
     });
 
@@ -946,6 +937,7 @@
     const modTabs = document.querySelectorAll(".mod-tab");
     const modOwnersSection = document.getElementById("modOwnersSection");
     const modRulesSection = document.getElementById("modRulesSection");
+    const modAppsSection = document.getElementById("modAppsSection");
 
     modTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -953,12 +945,13 @@
         modTabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
         modOwnersSection.classList.toggle("active", target === "owners");
         modRulesSection.classList.toggle("active", target === "rules");
+        modAppsSection.classList.toggle("active", target === "apps");
       });
     });
 
     function escapeHtml(text) {
       const div = document.createElement("div");
-      div.textContent = text;
+      div.textContent = String(text ?? "");
       return div.innerHTML;
     }
 
@@ -1029,7 +1022,7 @@
     cancelOwnerEditBtn.addEventListener("click", resetOwnerForm);
 
     resetOwnersBtn.addEventListener("click", () => {
-      owners = [...defaultOwners];
+      owners = defaultOwners.map((x) => ({ ...x }));
       saveList(OWNERS_KEY, owners);
       resetOwnerForm();
       renderOwners();
@@ -1126,7 +1119,7 @@
     cancelRuleEditBtn.addEventListener("click", resetRuleForm);
 
     resetRulesBtn.addEventListener("click", () => {
-      rules = [...defaultRules];
+      rules = defaultRules.map((x) => ({ ...x }));
       saveList(RULES_KEY, rules);
       resetRuleForm();
       renderRules();
@@ -1150,22 +1143,115 @@
       renderRules();
     });
 
-    window.openAppLink = function(inputId) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      let url = input.value.trim();
+    /* Applications Open/Close & Links */
+    const appsGrid = document.getElementById("appsGrid");
+    const modAppsList = document.getElementById("modAppsList");
+    const resetAppsBtn = document.getElementById("resetAppsBtn");
+
+    function renderApps() {
+      appsGrid.innerHTML = apps.map((app, idx) => {
+        const statusClass = app.open ? "status-open" : "status-closed";
+        const statusText = app.open ? "التقديم مفتوح" : "التقديم مقفل";
+        return `
+          <div class="card">
+            <div>
+              <span class="app-status ${statusClass}">${statusText}</span>
+              <h3>${escapeHtml(app.title)}</h3>
+              <p>${escapeHtml(app.desc)}</p>
+            </div>
+            <div class="app-link-box">
+              <input
+                type="url"
+                id="app-url-${idx}"
+                value="${escapeHtml(app.url || "")}"
+                placeholder="https://..."
+                ${app.open ? "" : "disabled"}
+              />
+              <button
+                type="button"
+                class="btn ${app.open ? "btn-primary" : "btn-secondary"} btn-sm"
+                onclick="openApp(${idx})"
+                ${app.open ? "" : "disabled"}
+              >
+                ${app.open ? "فتح" : "مقفل"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      modAppsList.innerHTML = apps.map((app, idx) => `
+        <div class="mod-row">
+          <div class="mod-row-info">
+            <strong>${escapeHtml(app.title)} — ${app.open ? "مفتوح" : "مقفل"}</strong>
+            <span>${escapeHtml(app.url || "لا يوجد رابط محدد")}</span>
+          </div>
+          <div class="card-actions" style="flex: 1; justify-content: flex-end; min-width: 240px;">
+            <input
+              type="url"
+              id="mod-app-url-${idx}"
+              value="${escapeHtml(app.url || "")}"
+              placeholder="رابط التقديم https://..."
+              style="flex: 1; min-width: 150px; background: var(--bg-dark); border: 1px solid var(--card-border); color: var(--text-main); padding: 7px 10px; border-radius: 8px; font-size: 0.82rem;"
+            />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="saveAppUrl(${idx})">حفظ الرابط</button>
+            <button
+              type="button"
+              class="btn ${app.open ? "btn-danger" : "btn-ok"} btn-sm"
+              onclick="toggleAppOpen(${idx})"
+            >
+              ${app.open ? "قفل التقديم" : "فتح التقديم"}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.toggleAppOpen = function(index) {
+      if (!apps[index]) return;
+      apps[index].open = !apps[index].open;
+      saveList(APPS_KEY, apps);
+      renderApps();
+    };
+
+    window.saveAppUrl = function(index) {
+      const input = document.getElementById(`mod-app-url-${index}`);
+      if (!input || !apps[index]) return;
+      let val = input.value.trim();
+      if (val && !/^https?:\/\//i.test(val)) {
+        val = "https://" + val;
+      }
+      apps[index].url = val;
+      saveList(APPS_KEY, apps);
+      renderApps();
+    };
+
+    window.openApp = function(index) {
+      const app = apps[index];
+      if (!app || !app.open) return;
+      const input = document.getElementById(`app-url-${index}`);
+      let url = (input ? input.value.trim() : "") || (app.url || "").trim();
       if (!url) {
-        input.focus();
+        if (input) input.focus();
         return;
       }
       if (!/^https?:\/\//i.test(url)) {
         url = "https://" + url;
       }
+      app.url = url;
+      saveList(APPS_KEY, apps);
       window.open(url, "_blank", "noopener,noreferrer");
     };
 
+    resetAppsBtn.addEventListener("click", () => {
+      apps = defaultApps.map((x) => ({ ...x }));
+      saveList(APPS_KEY, apps);
+      renderApps();
+    });
+
     renderOwners();
     renderRules();
+    renderApps();
   </script>
 </body>
 </html>
