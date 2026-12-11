@@ -815,7 +815,7 @@
   <header>
     <div class="container nav">
       <div class="header-right-cluster">
-        <div id="topRightAvatarBox" class="top-right-avatar" title="أفاتار أعلى اليمين">RC</div>
+        <div id="topRightAvatarBox" class="top-right-avatar" title="أفاتار أعلى اليمين">RV</div>
         <a href="#main-menu" class="brand" id="headerHomeLink">
           <span class="status-dot"></span>
           <span>رفايف سيتي | Revive City</span>
@@ -841,7 +841,7 @@
     <!-- القائمة الرئيسية لحالها مع الأفاتار -->
     <section id="main-menu" class="entry-hero">
       <div class="container">
-        <div id="mainAvatarBox" class="main-avatar-wrap" title="أفاتار القائمة الرئيسية">RC</div>
+        <div id="mainAvatarBox" class="main-avatar-wrap" title="أفاتار القائمة الرئيسية">RV</div>
         <div class="badge">Revive City • القائمة الرئيسية</div>
         <h1>رفايف سيتي للحياة الواقعية رول بلاي</h1>
         <p>
@@ -1053,7 +1053,7 @@
           <div id="modAvatarSection" class="mod-section">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
               <strong>أفاتار القائمة الرئيسية وأعلى اليمين</strong>
-              <button type="button" id="resetAvatarBtn" class="btn btn-warn btn-sm">إزالة الأفاتار</button>
+              <button type="button" id="resetAvatarBtn" class="btn btn-warn btn-sm">استعادة الأفاتار الافتراضي</button>
             </div>
 
             <div class="mod-form">
@@ -1083,11 +1083,12 @@
 
   <script>
     const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v11";
-    const RULES_KEY = "revive_city_rules_v11";
-    const APPS_KEY = "revive_city_apps_v11";
-    const SUBMISSIONS_KEY = "revive_city_submissions_v11";
-    const AVATAR_KEY = "revive_city_avatar_v11";
+    const OWNERS_KEY = "revive_city_owners_v13";
+    const RULES_KEY = "revive_city_rules_v13";
+    const APPS_KEY = "revive_city_apps_v13";
+    const SUBMISSIONS_KEY = "revive_city_submissions_v13";
+    const AVATAR_KEY = "revive_city_avatar_v13";
+    const DEFAULT_AVATAR_URL = "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png";
 
     const defaultOwners = [
       { name: "شقى", desc: "أونر رفايف سيتي" },
@@ -1165,7 +1166,7 @@
     let rules = loadList(RULES_KEY, defaultRules);
     let apps = loadList(APPS_KEY, defaultApps);
     let submissions = loadSubmissions();
-    let avatarSrc = localStorage.getItem(AVATAR_KEY) || "";
+    let avatarSrc = localStorage.getItem(AVATAR_KEY) || DEFAULT_AVATAR_URL;
     let inspectedAppIndex = null;
     let pendingDecisions = {};
 
@@ -1237,21 +1238,27 @@
     const saveAvatarUrlBtn = document.getElementById("saveAvatarUrlBtn");
     const resetAvatarBtn = document.getElementById("resetAvatarBtn");
 
-    function applyAvatarSrc(newSrc) {
+    function renderFallbackAvatarText() {
+      mainAvatarBox.textContent = "RV";
+      topRightAvatarBox.textContent = "RV";
+    }
+
+    function applyAvatarSrc(newSrc, persistToStorage = true) {
       avatarSrc = newSrc || "";
       if (avatarSrc) {
-        try {
-          localStorage.setItem(AVATAR_KEY, avatarSrc);
-        } catch (err) {
-          // تجاهل في حال تجاوز حجم التخزين المحلي
+        if (persistToStorage) {
+          try {
+            localStorage.setItem(AVATAR_KEY, avatarSrc);
+          } catch (err) {
+            // تجاهل في حال تجاوز حجم التخزين المحلي
+          }
         }
-        const imgHtml = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار" />`;
+        const imgHtml = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
         mainAvatarBox.innerHTML = imgHtml;
-        topRightAvatarBox.innerHTML = imgHtml;
+        topRightAvatarBox.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
       } else {
         localStorage.removeItem(AVATAR_KEY);
-        mainAvatarBox.textContent = "RC";
-        topRightAvatarBox.textContent = "RC";
+        renderFallbackAvatarText();
       }
 
       if (avatarSrc && !avatarSrc.startsWith("data:")) {
@@ -1267,7 +1274,7 @@
       if (!/^https?:\/\//i.test(val)) {
         val = "https://" + val;
       }
-      applyAvatarSrc(val);
+      applyAvatarSrc(val, true);
     });
 
     avatarFileInput.addEventListener("change", () => {
@@ -1275,14 +1282,15 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        applyAvatarSrc(String(reader.result || ""));
+        applyAvatarSrc(String(reader.result || ""), true);
       };
       reader.readAsDataURL(file);
     });
 
     resetAvatarBtn.addEventListener("click", () => {
       avatarFileInput.value = "";
-      applyAvatarSrc("");
+      localStorage.removeItem(AVATAR_KEY);
+      applyAvatarSrc(DEFAULT_AVATAR_URL, false);
     });
 
     /* Mod Code Gate */
@@ -1749,7 +1757,7 @@
       renderApps();
     });
 
-    applyAvatarSrc(avatarSrc);
+    applyAvatarSrc(avatarSrc, false);
     renderOwners();
     renderRules();
     renderApps();
