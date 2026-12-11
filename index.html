@@ -313,17 +313,25 @@
       margin-bottom: 24px;
     }
 
-    .home-menu-hint {
+    .home-nav-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      padding: 11px 18px;
+      padding: 12px 24px;
       border-radius: var(--radius-md);
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       color: var(--text-main);
-      font-size: 0.94rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .home-nav-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(229, 184, 75, 0.45);
+      transform: translateY(-2px);
     }
 
     /* Section Header */
@@ -835,9 +843,9 @@
           مجتمع رول بلاي يركز على جودة التقمص، احترام القوانين، وتجربة لعب متوازنة وممتعة لجميع اللاعبين.
         </p>
 
-        <button type="button" class="home-menu-hint" id="homeOpenMenuBtn">
+        <button type="button" class="home-nav-btn" id="homeOpenMenuBtn">
           <span>☰</span>
-          <span>افتح القائمة الجانبية للانتقال إلى المؤسسين والقوانين والتقديمات والمتجر</span>
+          <span>قائمة الانتقال</span>
         </button>
       </div>
     </section>
@@ -1077,6 +1085,12 @@
         .replace(/'/g, "&#39;");
     }
 
+    function formatItemsCount(count) {
+      if (count === 1) return "بند واحد";
+      if (count === 2) return "بندان";
+      return `${count} بنود`;
+    }
+
     function renderOwners() {
       const ownersGrid = document.getElementById("ownersGrid");
       ownersGrid.innerHTML = ownersData
@@ -1183,31 +1197,31 @@
         {
           id: "rp-rules",
           title: "قوانين الرول بلاي",
-          count: `${rpRulesList.length} خانات`,
+          count: formatItemsCount(rpRulesList.length),
           content: `<div class="rules-stack">${rpItemsHtml}</div>`
         },
         {
           id: "police-rules",
           title: "قوانين الشرطة",
-          count: "خانة واحدة",
+          count: formatItemsCount(1),
           content: policeHtml
         },
         {
           id: "safe-zones",
           title: "الآمنة",
-          count: "خانة واحدة",
+          count: formatItemsCount(1),
           content: safeZoneHtml
         },
         {
           id: "health-rules",
           title: "قوانين الصحة",
-          count: `${healthRulesList.length} بنود`,
+          count: formatItemsCount(healthRulesList.length),
           content: buildNumberedCards(healthRulesList)
         },
         {
           id: "justice-rules",
           title: "قوانين العدل",
-          count: `${justiceRulesList.length} بنود`,
+          count: formatItemsCount(justiceRulesList.length),
           content: buildNumberedCards(justiceRulesList)
         }
       ];
