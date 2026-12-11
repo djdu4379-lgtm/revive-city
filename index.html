@@ -11,7 +11,7 @@
     :root {
       --bg-dark: #140b24;
       --bg-mid: #28134a;
-      --card-bg: rgba(45, 22, 82, 0.82);
+      --card-bg: rgba(45, 22, 82, 0.84);
       --card-border: rgba(216, 180, 254, 0.24);
       --text-main: #f5f3ff;
       --text-muted: #c4b5fd;
@@ -60,7 +60,7 @@
       padding: 0 20px;
     }
 
-    /* Header & Hamburger Drawer */
+    /* Header & Drawer */
     header {
       position: sticky;
       top: 0;
@@ -76,35 +76,6 @@
       justify-content: space-between;
       gap: 14px;
       padding: 12px 0;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .avatar-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: rgba(168, 85, 247, 0.2);
-      border: 1.5px solid var(--card-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--accent-strong);
-      font-weight: 800;
-      font-size: 1.15rem;
-      flex-shrink: 0;
-    }
-
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .brand {
@@ -180,28 +151,55 @@
       border-bottom: 1px solid var(--card-border);
     }
 
-    .drawer a {
-      padding: 11px 14px;
+    .drawer button.drawer-item {
+      width: 100%;
+      text-align: right;
+      padding: 12px 14px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
       font-weight: 700;
+      font-size: 0.95rem;
       color: var(--text-main);
+      cursor: pointer;
     }
 
-    .drawer a:hover {
-      background: rgba(168, 85, 247, 0.18);
-      border-color: var(--card-border);
+    .drawer button.drawer-item:hover {
+      background: rgba(168, 85, 247, 0.24);
     }
 
-    /* Main Menu Alone on Entry */
+    /* Main Menu Alone */
     .entry-hero {
       min-height: calc(100vh - 72px);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 56px 0;
+      padding: 48px 0;
+    }
+
+    .main-avatar-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 26px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 2px solid rgba(216, 180, 254, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-strong);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .main-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .badge {
@@ -215,21 +213,21 @@
       color: var(--accent-strong);
       font-size: 0.86rem;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .entry-hero h1 {
-      font-size: clamp(2.1rem, 5.4vw, 3.35rem);
+      font-size: clamp(2.05rem, 5.2vw, 3.3rem);
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #ffffff;
     }
 
     .entry-hero p {
-      max-width: 680px;
-      margin: 0 auto 28px;
+      max-width: 660px;
+      margin: 0 auto 26px;
       color: var(--text-muted);
-      font-size: 1.06rem;
+      font-size: 1.05rem;
     }
 
     .btn {
@@ -286,11 +284,22 @@
       border-color: rgba(34, 197, 94, 0.35);
     }
 
-    section {
+    /* Hidden Drawer Sections by Default */
+    .drawer-section {
+      display: none;
       padding: 48px 0;
     }
 
+    .drawer-section.active {
+      display: block;
+    }
+
     .section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 22px;
     }
 
@@ -303,7 +312,7 @@
 
     .section-sub {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     /* Owners: Large Cards, 2 Side by Side */
@@ -422,7 +431,7 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    /* Applications (Single Unified Link + In-Page View) */
+    /* Applications */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -474,34 +483,31 @@
       border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
-    .app-embed-box {
+    .app-form-box {
       display: none;
       margin-top: 22px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 20px;
     }
 
-    .app-embed-box.active {
+    .app-form-box.active {
       display: block;
     }
 
-    .app-embed-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+    .app-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    .app-frame {
-      width: 100%;
-      min-height: 460px;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      background: #140b24;
+    .submit-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #86efac;
+      min-height: 22px;
     }
 
     /* Bottom Mod Trigger */
@@ -614,7 +620,8 @@
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       background: var(--bg-dark);
       border: 1px solid var(--card-border);
       color: var(--text-main);
@@ -625,7 +632,8 @@
     }
 
     .field input:focus,
-    .field select:focus {
+    .field select:focus,
+    .field textarea:focus {
       border-color: var(--accent-strong);
     }
 
@@ -655,6 +663,51 @@
     .mod-row-info span {
       font-size: 0.84rem;
       color: var(--text-muted);
+    }
+
+    .submissions-box {
+      margin-top: 16px;
+      background: rgba(20, 11, 36, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+    }
+
+    .submissions-box.active {
+      display: block;
+    }
+
+    .sub-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .sub-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 7px;
+      margin-right: 6px;
+    }
+
+    .sub-pending {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .sub-accepted {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .sub-rejected {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
     }
 
     .card-actions {
@@ -699,13 +752,10 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="header-right">
-        <div id="siteAvatarBox" class="avatar-box" title="أفاتار رفايف سيتي">RC</div>
-        <a href="#main-menu" class="brand">
-          <span class="status-dot"></span>
-          <span>رفايف سيتي | Revive City</span>
-        </a>
-      </div>
+      <a href="#main-menu" class="brand" id="headerHomeLink">
+        <span class="status-dot"></span>
+        <span>رفايف سيتي | Revive City</span>
+      </a>
       <button type="button" id="openDrawerBtn" class="menu-btn" aria-label="فتح القائمة">☰</button>
     </div>
   </header>
@@ -713,66 +763,102 @@
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="navDrawer" class="drawer" aria-label="قائمة التنقل">
     <div class="drawer-top">
-      <strong>أقسام رفايف سيتي</strong>
+      <strong>قائمة التنقل</strong>
       <button type="button" id="closeDrawerBtn" class="btn btn-secondary btn-sm">✕</button>
     </div>
-    <a href="#main-menu" class="drawer-link">القائمة الرئيسية</a>
-    <a href="#owners" class="drawer-link">الأونرات</a>
-    <a href="#rules" class="drawer-link">القوانين</a>
-    <a href="#applications" class="drawer-link">التقديمات</a>
+    <button type="button" class="drawer-item" data-section="main-menu">القائمة الرئيسية</button>
+    <button type="button" class="drawer-item" data-section="owners">الأونرات</button>
+    <button type="button" class="drawer-item" data-section="rules">القوانين</button>
+    <button type="button" class="drawer-item" data-section="applications">التقديمات</button>
   </aside>
 
   <main>
-    <!-- القائمة الرئيسية لحالها أول ما تدخل -->
+    <!-- القائمة الرئيسية لحالها مع الأفاتار -->
     <section id="main-menu" class="entry-hero">
       <div class="container">
+        <div id="mainAvatarBox" class="main-avatar-wrap" title="أفاتار رفايف سيتي">RC</div>
         <div class="badge">Revive City • القائمة الرئيسية</div>
         <h1>رفايف سيتي للحياة الواقعية رول بلاي</h1>
         <p>
-          مرحباً بك في رفايف سيتي للحياة الواقعية رول بلاي؛ افتح القائمة من الثلاث خطوط للانتقال إلى القوانين والتقديمات والأونرات.
+          مرحباً بك في رفايف سيتي للحياة الواقعية رول بلاي؛ افتح القائمة من الثلاث خطوط للانتقال إلى الأونرات، القوانين، أو التقديمات.
         </p>
         <button type="button" id="heroMenuBtn" class="btn btn-primary">فتح القائمة ☰</button>
       </div>
     </section>
 
-    <!-- الأونرات (مربعات كبيرة، كل اثنين جنب بعض، تاج ومربع فوق الاسم) -->
-    <section id="owners">
+    <!-- الأونرات (تظهر من الثلاث خطوط فقط) -->
+    <section id="owners" class="drawer-section">
       <div class="container">
         <div class="section-top">
-          <h2 class="section-title">الأونرات</h2>
-          <p class="section-sub">فريق أونرات رفايف سيتي</p>
+          <div>
+            <h2 class="section-title">الأونرات</h2>
+            <p class="section-sub">فريق أونرات رفايف سيتي</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
         </div>
         <div id="ownersGrid" class="owners-grid"></div>
       </div>
     </section>
 
-    <!-- القوانين -->
-    <section id="rules">
+    <!-- القوانين (تظهر من الثلاث خطوط فقط) -->
+    <section id="rules" class="drawer-section">
       <div class="container">
         <div class="section-top">
-          <h2 class="section-title">القوانين</h2>
-          <p class="section-sub">القواعد الأساسية داخل السيرفر</p>
+          <div>
+            <h2 class="section-title">القوانين</h2>
+            <p class="section-sub">القواعد الأساسية داخل السيرفر</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
         </div>
         <div id="rulesList" class="rules-list"></div>
       </div>
     </section>
 
-    <!-- التقديمات (رابط واحد موحد يفتح داخل الصفحة بدون انتقال لرابط خارجي) -->
-    <section id="applications">
+    <!-- التقديمات (تظهر من الثلاث خطوط فقط) -->
+    <section id="applications" class="drawer-section">
       <div class="container">
         <div class="section-top">
-          <h2 class="section-title">التقديمات</h2>
-          <p class="section-sub">اختر القطاع المناسب وافتح نموذج التقديم مباشرة داخل الموقع</p>
+          <div>
+            <h2 class="section-title">التقديمات</h2>
+            <p class="section-sub">اختر القطاع المناسب وأجب على الأسئلة لتقديم طلبك</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
         </div>
+
         <div id="appsGrid" class="grid-3"></div>
 
-        <div id="appEmbedBox" class="app-embed-box">
-          <div class="app-embed-top">
-            <strong id="appEmbedTitle">نموذج التقديم</strong>
-            <button type="button" id="closeAppEmbedBtn" class="btn btn-secondary btn-sm">إغلاق</button>
+        <div id="appFormBox" class="app-form-box">
+          <div class="section-top" style="margin-bottom: 6px;">
+            <h3 id="activeAppTitle" style="font-size: 1.2rem; color: #fff;">نموذج التقديم</h3>
+            <button type="button" id="closeAppFormBtn" class="btn btn-secondary btn-sm">إغلاق</button>
           </div>
-          <div id="appEmbedNotice" class="section-sub" style="margin-bottom: 10px;"></div>
-          <iframe id="appEmbedFrame" class="app-frame" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <p id="activeAppDesc" class="section-sub"></p>
+
+          <form id="applicationSubmitForm">
+            <input type="hidden" id="selectedAppIndex" value="0" />
+            <div class="app-questions-grid">
+              <div class="field">
+                <label for="applicantName">1. اسمك</label>
+                <input type="text" id="applicantName" placeholder="اكتب اسمك" required />
+              </div>
+              <div class="field">
+                <label for="applicantAge">2. عمرك</label>
+                <input type="number" id="applicantAge" min="12" max="99" placeholder="مثال: 20" required />
+              </div>
+              <div class="field">
+                <label for="applicantExp">3. خبراتك في الرول بلاي والقطاع</label>
+                <input type="text" id="applicantExp" placeholder="اكتب خبراتك السابقة" required />
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="applicantReason">4. لماذا اخترت هذا القطاع وماذا ستقدم له؟</label>
+                <textarea id="applicantReason" rows="3" placeholder="اكتب إجابتك بوضوح" required></textarea>
+              </div>
+            </div>
+            <div class="card-actions" style="margin-top: 12px;">
+              <button type="submit" class="btn btn-primary btn-sm">إرسال التقديم</button>
+            </div>
+            <div id="submitMsg" class="submit-msg"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -876,30 +962,28 @@
             <div id="modRulesList" class="mod-list"></div>
           </div>
 
-          <!-- فتح وقفل التقديمات + الرابط الواحد -->
+          <!-- التقديمات: قفل/فتح + إظهار التقديمات + قبول/رفض -->
           <div id="modAppsSection" class="mod-section">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>الرابط الموحد وحالة التقديمات</strong>
+              <strong>حالة التقديمات وإدارة الطلبات</strong>
               <button type="button" id="resetAppsBtn" class="btn btn-warn btn-sm">استعادة التقديمات</button>
             </div>
 
-            <div class="mod-form">
-              <div class="field" style="grid-column: 1 / -1;">
-                <label for="unifiedAppUrlInput">رابط التقديم الموحد (يفتح داخل الصفحة)</label>
-                <div class="card-actions">
-                  <input type="url" id="unifiedAppUrlInput" placeholder="https://..." style="flex: 1; min-width: 200px;" />
-                  <button type="button" id="saveUnifiedAppUrlBtn" class="btn btn-primary btn-sm">حفظ الرابط</button>
-                </div>
-              </div>
-            </div>
-
             <div id="modAppsList" class="mod-list"></div>
+
+            <div id="submissionsBox" class="submissions-box">
+              <div class="mod-head" style="margin-bottom: 8px; padding-bottom: 10px;">
+                <strong id="submissionsTitle">التقديمات الحالية</strong>
+                <button type="button" id="closeSubmissionsBtn" class="btn btn-secondary btn-sm">إخفاء التقديمات</button>
+              </div>
+              <div id="submissionsList"></div>
+            </div>
           </div>
 
-          <!-- إضافة وتعديل الأفاتار -->
+          <!-- إضافة وتعديل الأفاتار للقائمة الرئيسية -->
           <div id="modAvatarSection" class="mod-section">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>إضافة أو تعديل الأفاتار (فوق القائمة الرئيسية ويمين الثلاث خطوط)</strong>
+              <strong>أفاتار القائمة الرئيسية</strong>
               <button type="button" id="resetAvatarBtn" class="btn btn-warn btn-sm">إزالة الأفاتار</button>
             </div>
 
@@ -913,7 +997,7 @@
                 <input type="file" id="avatarFileInput" accept="image/*" />
               </div>
               <div class="field" style="justify-content: flex-end;">
-                <button type="button" id="saveAvatarUrlBtn" class="btn btn-primary btn-sm">حفظ رابط الأفاتار</button>
+                <button type="button" id="saveAvatarUrlBtn" class="btn btn-primary btn-sm">حفظ الأفاتار</button>
               </div>
             </div>
           </div>
@@ -930,11 +1014,11 @@
 
   <script>
     const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v6";
-    const RULES_KEY = "revive_city_rules_v6";
-    const APPS_KEY = "revive_city_apps_v6";
-    const UNIFIED_URL_KEY = "revive_city_unified_app_url_v6";
-    const AVATAR_KEY = "revive_city_avatar_v6";
+    const OWNERS_KEY = "revive_city_owners_v7";
+    const RULES_KEY = "revive_city_rules_v7";
+    const APPS_KEY = "revive_city_apps_v7";
+    const SUBMISSIONS_KEY = "revive_city_submissions_v7";
+    const AVATAR_KEY = "revive_city_avatar_v7";
 
     const defaultOwners = [
       { name: "شقى", desc: "أونر رفايف سيتي" },
@@ -993,6 +1077,17 @@
       }
     }
 
+    function loadSubmissions() {
+      try {
+        const raw = localStorage.getItem(SUBMISSIONS_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
     function saveList(key, list) {
       localStorage.setItem(key, JSON.stringify(list));
     }
@@ -1000,11 +1095,72 @@
     let owners = loadList(OWNERS_KEY, defaultOwners);
     let rules = loadList(RULES_KEY, defaultRules);
     let apps = loadList(APPS_KEY, defaultApps);
-    let unifiedAppUrl = localStorage.getItem(UNIFIED_URL_KEY) || "";
+    let submissions = loadSubmissions();
     let avatarSrc = localStorage.getItem(AVATAR_KEY) || "";
+    let inspectedAppIndex = null;
 
-    /* Avatar */
-    const siteAvatarBox = document.getElementById("siteAvatarBox");
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = String(text ?? "");
+      return div.innerHTML;
+    }
+
+    /* Main Menu Alone & Drawer Navigation */
+    const mainMenuSection = document.getElementById("main-menu");
+    const drawerSections = document.querySelectorAll(".drawer-section");
+    const navDrawer = document.getElementById("navDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const openDrawerBtn = document.getElementById("openDrawerBtn");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const heroMenuBtn = document.getElementById("heroMenuBtn");
+    const headerHomeLink = document.getElementById("headerHomeLink");
+
+    function showMainMenuOnly() {
+      mainMenuSection.style.display = "flex";
+      drawerSections.forEach((sec) => sec.classList.remove("active"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDrawerSection(sectionId) {
+      closeDrawer();
+      if (sectionId === "main-menu") {
+        showMainMenuOnly();
+        return;
+      }
+      mainMenuSection.style.display = "none";
+      drawerSections.forEach((sec) => {
+        sec.classList.toggle("active", sec.id === sectionId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDrawer() {
+      navDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    openDrawerBtn.addEventListener("click", openDrawer);
+    heroMenuBtn.addEventListener("click", openDrawer);
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    headerHomeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      showMainMenuOnly();
+    });
+
+    document.querySelectorAll(".drawer-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openDrawerSection(btn.dataset.section);
+      });
+    });
+
+    /* Avatar on Main Menu */
+    const mainAvatarBox = document.getElementById("mainAvatarBox");
     const avatarUrlInput = document.getElementById("avatarUrlInput");
     const avatarFileInput = document.getElementById("avatarFileInput");
     const saveAvatarUrlBtn = document.getElementById("saveAvatarUrlBtn");
@@ -1012,9 +1168,9 @@
 
     function renderAvatar() {
       if (avatarSrc) {
-        siteAvatarBox.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار" />`;
+        mainAvatarBox.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار القائمة الرئيسية" />`;
       } else {
-        siteAvatarBox.textContent = "RC";
+        mainAvatarBox.textContent = "RC";
       }
       if (avatarSrc && !avatarSrc.startsWith("data:")) {
         avatarUrlInput.value = avatarSrc;
@@ -1051,31 +1207,6 @@
       localStorage.removeItem(AVATAR_KEY);
       avatarFileInput.value = "";
       renderAvatar();
-    });
-
-    /* Drawer */
-    const navDrawer = document.getElementById("navDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    const openDrawerBtn = document.getElementById("openDrawerBtn");
-    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-    const heroMenuBtn = document.getElementById("heroMenuBtn");
-
-    function openDrawer() {
-      navDrawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-    }
-
-    function closeDrawer() {
-      navDrawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-    }
-
-    openDrawerBtn.addEventListener("click", openDrawer);
-    heroMenuBtn.addEventListener("click", openDrawer);
-    closeDrawerBtn.addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-    document.querySelectorAll(".drawer-link").forEach((link) => {
-      link.addEventListener("click", closeDrawer);
     });
 
     /* Mod Code Gate */
@@ -1136,12 +1267,6 @@
         });
       });
     });
-
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = String(text ?? "");
-      return div.innerHTML;
-    }
 
     /* Owners CRUD */
     const ownersGrid = document.getElementById("ownersGrid");
@@ -1329,21 +1454,23 @@
       renderRules();
     });
 
-    /* Applications (Single Unified Link + In-Page View) */
+    /* Applications, Questions & Mod Review */
     const appsGrid = document.getElementById("appsGrid");
     const modAppsList = document.getElementById("modAppsList");
-    const unifiedAppUrlInput = document.getElementById("unifiedAppUrlInput");
-    const saveUnifiedAppUrlBtn = document.getElementById("saveUnifiedAppUrlBtn");
     const resetAppsBtn = document.getElementById("resetAppsBtn");
-    const appEmbedBox = document.getElementById("appEmbedBox");
-    const appEmbedTitle = document.getElementById("appEmbedTitle");
-    const appEmbedNotice = document.getElementById("appEmbedNotice");
-    const appEmbedFrame = document.getElementById("appEmbedFrame");
-    const closeAppEmbedBtn = document.getElementById("closeAppEmbedBtn");
+    const appFormBox = document.getElementById("appFormBox");
+    const activeAppTitle = document.getElementById("activeAppTitle");
+    const activeAppDesc = document.getElementById("activeAppDesc");
+    const selectedAppIndex = document.getElementById("selectedAppIndex");
+    const applicationSubmitForm = document.getElementById("applicationSubmitForm");
+    const closeAppFormBtn = document.getElementById("closeAppFormBtn");
+    const submitMsg = document.getElementById("submitMsg");
+    const submissionsBox = document.getElementById("submissionsBox");
+    const submissionsTitle = document.getElementById("submissionsTitle");
+    const submissionsList = document.getElementById("submissionsList");
+    const closeSubmissionsBtn = document.getElementById("closeSubmissionsBtn");
 
     function renderApps() {
-      unifiedAppUrlInput.value = unifiedAppUrl;
-
       appsGrid.innerHTML = apps.map((app, idx) => {
         const statusClass = app.open ? "status-open" : "status-closed";
         const statusText = app.open ? "التقديم مفتوح" : "التقديم مقفل";
@@ -1358,10 +1485,10 @@
               <button
                 type="button"
                 class="btn ${app.open ? "btn-primary" : "btn-secondary"} btn-sm"
-                onclick="openInPageApp(${idx})"
+                onclick="openAppQuestions(${idx})"
                 ${app.open ? "" : "disabled"}
               >
-                ${app.open ? "دخول التقديم" : "مقفل"}
+                ${app.open ? "بدء التقديم" : "مقفل"}
               </button>
             </div>
           </div>
@@ -1382,48 +1509,133 @@
             >
               ${app.open ? "قفل التقديم" : "فتح التقديم"}
             </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              onclick="showAppSubmissions(${idx})"
+            >
+              إظهار التقديمات
+            </button>
           </div>
         </div>
       `).join("");
-    }
 
-    saveUnifiedAppUrlBtn.addEventListener("click", () => {
-      let val = unifiedAppUrlInput.value.trim();
-      if (val && !/^https?:\/\//i.test(val)) {
-        val = "https://" + val;
+      if (inspectedAppIndex !== null) {
+        renderSubmissionsForIndex(inspectedAppIndex);
       }
-      unifiedAppUrl = val;
-      localStorage.setItem(UNIFIED_URL_KEY, unifiedAppUrl);
-      unifiedAppUrlInput.value = unifiedAppUrl;
-    });
+    }
 
     window.toggleAppOpen = function(index) {
       if (!apps[index]) return;
       apps[index].open = !apps[index].open;
       saveList(APPS_KEY, apps);
+      if (!apps[index].open && Number(selectedAppIndex.value) === index) {
+        appFormBox.classList.remove("active");
+      }
       renderApps();
     };
 
-    window.openInPageApp = function(index) {
+    window.openAppQuestions = function(index) {
       const app = apps[index];
       if (!app || !app.open) return;
-      appEmbedTitle.textContent = app.title;
-      appEmbedBox.classList.add("active");
-      if (unifiedAppUrl) {
-        appEmbedNotice.textContent = "نموذج التقديم الموحد داخل الصفحة:";
-        appEmbedFrame.style.display = "block";
-        appEmbedFrame.src = unifiedAppUrl;
-      } else {
-        appEmbedNotice.textContent = "لم يتم ضبط الرابط الموحد بعد من قائمة المود.";
-        appEmbedFrame.style.display = "none";
-        appEmbedFrame.removeAttribute("src");
-      }
-      appEmbedBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      selectedAppIndex.value = String(index);
+      activeAppTitle.textContent = app.title;
+      activeAppDesc.textContent = app.desc;
+      submitMsg.textContent = "";
+      appFormBox.classList.add("active");
+      appFormBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
-    closeAppEmbedBtn.addEventListener("click", () => {
-      appEmbedBox.classList.remove("active");
-      appEmbedFrame.removeAttribute("src");
+    closeAppFormBtn.addEventListener("click", () => {
+      appFormBox.classList.remove("active");
+      submitMsg.textContent = "";
+    });
+
+    applicationSubmitForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idx = Number(selectedAppIndex.value);
+      const app = apps[idx];
+      if (!app || !app.open) return;
+
+      const name = document.getElementById("applicantName").value.trim();
+      const age = document.getElementById("applicantAge").value.trim();
+      const exp = document.getElementById("applicantExp").value.trim();
+      const reason = document.getElementById("applicantReason").value.trim();
+      if (!name || !age || !exp || !reason) return;
+
+      submissions.push({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        appIndex: idx,
+        appTitle: app.title,
+        name,
+        age,
+        exp,
+        reason,
+        status: "pending"
+      });
+      saveList(SUBMISSIONS_KEY, submissions);
+      applicationSubmitForm.reset();
+      submitMsg.textContent = "تم إرسال تقديمك بنجاح وهو بانتظار المراجعة.";
+
+      if (inspectedAppIndex === idx) {
+        renderSubmissionsForIndex(idx);
+      }
+    });
+
+    function getStatusBadge(status) {
+      if (status === "accepted") return `<span class="sub-badge sub-accepted">مقبول</span>`;
+      if (status === "rejected") return `<span class="sub-badge sub-rejected">مرفوض</span>`;
+      return `<span class="sub-badge sub-pending">قيد المراجعة</span>`;
+    }
+
+    function renderSubmissionsForIndex(index) {
+      const app = apps[index];
+      if (!app) return;
+      submissionsTitle.textContent = `التقديمات الحالية — ${app.title}`;
+      const list = submissions.filter((s) => s.appIndex === index);
+
+      if (!list.length) {
+        submissionsList.innerHTML = `<p class="section-sub" style="margin-top: 8px;">لا توجد تقديمات حالياً لهذا القطاع.</p>`;
+        return;
+      }
+
+      submissionsList.innerHTML = list.map((item) => `
+        <div class="sub-card">
+          <div class="mod-head" style="margin-bottom: 8px; padding-bottom: 8px;">
+            <div>
+              <strong>${escapeHtml(item.name)} (العمر: ${escapeHtml(item.age)}) ${getStatusBadge(item.status)}</strong>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ok btn-sm" onclick="decideSubmission('${escapeHtml(item.id)}', 'accepted')">قبول</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="decideSubmission('${escapeHtml(item.id)}', 'rejected')">رفض</button>
+            </div>
+          </div>
+          <p><strong>الخبرات:</strong> ${escapeHtml(item.exp)}</p>
+          <p><strong>السبب والإضافة:</strong> ${escapeHtml(item.reason)}</p>
+        </div>
+      `).join("");
+    }
+
+    window.showAppSubmissions = function(index) {
+      inspectedAppIndex = index;
+      submissionsBox.classList.add("active");
+      renderSubmissionsForIndex(index);
+      submissionsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.decideSubmission = function(subId, decision) {
+      const target = submissions.find((s) => s.id === subId);
+      if (!target) return;
+      target.status = decision;
+      saveList(SUBMISSIONS_KEY, submissions);
+      if (inspectedAppIndex !== null) {
+        renderSubmissionsForIndex(inspectedAppIndex);
+      }
+    };
+
+    closeSubmissionsBtn.addEventListener("click", () => {
+      submissionsBox.classList.remove("active");
+      inspectedAppIndex = null;
     });
 
     resetAppsBtn.addEventListener("click", () => {
