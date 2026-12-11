@@ -209,9 +209,10 @@
       width: 100%;
     }
 
-    .drawer-link:hover {
+    .drawer-link:hover,
+    .drawer-link.active {
       background: var(--bg-card-hover);
-      border-color: var(--border-strong);
+      border-color: rgba(229, 184, 75, 0.45);
       transform: translateX(-3px);
     }
 
@@ -223,28 +224,51 @@
       background: var(--danger-soft);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
+      flex-shrink: 0;
     }
 
     /* Main Container */
     .container {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0 20px 80px;
+      padding: 28px 20px 80px;
+      min-height: calc(100vh - 144px);
     }
 
-    /* Hero Section */
-    .hero {
-      padding: 56px 0 44px;
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: fadeView 0.22s ease;
+    }
+
+    @keyframes fadeView {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Home View (Standalone) */
+    .home-view {
+      min-height: calc(100vh - 196px);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      border-bottom: 1px solid var(--border);
+      padding: 36px 12px;
     }
 
     .server-avatar-wrap {
-      width: 148px;
-      height: 148px;
+      width: 152px;
+      height: 152px;
       border-radius: 50%;
       padding: 4px;
       background: linear-gradient(135deg, var(--accent), rgba(229, 184, 75, 0.2));
@@ -275,72 +299,41 @@
       margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
+    .home-view h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
       font-weight: 900;
       letter-spacing: -0.5px;
       margin-bottom: 12px;
     }
 
-    .hero p {
-      max-width: 660px;
+    .home-view p {
+      max-width: 580px;
       color: var(--text-muted);
-      font-size: 1.04rem;
-      margin-bottom: 26px;
+      font-size: 1.03rem;
+      margin-bottom: 24px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .btn {
+    .home-menu-hint {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
+      gap: 10px;
+      padding: 11px 18px;
       border-radius: var(--radius-md);
-      font-weight: 800;
-      font-size: 0.96rem;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b0d12;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       color: var(--text-main);
+      font-size: 0.94rem;
+      font-weight: 700;
     }
 
-    .btn-secondary:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
-    }
-
-    /* Sections */
-    section.page-section {
-      padding-top: 56px;
-    }
-
+    /* Section Header */
     .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .section-title {
@@ -365,14 +358,18 @@
       font-size: 0.94rem;
     }
 
-    /* Founders Grid */
-    .owners-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
+    /* Founders Stack (Saleh first, then Ahmed Al-Ghanmi) */
+    .owners-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
     .owner-card {
+      width: 100%;
       background:
         radial-gradient(circle at 20% 10%, rgba(229, 184, 75, 0.08), transparent 55%),
         var(--bg-card);
@@ -473,7 +470,7 @@
     .owner-desc {
       color: var(--text-muted);
       font-size: 0.95rem;
-      max-width: 310px;
+      max-width: 340px;
     }
 
     /* Accordion Rules */
@@ -624,41 +621,71 @@
       font-weight: 700;
     }
 
-    /* Applications & Store Cards */
-    .apply-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+    /* Applications Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
 
-    .apply-info h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .app-card-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .apply-info p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 620px;
+    .app-card h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
     }
 
-    .btn-disabled {
-      background: rgba(239, 68, 68, 0.14);
+    .app-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.94rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0d12;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-locked {
+      width: 100%;
+      background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
       cursor: not-allowed;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     /* Store Notice Modal */
@@ -716,10 +743,10 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 26px 20px;
+      padding: 22px 20px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     @media (max-width: 600px) {
@@ -742,7 +769,7 @@
 
   <!-- Top Bar -->
   <header class="topbar">
-    <a href="#top" class="brand-mini">
+    <a href="#home" class="brand-mini" data-view="home">
       <span class="brand-mini-dot"></span>
       <span>Revive City | رفايف سيتي</span>
     </a>
@@ -765,66 +792,68 @@
     </div>
 
     <nav class="drawer-nav">
-      <a href="#top" class="drawer-link drawer-jump">
+      <button type="button" class="drawer-link active" data-view="home">
         <span>القائمة الرئيسية</span>
         <span>←</span>
-      </a>
-      <a href="#owners" class="drawer-link drawer-jump">
+      </button>
+      <button type="button" class="drawer-link" data-view="owners">
         <span>المؤسسين</span>
         <span>←</span>
-      </a>
-      <a href="#rules" class="drawer-link drawer-jump">
+      </button>
+      <button type="button" class="drawer-link" data-view="rules">
         <span>القوانين</span>
         <span>←</span>
-      </a>
-      <a href="#applications" class="drawer-link drawer-jump">
+      </button>
+      <button type="button" class="drawer-link" data-view="applications">
         <span>التقديمات</span>
-        <span class="status-pill">مغلق</span>
-      </a>
-      <a href="#store" class="drawer-link drawer-jump" id="drawerStoreLink">
+        <span class="status-pill">مقفل</span>
+      </button>
+      <button type="button" class="drawer-link" id="openStoreBtn">
         <span>المتجر</span>
         <span class="status-pill">مغلق حالياً</span>
-      </a>
+      </button>
     </nav>
   </aside>
 
   <!-- Main Content -->
-  <main class="container" id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="server-avatar-wrap">
-        <img
-          id="serverAvatarImg"
-          class="server-avatar"
-          src="https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png"
-          alt="شعار سيرفر Revive City"
-        />
-      </div>
+  <main class="container">
+    <!-- Home View (Standalone) -->
+    <section class="view-panel active" id="view-home" aria-label="القائمة الرئيسية">
+      <div class="home-view">
+        <div class="server-avatar-wrap">
+          <img
+            id="serverAvatarImg"
+            class="server-avatar"
+            src="https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png"
+            alt="شعار سيرفر Revive City"
+          />
+        </div>
 
-      <div class="hero-badge">Revive City Roleplay</div>
-      <h1>مرحباً بك في رفايف سيتي</h1>
-      <p>
-        مجتمع رول بلاي يركز على جودة التقمص، احترام القوانين، وتجربة لعب متوازنة وممتعة لجميع اللاعبين.
-      </p>
+        <div class="hero-badge">Revive City Roleplay</div>
+        <h1>مرحباً بك في رفايف سيتي</h1>
+        <p>
+          مجتمع رول بلاي يركز على جودة التقمص، احترام القوانين، وتجربة لعب متوازنة وممتعة لجميع اللاعبين.
+        </p>
 
-      <div class="hero-actions">
-        <a href="#rules" class="btn btn-primary">تصفح القوانين</a>
-        <a href="#owners" class="btn btn-secondary">المؤسسين</a>
+        <button type="button" class="home-menu-hint" id="homeOpenMenuBtn">
+          <span>☰</span>
+          <span>افتح القائمة الجانبية للانتقال إلى المؤسسين والقوانين والتقديمات والمتجر</span>
+        </button>
       </div>
     </section>
 
-    <!-- Founders Section -->
-    <section class="page-section" id="owners">
+    <!-- Founders View -->
+    <section class="view-panel" id="view-owners" aria-label="المؤسسين">
       <div class="section-head">
         <h2 class="section-title">المؤسسين</h2>
         <span class="section-sub">قيادة وإدارة سيرفر رفايف سيتي</span>
       </div>
 
-      <div class="owners-grid" id="ownersGrid"></div>
+      <div class="owners-stack" id="ownersGrid"></div>
     </section>
 
-    <!-- Rules Section -->
-    <section class="page-section" id="rules">
+    <!-- Rules View -->
+    <section class="view-panel" id="view-rules" aria-label="القوانين">
       <div class="section-head">
         <h2 class="section-title">القوانين</h2>
         <span class="section-sub">اضغط على أي قسم لفتح أو طي تفاصيل القوانين</span>
@@ -833,51 +862,58 @@
       <div class="accordion-list" id="rulesAccordion"></div>
     </section>
 
-    <!-- Applications Section -->
-    <section class="page-section" id="applications">
+    <!-- Applications View -->
+    <section class="view-panel" id="view-applications" aria-label="التقديمات">
       <div class="section-head">
         <h2 class="section-title">التقديمات</h2>
-        <span class="section-sub">حالة التقديم في السيرفر</span>
+        <span class="section-sub">حالة التقديم في القطاعات حالياً</span>
       </div>
 
-      <div class="apply-card">
-        <div class="apply-info">
-          <h3>
-            <span>التقديمات مغلقة حالياً</span>
-            <span class="status-pill">مغلق</span>
-          </h3>
-          <p>
-            باب التقديمات متوقف في الوقت الحالي للجميع. سيتم الإعلان عن فتح التقديمات رسمياً عند توفر شواغر جديدة.
-          </p>
-        </div>
+      <div class="apps-grid">
+        <article class="app-card">
+          <div>
+            <div class="app-card-top">
+              <h3>تقديم الشرطة</h3>
+              <span class="status-pill">مقفل</span>
+            </div>
+            <p style="margin-top: 8px;">
+              تقديم جهاز الشرطة متوقف ومقفل حالياً، وسيتم الإعلان عن فتح باب التقديم عند الحاجة.
+            </p>
+          </div>
+          <button type="button" class="btn btn-locked" disabled aria-disabled="true">
+            تقديم الشرطة مقفل
+          </button>
+        </article>
 
-        <button type="button" class="btn btn-disabled" disabled aria-disabled="true">
-          التقديم مغلق حالياً
-        </button>
-      </div>
-    </section>
+        <article class="app-card">
+          <div>
+            <div class="app-card-top">
+              <h3>تقديم العدل</h3>
+              <span class="status-pill">مقفل</span>
+            </div>
+            <p style="margin-top: 8px;">
+              تقديم السلك العدلي والقضائي مقفل حالياً ولا يمكن إرسال طلبات جديدة في الوقت الراهن.
+            </p>
+          </div>
+          <button type="button" class="btn btn-locked" disabled aria-disabled="true">
+            تقديم العدل مقفل
+          </button>
+        </article>
 
-    <!-- Store Section -->
-    <section class="page-section" id="store">
-      <div class="section-head">
-        <h2 class="section-title">المتجر</h2>
-        <span class="section-sub">متجر سيرفر رفايف سيتي</span>
-      </div>
-
-      <div class="apply-card">
-        <div class="apply-info">
-          <h3>
-            <span>المتجر</span>
-            <span class="status-pill">مغلق حالياً</span>
-          </h3>
-          <p>
-            المتجر مغلق حالياً ولا تتوفر عمليات شراء في الوقت الحالي.
-          </p>
-        </div>
-
-        <button type="button" class="btn btn-secondary" id="openStoreBtn">
-          المتجر مغلق حالياً
-        </button>
+        <article class="app-card">
+          <div>
+            <div class="app-card-top">
+              <h3>تقديم الصحة</h3>
+              <span class="status-pill">مقفل</span>
+            </div>
+            <p style="margin-top: 8px;">
+              تقديم الطاقم الصحي والإسعافي مقفل حالياً، وسيتم فتحه عند توفر شواغر رسمية.
+            </p>
+          </div>
+          <button type="button" class="btn btn-locked" disabled aria-disabled="true">
+            تقديم الصحة مقفل
+          </button>
+        </article>
       </div>
     </section>
   </main>
@@ -902,16 +938,16 @@
 
     const ownersData = [
       {
-        name: "أحمد الغانمي",
-        roleLabel: "الاونر",
-        desc: "مسوؤل عن الدسكورد بالكامل ومسوؤل الاداره",
-        avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0414.jpeg"
-      },
-      {
         name: "صالح",
         roleLabel: "الاونر",
         desc: "الاونر شيب ومبرمج الماب",
         avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0415.jpeg"
+      },
+      {
+        name: "أحمد الغانمي",
+        roleLabel: "الاونر",
+        desc: "مسوؤل عن الدسكورد بالكامل ومسوؤل الاداره",
+        avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0414.jpeg"
       }
     ];
 
@@ -986,6 +1022,52 @@
       "جميع مقرات الوظائف تعتبر آمنة"
     ];
 
+    const healthRulesList = [
+      {
+        title: "حيادية المسعف والطاقم الصحي",
+        body: "يُمنع على المسعف والطاقم الطبي الانحياز لأي طرف أو عصابة أو المشاركة في نزاعات أو اشتباكات خارج إطار تقديم الرعاية الطبية، ويجب إسعاف الجميع دون تفرقة."
+      },
+      {
+        title: "الالتزام داخل المستشفى والمنشآت الطبية",
+        body: "يُمنع افتعال الشجار أو الفوضى أو إشهار السلاح أو التعدي على الكوادر الطبية والمرضى داخل المستشفى أو العيادات أو أثناء تلقي العلاج."
+      },
+      {
+        title: "تقمص الدور الطبي بواقعية",
+        body: "يجب على المسعف التحدث بهدوء واحترافية، وفحص الحالة والتعامل مع الإصابات بشكل منطقي يناسب الرول بلاي وعدم الاستعجال العشوائي أو تجاهل الإصابات."
+      },
+      {
+        title: "الالتزام أثناء الإصابات والحالات الحرجة",
+        body: "عند التعرض لإصابة بليغة أو إسقاط، يجب الالتزام بحالة الإصابة وتقمصها بواقعية دون حركة أو كلام غير منطقي، وانتظار المسعف أو إجراءات العلاج حسب القوانين."
+      },
+      {
+        title: "سرية الحالات وسلامة سيارات الإسعاف",
+        body: "يُمنع سرقة سيارات الإسعاف أو الاعتداء عليها أثناء المهام الطبية، كما يجب الحفاظ على خصوصية الحالات الطبية وعدم استغلالها خارج الرول بلاي."
+      }
+    ];
+
+    const justiceRulesList = [
+      {
+        title: "احترام القضاء والأنظمة العدلية",
+        body: "يجب الالتزام بالأنظمة والقوانين المعتمدة في المدينة واحترام القضاة والجهات العدلية والنيابة أثناء الجلسات والتحقيقات والقرارات الرسمية."
+      },
+      {
+        title: "النزاهة والحياد في القضايا والأحكام",
+        body: "يُشترط الحياد التام والعدالة في النظر بالقضايا وسماع الأطراف كافة قبل إصدار أي حكم أو قرار، ويُمنع أي تحيز شخصي أو محسوبية خارج الرول بلاي."
+      },
+      {
+        title: "الالتزام داخل المحكمة والإجراءات القانونية",
+        body: "يجب الحفاظ على الهدوء والانضباط داخل قاعة المحكمة ومحيطها، وعدم مقاطعة الحديث أو إثارة الفوضى إلا بإذن الجهة المختصة."
+      },
+      {
+        title: "تقديم الأدلة والوقائع بصدق",
+        body: "يُمنع اختلاق وقائع أو معلومات كاذبة خارج الرول بلاي أو تزوير محاضر أو قرارات إدارية؛ وتُبنى المرافعات على أحداث وتفاصيل الرول بلاي الصحيحة."
+      },
+      {
+        title: "تنفيذ الأحكام والقرارات النهائية",
+        body: "بعد صدور الحكم أو القرار الرسمي من الجهة المختصة، يجب الالتزام بتنفيذه وعدم الاعتراض عليه خارج الأطر القانونية المعتمدة في المدينة."
+      }
+    ];
+
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -1027,6 +1109,22 @@
         .join("");
     }
 
+    function buildNumberedCards(items) {
+      return `<div class="rules-stack">${items
+        .map(
+          (rule, idx) => `
+          <div class="rule-item">
+            <div class="rule-item-head">
+              <span class="rule-num">${idx + 1}</span>
+              <h4>${escapeHtml(rule.title)}</h4>
+            </div>
+            <p>${escapeHtml(rule.body)}</p>
+          </div>
+        `
+        )
+        .join("")}</div>`;
+    }
+
     function renderRulesAccordion() {
       const container = document.getElementById("rulesAccordion");
 
@@ -1052,12 +1150,14 @@
         .join("");
 
       const policeHtml = `
-        <div class="rule-item">
-          <div class="rule-item-head">
-            <span class="rule-num">1</span>
-            <h4>قوانين الشرطة</h4>
+        <div class="rules-stack">
+          <div class="rule-item">
+            <div class="rule-item-head">
+              <span class="rule-num">1</span>
+              <h4>قوانين الشرطة</h4>
+            </div>
+            <p>${escapeHtml(policeRulesText)}</p>
           </div>
-          <p>${escapeHtml(policeRulesText)}</p>
         </div>
       `;
 
@@ -1066,34 +1166,16 @@
         .join("");
 
       const safeZoneHtml = `
-        <div class="rule-item">
-          <div class="rule-item-head">
-            <span class="rule-num">1</span>
-            <h4>الآمنة</h4>
+        <div class="rules-stack">
+          <div class="rule-item">
+            <div class="rule-item-head">
+              <span class="rule-num">1</span>
+              <h4>الآمنة</h4>
+            </div>
+            <p>المناطق التالية تعتبر آمنة داخل المدينة:</p>
+            <div class="safezone-pills">${safeZonePillsHtml}</div>
+            <p>جميع مقرات الوظائف تعتبر آمنة.</p>
           </div>
-          <p>المناطق التالية تعتبر آمنة داخل المدينة:</p>
-          <div class="safezone-pills">${safeZonePillsHtml}</div>
-          <p>جميع مقرات الوظائف تعتبر آمنة.</p>
-        </div>
-      `;
-
-      const healthHtml = `
-        <div class="rule-item">
-          <div class="rule-item-head">
-            <span class="rule-num">1</span>
-            <h4>قوانين الصحة</h4>
-          </div>
-          <p>الالتزام بتقمص دور المريض والمسعف بواقعية، واحترام طاقم المستشفى وعدم افتعال المشاكل أو الشجار داخل المنشآت الطبية.</p>
-        </div>
-      `;
-
-      const justiceHtml = `
-        <div class="rule-item">
-          <div class="rule-item-head">
-            <span class="rule-num">1</span>
-            <h4>قوانين العدل</h4>
-          </div>
-          <p>الالتزام بالأنظمة القضائية والإجراءات القانونية داخل المدينة، واحترام قرارات المحكمة والجهات المختصة أثناء القضايا والمحاكمات.</p>
         </div>
       `;
 
@@ -1108,25 +1190,25 @@
           id: "police-rules",
           title: "قوانين الشرطة",
           count: "خانة واحدة",
-          content: `<div class="rules-stack">${policeHtml}</div>`
+          content: policeHtml
         },
         {
           id: "safe-zones",
           title: "الآمنة",
           count: "خانة واحدة",
-          content: `<div class="rules-stack">${safeZoneHtml}</div>`
+          content: safeZoneHtml
         },
         {
           id: "health-rules",
           title: "قوانين الصحة",
-          count: "قسم القوانين",
-          content: `<div class="rules-stack">${healthHtml}</div>`
+          count: `${healthRulesList.length} بنود`,
+          content: buildNumberedCards(healthRulesList)
         },
         {
           id: "justice-rules",
           title: "قوانين العدل",
-          count: "قسم القوانين",
-          content: `<div class="rules-stack">${justiceHtml}</div>`
+          count: `${justiceRulesList.length} بنود`,
+          content: buildNumberedCards(justiceRulesList)
         }
       ];
 
@@ -1156,11 +1238,29 @@
       });
     }
 
+    // View Switching (Home stays standalone)
+    const viewPanels = document.querySelectorAll(".view-panel");
+    const drawerViewButtons = document.querySelectorAll(".drawer-link[data-view]");
+    const brandHomeLink = document.querySelector(".brand-mini[data-view='home']");
+
+    function showView(viewName) {
+      viewPanels.forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `view-${viewName}`);
+      });
+
+      drawerViewButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     // Drawer Controls
     const drawer = document.getElementById("navDrawer");
     const backdrop = document.getElementById("drawerBackdrop");
     const openDrawerBtn = document.getElementById("openDrawerBtn");
     const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const homeOpenMenuBtn = document.getElementById("homeOpenMenuBtn");
 
     function openDrawer() {
       drawer.classList.add("open");
@@ -1173,11 +1273,22 @@
     }
 
     openDrawerBtn.addEventListener("click", openDrawer);
+    homeOpenMenuBtn.addEventListener("click", openDrawer);
     closeDrawerBtn.addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
 
-    document.querySelectorAll(".drawer-jump").forEach((link) => {
-      link.addEventListener("click", closeDrawer);
+    drawerViewButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetView = btn.getAttribute("data-view");
+        closeDrawer();
+        showView(targetView);
+      });
+    });
+
+    brandHomeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeDrawer();
+      showView("home");
     });
 
     // Store Modal Controls
@@ -1185,12 +1296,10 @@
     const openStoreBtn = document.getElementById("openStoreBtn");
     const closeStoreBtn = document.getElementById("closeStoreBtn");
 
-    function openStoreModal() {
+    openStoreBtn.addEventListener("click", () => {
       closeDrawer();
       storeModal.classList.add("open");
-    }
-
-    openStoreBtn.addEventListener("click", openStoreModal);
+    });
 
     closeStoreBtn.addEventListener("click", () => {
       storeModal.classList.remove("open");
