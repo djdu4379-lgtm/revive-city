@@ -956,7 +956,7 @@
           <div class="mod-head">
             <div>
               <strong>قائمة المود المنظمة</strong>
-              <p class="section-sub">إدارة الأونرات، القوانين، التقديمات، والأفاتار</p>
+              <p class="section-sub">إدارة الأونرات، القوانين، والتقديمات</p>
             </div>
             <button type="button" id="lockModBtn" class="btn btn-secondary btn-sm">إغلاق القائمة</button>
           </div>
@@ -965,7 +965,6 @@
             <button type="button" class="mod-tab active" data-tab="owners">إدارة الأونرات</button>
             <button type="button" class="mod-tab" data-tab="rules">إدارة القوانين</button>
             <button type="button" class="mod-tab" data-tab="apps">التقديمات</button>
-            <button type="button" class="mod-tab" data-tab="avatar">الأفاتار</button>
           </div>
 
           <!-- إدارة الأونرات -->
@@ -1048,28 +1047,6 @@
               <div id="submissionsList"></div>
             </div>
           </div>
-
-          <!-- إضافة وتعديل الأفاتار للقائمة الرئيسية وأعلى اليمين -->
-          <div id="modAvatarSection" class="mod-section">
-            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>أفاتار القائمة الرئيسية وأعلى اليمين</strong>
-              <button type="button" id="resetAvatarBtn" class="btn btn-warn btn-sm">استعادة الأفاتار الافتراضي</button>
-            </div>
-
-            <div class="mod-form">
-              <div class="field">
-                <label for="avatarUrlInput">رابط صورة الأفاتار</label>
-                <input type="url" id="avatarUrlInput" placeholder="https://example.com/avatar.png" />
-              </div>
-              <div class="field">
-                <label for="avatarFileInput">أو اختر صورة من جهازك</label>
-                <input type="file" id="avatarFileInput" accept="image/*" />
-              </div>
-              <div class="field" style="justify-content: flex-end;">
-                <button type="button" id="saveAvatarUrlBtn" class="btn btn-primary btn-sm">حفظ الأفاتار</button>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1083,11 +1060,10 @@
 
   <script>
     const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v13";
-    const RULES_KEY = "revive_city_rules_v13";
-    const APPS_KEY = "revive_city_apps_v13";
-    const SUBMISSIONS_KEY = "revive_city_submissions_v13";
-    const AVATAR_KEY = "revive_city_avatar_v13";
+    const OWNERS_KEY = "revive_city_owners_v14";
+    const RULES_KEY = "revive_city_rules_v14";
+    const APPS_KEY = "revive_city_apps_v14";
+    const SUBMISSIONS_KEY = "revive_city_submissions_v14";
     const DEFAULT_AVATAR_URL = "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png";
 
     const defaultOwners = [
@@ -1166,7 +1142,6 @@
     let rules = loadList(RULES_KEY, defaultRules);
     let apps = loadList(APPS_KEY, defaultApps);
     let submissions = loadSubmissions();
-    let avatarSrc = localStorage.getItem(AVATAR_KEY) || DEFAULT_AVATAR_URL;
     let inspectedAppIndex = null;
     let pendingDecisions = {};
 
@@ -1230,68 +1205,15 @@
       });
     });
 
-    /* Avatar on Main Menu & Top Right */
+    /* Fixed Avatar on Main Menu & Top Right */
     const mainAvatarBox = document.getElementById("mainAvatarBox");
     const topRightAvatarBox = document.getElementById("topRightAvatarBox");
-    const avatarUrlInput = document.getElementById("avatarUrlInput");
-    const avatarFileInput = document.getElementById("avatarFileInput");
-    const saveAvatarUrlBtn = document.getElementById("saveAvatarUrlBtn");
-    const resetAvatarBtn = document.getElementById("resetAvatarBtn");
 
-    function renderFallbackAvatarText() {
-      mainAvatarBox.textContent = "RV";
-      topRightAvatarBox.textContent = "RV";
+    function renderFixedAvatar() {
+      const imgHtml = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
+      mainAvatarBox.innerHTML = imgHtml;
+      topRightAvatarBox.innerHTML = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
     }
-
-    function applyAvatarSrc(newSrc, persistToStorage = true) {
-      avatarSrc = newSrc || "";
-      if (avatarSrc) {
-        if (persistToStorage) {
-          try {
-            localStorage.setItem(AVATAR_KEY, avatarSrc);
-          } catch (err) {
-            // تجاهل في حال تجاوز حجم التخزين المحلي
-          }
-        }
-        const imgHtml = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
-        mainAvatarBox.innerHTML = imgHtml;
-        topRightAvatarBox.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
-      } else {
-        localStorage.removeItem(AVATAR_KEY);
-        renderFallbackAvatarText();
-      }
-
-      if (avatarSrc && !avatarSrc.startsWith("data:")) {
-        avatarUrlInput.value = avatarSrc;
-      } else if (!avatarSrc) {
-        avatarUrlInput.value = "";
-      }
-    }
-
-    saveAvatarUrlBtn.addEventListener("click", () => {
-      let val = avatarUrlInput.value.trim();
-      if (!val) return;
-      if (!/^https?:\/\//i.test(val)) {
-        val = "https://" + val;
-      }
-      applyAvatarSrc(val, true);
-    });
-
-    avatarFileInput.addEventListener("change", () => {
-      const file = avatarFileInput.files && avatarFileInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        applyAvatarSrc(String(reader.result || ""), true);
-      };
-      reader.readAsDataURL(file);
-    });
-
-    resetAvatarBtn.addEventListener("click", () => {
-      avatarFileInput.value = "";
-      localStorage.removeItem(AVATAR_KEY);
-      applyAvatarSrc(DEFAULT_AVATAR_URL, false);
-    });
 
     /* Mod Code Gate */
     const modTriggerBtn = document.getElementById("modTriggerBtn");
@@ -1338,8 +1260,7 @@
     const modSections = {
       owners: document.getElementById("modOwnersSection"),
       rules: document.getElementById("modRulesSection"),
-      apps: document.getElementById("modAppsSection"),
-      avatar: document.getElementById("modAvatarSection")
+      apps: document.getElementById("modAppsSection")
     };
 
     modTabs.forEach((tab) => {
@@ -1757,7 +1678,7 @@
       renderApps();
     });
 
-    applyAvatarSrc(avatarSrc, false);
+    renderFixedAvatar();
     renderOwners();
     renderRules();
     renderApps();
