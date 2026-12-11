@@ -11,15 +11,13 @@
     :root {
       --bg-dark: #140b24;
       --bg-mid: #28134a;
-      --card-bg: rgba(45, 22, 82, 0.84);
+      --card-bg: rgba(45, 22, 82, 0.86);
       --card-border: rgba(216, 180, 254, 0.24);
       --text-main: #f5f3ff;
       --text-muted: #c4b5fd;
       --accent: #a855f7;
       --accent-strong: #e9d5ff;
-      --gold: #fbbf24;
       --ok: #22c55e;
-      --warn: #f59e0b;
       --danger: #ef4444;
     }
 
@@ -46,10 +44,7 @@
       text-decoration: none;
     }
 
-    button,
-    input,
-    select,
-    textarea {
+    button {
       font-family: inherit;
     }
 
@@ -208,8 +203,8 @@
     }
 
     .main-avatar-wrap {
-      width: 116px;
-      height: 116px;
+      width: 118px;
+      height: 118px;
       margin: 0 auto 18px;
       border-radius: 26px;
       background: rgba(168, 85, 247, 0.22);
@@ -273,9 +268,14 @@
       transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-1px);
       border-color: rgba(233, 213, 255, 0.45);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -284,57 +284,21 @@
       border-color: transparent;
     }
 
-    .btn-mod-black {
-      background: #09090b;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      letter-spacing: 0.3px;
-    }
-
-    .btn-mod-black:hover {
-      background: #18181b;
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-
     .btn-secondary {
       background: var(--card-bg);
       color: var(--text-main);
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.82rem;
+      padding: 7px 14px;
+      font-size: 0.84rem;
       border-radius: 9px;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-warn {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .btn-ok {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.35);
-    }
-
-    .btn-confirm {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      color: #ffffff;
-      border-color: transparent;
     }
 
     /* Hidden Drawer Sections by Default */
     .drawer-section {
       display: none;
-      padding: 48px 0;
+      padding: 48px 0 64px;
     }
 
     .drawer-section.active {
@@ -347,7 +311,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .section-title {
@@ -362,48 +326,63 @@
       font-size: 0.94rem;
     }
 
-    /* Owners: Large Cards, 2 Side by Side */
+    /* Luxury Owners with Black Crown */
     .owners-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .owner-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      min-height: 210px;
+      position: relative;
+      background: linear-gradient(160deg, rgba(61, 28, 110, 0.92), rgba(24, 11, 46, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 32px 24px;
+      min-height: 230px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .owner-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
     }
 
     .owner-box {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 10px 20px;
-      border-radius: 14px;
-      background: rgba(251, 191, 36, 0.14);
-      border: 2px solid rgba(251, 191, 36, 0.65);
-      color: var(--gold);
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
 
-    .owner-crown {
-      font-size: 1.35rem;
-      line-height: 1;
+    .owner-crown-svg {
+      width: 17px;
+      height: 17px;
+      fill: #09090b;
+      stroke: #ffffff;
+      stroke-width: 1.6;
+      flex-shrink: 0;
     }
 
     .owner-card h3 {
-      font-size: 1.65rem;
+      font-size: 1.72rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.3;
@@ -411,44 +390,125 @@
 
     .owner-card p {
       color: var(--text-muted);
-      font-size: 1.02rem;
+      font-size: 1rem;
+      max-width: 320px;
     }
 
-    /* Rules */
+    /* Accordion Rule Categories */
+    .rule-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rule-category {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .rule-cat-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .rule-cat-btn:hover {
+      background: rgba(168, 85, 247, 0.14);
+    }
+
+    .rule-cat-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .rule-cat-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .rule-cat-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .rule-cat-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--accent-strong);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .rule-category.open .rule-cat-arrow {
+      transform: rotate(180deg);
+    }
+
+    .rule-cat-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(216, 180, 254, 0.14);
+    }
+
+    .rule-category.open .rule-cat-body {
+      display: block;
+    }
+
     .rules-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     .rule-item {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: flex-start;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 16px 18px;
+      background: rgba(20, 11, 36, 0.58);
+      border: 1px solid rgba(216, 180, 254, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
     }
 
     .rule-num {
-      min-width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 9px;
       background: rgba(168, 85, 247, 0.25);
       color: var(--accent-strong);
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       margin-top: 2px;
     }
 
     .rule-content strong {
       display: block;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
+      color: #ffffff;
       margin-bottom: 3px;
     }
 
@@ -457,28 +517,7 @@
       font-size: 0.92rem;
     }
 
-    .rule-level {
-      margin-right: auto;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .level-high {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .level-mid {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    /* Applications */
+    /* Closed Applications */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -493,7 +532,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .card h3 {
@@ -501,7 +540,7 @@
       font-weight: 800;
       color: #ffffff;
       margin-top: 2px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .card p {
@@ -516,266 +555,9 @@
       border-radius: 8px;
       display: inline-block;
       margin-bottom: 6px;
-    }
-
-    .status-open {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .status-closed {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .app-form-box {
-      display: none;
-      margin-top: 22px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .app-form-box.active {
-      display: block;
-    }
-
-    .app-questions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .submit-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: #86efac;
-      min-height: 22px;
-    }
-
-    .submit-err {
-      color: #fca5a5;
-    }
-
-    /* Bottom Mod Trigger */
-    .bottom-mod {
-      padding: 36px 0 54px;
-      text-align: center;
-    }
-
-    .code-gate {
-      display: none;
-      max-width: 420px;
-      margin: 18px auto 0;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: right;
-    }
-
-    .code-gate.active {
-      display: block;
-    }
-
-    .code-error {
-      color: #fca5a5;
-      font-size: 0.84rem;
-      margin-top: 8px;
-      min-height: 20px;
-    }
-
-    /* Mod Panel */
-    .mod-panel {
-      display: none;
-      background: #200f3d;
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      border-radius: 18px;
-      padding: 22px;
-      margin-top: 24px;
-      text-align: right;
-    }
-
-    .mod-panel.active {
-      display: block;
-    }
-
-    .mod-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .mod-tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .mod-tab {
-      padding: 8px 16px;
-      border-radius: 10px;
-      background: var(--bg-dark);
-      color: var(--text-muted);
-      border: 1px solid var(--card-border);
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mod-tab.active {
-      background: var(--accent-strong);
-      color: var(--bg-dark);
-      border-color: transparent;
-    }
-
-    .mod-section {
-      display: none;
-    }
-
-    .mod-section.active {
-      display: block;
-    }
-
-    .mod-form {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-      background: rgba(20, 11, 36, 0.55);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      background: var(--bg-dark);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--accent-strong);
-    }
-
-    .mod-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .mod-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .mod-row-info strong {
-      display: block;
-      font-size: 0.96rem;
-    }
-
-    .mod-row-info span {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .submissions-box {
-      margin-top: 16px;
-      background: rgba(20, 11, 36, 0.65);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 14px;
-      display: none;
-    }
-
-    .submissions-box.active {
-      display: block;
-    }
-
-    .sub-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-    }
-
-    .sub-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .trash-btn {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .confirm-bar {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--card-border);
-    }
-
-    .confirm-bar.active {
-      display: flex;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     footer {
@@ -788,25 +570,17 @@
 
     @media (max-width: 640px) {
       .owners-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .owner-card {
-        padding: 20px 12px;
-        min-height: 170px;
+        padding: 24px 16px;
+        min-height: 185px;
       }
 
       .owner-card h3 {
-        font-size: 1.25rem;
-      }
-
-      .rule-item {
-        flex-wrap: wrap;
-      }
-
-      .rule-level {
-        margin-right: 48px;
+        font-size: 1.42rem;
       }
     }
   </style>
@@ -838,7 +612,7 @@
   </aside>
 
   <main>
-    <!-- القائمة الرئيسية لحالها مع الأفاتار -->
+    <!-- القائمة الرئيسية -->
     <section id="main-menu" class="entry-hero">
       <div class="container">
         <div id="mainAvatarBox" class="main-avatar-wrap" title="أفاتار القائمة الرئيسية">RV</div>
@@ -851,13 +625,13 @@
       </div>
     </section>
 
-    <!-- الأونرات (تظهر من الثلاث خطوط فقط) -->
+    <!-- الأونرات -->
     <section id="owners" class="drawer-section">
       <div class="container">
         <div class="section-top">
           <div>
             <h2 class="section-title">الأونرات</h2>
-            <p class="section-sub">فريق أونرات رفايف سيتي</p>
+            <p class="section-sub">القيادة العليا لسيرفر رفايف سيتي</p>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
         </div>
@@ -865,189 +639,31 @@
       </div>
     </section>
 
-    <!-- القوانين (تظهر من الثلاث خطوط فقط) -->
+    <!-- القوانين -->
     <section id="rules" class="drawer-section">
       <div class="container">
         <div class="section-top">
           <div>
             <h2 class="section-title">القوانين</h2>
-            <p class="section-sub">القواعد الأساسية داخل السيرفر</p>
+            <p class="section-sub">اضغط على أي قسم لفتح قوانينه وعرض الشرح</p>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
         </div>
-        <div id="rulesList" class="rules-list"></div>
+        <div id="ruleCategories" class="rule-categories"></div>
       </div>
     </section>
 
-    <!-- التقديمات (تظهر من الثلاث خطوط فقط) -->
+    <!-- التقديمات -->
     <section id="applications" class="drawer-section">
       <div class="container">
         <div class="section-top">
           <div>
             <h2 class="section-title">التقديمات</h2>
-            <p class="section-sub">اختر القطاع المناسب وأجب على الأسئلة لتقديم طلبك</p>
+            <p class="section-sub">جميع التقديمات مغلقة حالياً ولا يمكن إرسال طلبات جديدة</p>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
         </div>
-
         <div id="appsGrid" class="grid-3"></div>
-
-        <div id="appFormBox" class="app-form-box">
-          <div class="section-top" style="margin-bottom: 6px;">
-            <h3 id="activeAppTitle" style="font-size: 1.2rem; color: #fff;">نموذج التقديم</h3>
-            <button type="button" id="closeAppFormBtn" class="btn btn-secondary btn-sm">إغلاق</button>
-          </div>
-          <p id="activeAppDesc" class="section-sub"></p>
-
-          <form id="applicationSubmitForm">
-            <input type="hidden" id="selectedAppIndex" value="0" />
-            <div class="app-questions-grid">
-              <div class="field">
-                <label for="applicantRpName">1. اسمك في الرول بلاي</label>
-                <input type="text" id="applicantRpName" placeholder="اكتب اسم شخصيتك في الرول بلاي" required />
-              </div>
-              <div class="field">
-                <label for="applicantAge">2. عمرك (الحد الأقصى 50 سنة)</label>
-                <input type="number" id="applicantAge" min="12" max="50" placeholder="من 12 إلى 50" required />
-              </div>
-              <div class="field">
-                <label for="applicantRobloxName">3. اسم حسابك في روبلوكس</label>
-                <input type="text" id="applicantRobloxName" placeholder="اسم حسابك في روبلوكس" required />
-              </div>
-              <div class="field">
-                <label for="applicantExp">4. خبراتك السابقة في الرول بلاي والقطاع</label>
-                <input type="text" id="applicantExp" placeholder="اكتب خبراتك السابقة" required />
-              </div>
-              <div class="field" style="grid-column: 1 / -1;">
-                <label for="applicantReason">5. لماذا اخترت هذا القطاع وماذا ستقدم له؟</label>
-                <textarea id="applicantReason" rows="3" placeholder="اكتب إجابتك بشكل واضح ومختصر" required></textarea>
-              </div>
-            </div>
-            <div class="card-actions" style="margin-top: 12px;">
-              <button type="submit" class="btn btn-primary btn-sm">إرسال التقديم</button>
-            </div>
-            <div id="submitMsg" class="submit-msg"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- زر المود في آخر الصفحة + رمز الدخول المخفي -->
-    <section id="modBottom" class="bottom-mod">
-      <div class="container">
-        <button type="button" id="modTriggerBtn" class="btn btn-mod-black">Mod Menu</button>
-
-        <div id="codeGate" class="code-gate">
-          <strong>إدخال رمز المود</strong>
-          <form id="codeForm" style="margin-top: 12px;">
-            <div class="field">
-              <label for="modCodeInput">الرمز السري</label>
-              <input type="password" id="modCodeInput" placeholder="أدخل الرمز" autocomplete="off" required />
-            </div>
-            <div class="card-actions" style="margin-top: 12px;">
-              <button type="submit" class="btn btn-primary btn-sm">دخول</button>
-              <button type="button" id="cancelCodeBtn" class="btn btn-secondary btn-sm">إغلاق</button>
-            </div>
-            <div id="codeError" class="code-error"></div>
-          </form>
-        </div>
-
-        <div id="modPanel" class="mod-panel">
-          <div class="mod-head">
-            <div>
-              <strong>قائمة المود المنظمة</strong>
-              <p class="section-sub">إدارة الأونرات، القوانين، والتقديمات</p>
-            </div>
-            <button type="button" id="lockModBtn" class="btn btn-secondary btn-sm">إغلاق القائمة</button>
-          </div>
-
-          <div class="mod-tabs">
-            <button type="button" class="mod-tab active" data-tab="owners">إدارة الأونرات</button>
-            <button type="button" class="mod-tab" data-tab="rules">إدارة القوانين</button>
-            <button type="button" class="mod-tab" data-tab="apps">التقديمات</button>
-          </div>
-
-          <!-- إدارة الأونرات -->
-          <div id="modOwnersSection" class="mod-section active">
-            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>الأونرات (شقى و saleh ثابتين)</strong>
-              <button type="button" id="resetOwnersBtn" class="btn btn-warn btn-sm">استعادة الأونرات الثابتة</button>
-            </div>
-
-            <form id="ownerForm" class="mod-form">
-              <input type="hidden" id="editOwnerIndex" value="-1" />
-              <div class="field">
-                <label for="ownerName">اسم الأونر</label>
-                <input type="text" id="ownerName" placeholder="اسم الأونر" required />
-              </div>
-              <div class="field">
-                <label for="ownerDesc">الوصف المختصر</label>
-                <input type="text" id="ownerDesc" placeholder="وصف مختصر" required />
-              </div>
-              <div class="field" style="justify-content: flex-end;">
-                <div class="card-actions">
-                  <button type="submit" id="saveOwnerBtn" class="btn btn-primary btn-sm">إضافة أونر</button>
-                  <button type="button" id="cancelOwnerEditBtn" class="btn btn-secondary btn-sm" style="display:none;">إلغاء</button>
-                </div>
-              </div>
-            </form>
-
-            <div id="modOwnersList" class="mod-list"></div>
-          </div>
-
-          <!-- إدارة القوانين -->
-          <div id="modRulesSection" class="mod-section">
-            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>إضافة أو تعديل قانون</strong>
-              <button type="button" id="resetRulesBtn" class="btn btn-warn btn-sm">استعادة القوانين الافتراضية</button>
-            </div>
-
-            <form id="ruleForm" class="mod-form">
-              <input type="hidden" id="editRuleIndex" value="-1" />
-              <div class="field">
-                <label for="ruleTitle">عنوان القانون</label>
-                <input type="text" id="ruleTitle" placeholder="عنوان القانون" required />
-              </div>
-              <div class="field">
-                <label for="ruleLevel">المستوى</label>
-                <select id="ruleLevel">
-                  <option value="high">أساسي</option>
-                  <option value="mid">مهم</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="ruleDesc">شرح القانون</label>
-                <input type="text" id="ruleDesc" placeholder="شرح القانون" required />
-              </div>
-              <div class="field" style="justify-content: flex-end;">
-                <div class="card-actions">
-                  <button type="submit" id="saveRuleBtn" class="btn btn-primary btn-sm">إضافة قانون</button>
-                  <button type="button" id="cancelRuleEditBtn" class="btn btn-secondary btn-sm" style="display:none;">إلغاء</button>
-                </div>
-              </div>
-            </form>
-
-            <div id="modRulesList" class="mod-list"></div>
-          </div>
-
-          <!-- التقديمات: قفل/فتح + إظهار التقديمات + قبول/رفض + تأكيد وحذف -->
-          <div id="modAppsSection" class="mod-section">
-            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>حالة التقديمات وإدارة الطلبات</strong>
-              <button type="button" id="resetAppsBtn" class="btn btn-warn btn-sm">استعادة التقديمات</button>
-            </div>
-
-            <div id="modAppsList" class="mod-list"></div>
-
-            <div id="submissionsBox" class="submissions-box">
-              <div class="mod-head" style="margin-bottom: 8px; padding-bottom: 10px;">
-                <strong id="submissionsTitle">التقديمات الحالية</strong>
-                <button type="button" id="closeSubmissionsBtn" class="btn btn-secondary btn-sm">إخفاء التقديمات</button>
-              </div>
-              <div id="submissionsList"></div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -1059,91 +675,131 @@
   </footer>
 
   <script>
-    const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v14";
-    const RULES_KEY = "revive_city_rules_v14";
-    const APPS_KEY = "revive_city_apps_v14";
-    const SUBMISSIONS_KEY = "revive_city_submissions_v14";
     const DEFAULT_AVATAR_URL = "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png";
 
-    const defaultOwners = [
-      { name: "شقى", desc: "أونر رفايف سيتي" },
-      { name: "saleh", desc: "أونر رفايف سيتي" }
-    ];
-
-    const defaultRules = [
+    const ownersData = [
       {
-        title: "تقدير الحياة والواقعية (NVL)",
-        desc: "التصرف بواقعية تامة وتقدير قيمة الحياة أثناء المواقف الخطرة.",
-        level: "high"
+        name: "شقى",
+        desc: "مؤسس وأونر رفايف سيتي — الإشراف العام وتطوير السيرفر"
       },
       {
-        title: "الاحترام وحسن التعامل",
-        desc: "يمنع الإساءة أو الاستفزاز داخل السيرفر وخارجه.",
-        level: "high"
-      },
-      {
-        title: "منع الثغرات والبرامج الخارجية",
-        desc: "يمنع استغلال أي خلل أو استخدام أدوات خارجية.",
-        level: "high"
-      },
-      {
-        title: "عدم خلط معلومات الشخصية",
-        desc: "عدم استخدام معلومات خارج سياق الشخصية الحالية.",
-        level: "mid"
+        name: "saleh",
+        desc: "أونر رفايف سيتي — متابعة النظام والقطاعات والإدارة"
       }
     ];
 
-    const defaultApps = [
+    const ruleCategoriesData = [
+      {
+        id: "rp-rules",
+        title: "قوانين الرول بلاي",
+        hint: "اضغط لعرض قوانين الحياة الواقعية والتصرف داخل السيرفر",
+        rules: [
+          {
+            title: "تقدير الحياة والواقعية (NVL)",
+            desc: "يجب أن تتصرف كإنسان يخاف على حياته عند تهديدك بالسلاح أو في المواقف الخطرة، ولا تستهين بالخطر."
+          },
+          {
+            title: "الالتزام بشخصيتك وعدم خلط المعلومات",
+            desc: "كل ما يحدث خارج السيرفر أو في الديسكورد أو في شخصية أخرى لا يحق لك استخدامه داخل شخصيتك الحالية."
+          },
+          {
+            title: "الاحترام المتبادل ومنع الإزعاج",
+            desc: "الالتزام بالأخلاق والاحترام مع جميع اللاعبين والإداريين، ويمنع السب أو الاستفزاز أو تعطيل اللعب."
+          },
+          {
+            title: "منع استغلال الثغرات والبرامج الخارجية",
+            desc: "يمنع تماماً استغلال أي خلل برمجي أو استخدام أي أدوات أو سكربتات خارجية تمنحك أفضلية غير عادلة."
+          }
+        ]
+      },
+      {
+        id: "police-rules",
+        title: "قوانين الشرطة",
+        hint: "اضغط لعرض قوانين رجال الأمن والمباشرات الميدانية",
+        rules: [
+          {
+            title: "الانضباط والالتزام بالرتبة والتسلسل القيادي",
+            desc: "على رجل الشرطة الالتزام بتعليمات الرتب الأعلى والتصرف بمهنية وانضباط في الميدان والمركز."
+          },
+          {
+            title: "التدرج في استخدام القوة",
+            desc: "يبدأ التعامل بالنداء والتوجيه ثم القوة المناسبة للموقف، ويمنع إطلاق النار العشوائي أو غير المبرر."
+          },
+          {
+            title: "العدالة والحياد أثناء البلاغات والمطاردات",
+            desc: "التعامل مع جميع المواطنين والمشتبه بهم وفق الإجراءات النظامية دون تحيز أو تجاوز للصلاحيات."
+          },
+          {
+            title: "الالتزام بالزي والمعدات الرسمية",
+            desc: "يمنع استخدام مركبات أو أسلحة أو معدات القطاع خارج المهام الرسمية أو بدون إذن."
+          }
+        ]
+      },
+      {
+        id: "health-rules",
+        title: "قوانين الصحة",
+        hint: "اضغط لعرض قوانين الطواقم الطبية والإسعاف",
+        rules: [
+          {
+            title: "الحياد التام أثناء الاشتباكات",
+            desc: "المسعف والطبيب لا يشاركان في القتال ولا ينحازان لأي طرف، ومهمتهما إنقاذ المصابين فقط."
+          },
+          {
+            title: "عدم المباشرة في منطقة خطر نشطة",
+            desc: "لا يتم إسعاف المصاب وسط إطلاق نار أو اشتباك مباشر إلا بعد تأمين الموقع أو خروج المصاب من منطقة الخطر."
+          },
+          {
+            title: "السرعة والجدية في استقبال البلاغات",
+            desc: "التوجه للبلاغات الطبية بجدية وواقعية وتقديم الرعاية للمصاب حسب حالته دون استهتار."
+          },
+          {
+            title: "الالتزام بآداب المهنة داخل المستشفى",
+            desc: "الحفاظ على هدوء ونظام المستشفى والتعامل باحترام مع المراجعين والمرضى."
+          }
+        ]
+      },
+      {
+        id: "justice-rules",
+        title: "قوانين العدل",
+        hint: "اضغط لعرض قوانين القضاء والمحاكمات والأنظمة العدلية",
+        rules: [
+          {
+            title: "الحياد والنزاهة في جميع القضايا",
+            desc: "يجب أن يكون القرار مبنياً على الأدلة والوقائع والنظام فقط بعيداً عن العلاقات الشخصية أو المجاملة."
+          },
+          {
+            title: "احترام إجراءات الجلسات والمرافعات",
+            desc: "الالتزام بالنظام والهدوء أثناء الجلسات وعدم مقاطعة المتحدث إلا بإذن الجهة المختصة."
+          },
+          {
+            title: "الالتزام بالصلاحيات وعدم تجاوز الاختصاص",
+            desc: "كل دور في قطاع العدل يعمل ضمن صلاحياته المحددة ولا يتدخل في قرارات لجان أو جهات أخرى دون وجه حق."
+          },
+          {
+            title: "الشفافية والوضوح في إصدار الأحكام",
+            desc: "توضيح سبب القرار أو الحكم بشكل واضح ومفهوم للأطراف المعنية ضمن سياق الرول بلاي."
+          }
+        ]
+      }
+    ];
+
+    const closedAppsData = [
       {
         title: "تقديم قطاع العدل",
         desc: "ينظم القضايا والمحاكمات ويحفظ الحقوق بالعدل والنظام.",
-        open: true
+        open: false
       },
       {
         title: "تقديم قطاع الشرطة",
         desc: "تحمي المدينة وتكافح الجريمة وتحافظ على الأمن والنظام.",
-        open: true
+        open: false
       },
       {
         title: "تقديم قطاع الصحة",
         desc: "تباشر الإصابات والحالات الطارئة وتقدم الإسعاف والرعاية الطبية.",
-        open: true
+        open: false
       }
     ];
-
-    function loadList(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback.map((x) => ({ ...x }));
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : fallback.map((x) => ({ ...x }));
-      } catch (e) {
-        return fallback.map((x) => ({ ...x }));
-      }
-    }
-
-    function loadSubmissions() {
-      try {
-        const raw = localStorage.getItem(SUBMISSIONS_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveList(key, list) {
-      localStorage.setItem(key, JSON.stringify(list));
-    }
-
-    let owners = loadList(OWNERS_KEY, defaultOwners);
-    let rules = loadList(RULES_KEY, defaultRules);
-    let apps = loadList(APPS_KEY, defaultApps);
-    let submissions = loadSubmissions();
-    let inspectedAppIndex = null;
-    let pendingDecisions = {};
 
     function escapeHtml(text) {
       const div = document.createElement("div");
@@ -1151,7 +807,17 @@
       return div.innerHTML;
     }
 
-    /* Main Menu Alone & Drawer Navigation */
+    /* Fixed Avatar */
+    const mainAvatarBox = document.getElementById("mainAvatarBox");
+    const topRightAvatarBox = document.getElementById("topRightAvatarBox");
+
+    function renderFixedAvatar() {
+      const imgHtml = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
+      mainAvatarBox.innerHTML = imgHtml;
+      topRightAvatarBox.innerHTML = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
+    }
+
+    /* Navigation & Drawer */
     const mainMenuSection = document.getElementById("main-menu");
     const drawerSections = document.querySelectorAll(".drawer-section");
     const navDrawer = document.getElementById("navDrawer");
@@ -1205,483 +871,89 @@
       });
     });
 
-    /* Fixed Avatar on Main Menu & Top Right */
-    const mainAvatarBox = document.getElementById("mainAvatarBox");
-    const topRightAvatarBox = document.getElementById("topRightAvatarBox");
-
-    function renderFixedAvatar() {
-      const imgHtml = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
-      mainAvatarBox.innerHTML = imgHtml;
-      topRightAvatarBox.innerHTML = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
-    }
-
-    /* Mod Code Gate */
-    const modTriggerBtn = document.getElementById("modTriggerBtn");
-    const codeGate = document.getElementById("codeGate");
-    const codeForm = document.getElementById("codeForm");
-    const modCodeInput = document.getElementById("modCodeInput");
-    const cancelCodeBtn = document.getElementById("cancelCodeBtn");
-    const codeError = document.getElementById("codeError");
-    const modPanel = document.getElementById("modPanel");
-    const lockModBtn = document.getElementById("lockModBtn");
-
-    modTriggerBtn.addEventListener("click", () => {
-      codeError.textContent = "";
-      codeGate.classList.toggle("active");
-      if (codeGate.classList.contains("active")) {
-        modCodeInput.focus();
-      }
-    });
-
-    cancelCodeBtn.addEventListener("click", () => {
-      codeGate.classList.remove("active");
-      codeForm.reset();
-      codeError.textContent = "";
-    });
-
-    codeForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (modCodeInput.value.trim() === MOD_CODE) {
-        codeError.textContent = "";
-        codeGate.classList.remove("active");
-        modPanel.classList.add("active");
-        codeForm.reset();
-      } else {
-        codeError.textContent = "الرمز غير صحيح";
-      }
-    });
-
-    lockModBtn.addEventListener("click", () => {
-      modPanel.classList.remove("active");
-    });
-
-    /* Mod Tabs */
-    const modTabs = document.querySelectorAll(".mod-tab");
-    const modSections = {
-      owners: document.getElementById("modOwnersSection"),
-      rules: document.getElementById("modRulesSection"),
-      apps: document.getElementById("modAppsSection")
-    };
-
-    modTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.dataset.tab;
-        modTabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
-        Object.keys(modSections).forEach((key) => {
-          modSections[key].classList.toggle("active", key === target);
-        });
-      });
-    });
-
-    /* Owners CRUD */
+    /* Render Owners with Black Crown */
     const ownersGrid = document.getElementById("ownersGrid");
-    const modOwnersList = document.getElementById("modOwnersList");
-    const ownerForm = document.getElementById("ownerForm");
-    const editOwnerIndex = document.getElementById("editOwnerIndex");
-    const ownerNameInput = document.getElementById("ownerName");
-    const ownerDescInput = document.getElementById("ownerDesc");
-    const saveOwnerBtn = document.getElementById("saveOwnerBtn");
-    const cancelOwnerEditBtn = document.getElementById("cancelOwnerEditBtn");
-    const resetOwnersBtn = document.getElementById("resetOwnersBtn");
 
     function renderOwners() {
-      ownersGrid.innerHTML = owners.map((item) => `
+      ownersGrid.innerHTML = ownersData.map((item) => `
         <div class="owner-card">
           <div class="owner-box">
-            <span class="owner-crown">👑</span>
+            <svg class="owner-crown-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 18l-1-9 6 4 4-7 4 7 6-4-1 9H3zm0 2h18v2H3v-2z" />
+            </svg>
             <span>أونر</span>
           </div>
           <h3>${escapeHtml(item.name)}</h3>
           <p>${escapeHtml(item.desc)}</p>
         </div>
       `).join("");
-
-      modOwnersList.innerHTML = owners.map((item, idx) => `
-        <div class="mod-row">
-          <div class="mod-row-info">
-            <strong>👑 أونر — ${escapeHtml(item.name)}</strong>
-            <span>${escapeHtml(item.desc)}</span>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="startEditOwner(${idx})">تعديل</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteOwner(${idx})">حذف</button>
-          </div>
-        </div>
-      `).join("");
     }
 
-    window.startEditOwner = function(index) {
-      const target = owners[index];
-      if (!target) return;
-      editOwnerIndex.value = String(index);
-      ownerNameInput.value = target.name;
-      ownerDescInput.value = target.desc;
-      saveOwnerBtn.textContent = "حفظ التعديل";
-      cancelOwnerEditBtn.style.display = "inline-flex";
-      ownerNameInput.focus();
-    };
+    /* Render Collapsed Rule Categories */
+    const ruleCategoriesContainer = document.getElementById("ruleCategories");
 
-    window.deleteOwner = function(index) {
-      owners.splice(index, 1);
-      saveList(OWNERS_KEY, owners);
-      if (Number(editOwnerIndex.value) === index) resetOwnerForm();
-      renderOwners();
-    };
-
-    function resetOwnerForm() {
-      editOwnerIndex.value = "-1";
-      ownerForm.reset();
-      saveOwnerBtn.textContent = "إضافة أونر";
-      cancelOwnerEditBtn.style.display = "none";
-    }
-
-    cancelOwnerEditBtn.addEventListener("click", resetOwnerForm);
-
-    resetOwnersBtn.addEventListener("click", () => {
-      owners = defaultOwners.map((x) => ({ ...x }));
-      saveList(OWNERS_KEY, owners);
-      resetOwnerForm();
-      renderOwners();
-    });
-
-    ownerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = ownerNameInput.value.trim();
-      const desc = ownerDescInput.value.trim();
-      if (!name || !desc) return;
-      const idx = Number(editOwnerIndex.value);
-      const entry = { name, desc };
-      if (idx >= 0 && idx < owners.length) {
-        owners[idx] = entry;
-      } else {
-        owners.push(entry);
-      }
-      saveList(OWNERS_KEY, owners);
-      resetOwnerForm();
-      renderOwners();
-    });
-
-    /* Rules CRUD */
-    const rulesList = document.getElementById("rulesList");
-    const modRulesList = document.getElementById("modRulesList");
-    const ruleForm = document.getElementById("ruleForm");
-    const editRuleIndex = document.getElementById("editRuleIndex");
-    const ruleTitleInput = document.getElementById("ruleTitle");
-    const ruleLevelSelect = document.getElementById("ruleLevel");
-    const ruleDescInput = document.getElementById("ruleDesc");
-    const saveRuleBtn = document.getElementById("saveRuleBtn");
-    const cancelRuleEditBtn = document.getElementById("cancelRuleEditBtn");
-    const resetRulesBtn = document.getElementById("resetRulesBtn");
-
-    function renderRules() {
-      rulesList.innerHTML = rules.map((rule, idx) => {
-        const levelClass = rule.level === "mid" ? "level-mid" : "level-high";
-        const levelText = rule.level === "mid" ? "مهم" : "أساسي";
-        return `
+    function renderRuleCategories() {
+      ruleCategoriesContainer.innerHTML = ruleCategoriesData.map((cat) => {
+        const itemsHtml = cat.rules.map((rule, idx) => `
           <div class="rule-item">
             <div class="rule-num">${idx + 1}</div>
             <div class="rule-content">
               <strong>${escapeHtml(rule.title)}</strong>
               <span>${escapeHtml(rule.desc)}</span>
             </div>
-            <span class="rule-level ${levelClass}">${levelText}</span>
           </div>
-        `;
-      }).join("");
+        `).join("");
 
-      modRulesList.innerHTML = rules.map((rule, idx) => {
-        const levelText = rule.level === "mid" ? "مهم" : "أساسي";
         return `
-          <div class="mod-row">
-            <div class="mod-row-info">
-              <strong>${idx + 1}. ${escapeHtml(rule.title)} (${levelText})</strong>
-              <span>${escapeHtml(rule.desc)}</span>
-            </div>
-            <div class="card-actions">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="startEditRule(${idx})">تعديل</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteRule(${idx})">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.startEditRule = function(index) {
-      const target = rules[index];
-      if (!target) return;
-      editRuleIndex.value = String(index);
-      ruleTitleInput.value = target.title;
-      ruleLevelSelect.value = target.level;
-      ruleDescInput.value = target.desc;
-      saveRuleBtn.textContent = "حفظ التعديل";
-      cancelRuleEditBtn.style.display = "inline-flex";
-      ruleTitleInput.focus();
-    };
-
-    window.deleteRule = function(index) {
-      rules.splice(index, 1);
-      saveList(RULES_KEY, rules);
-      if (Number(editRuleIndex.value) === index) resetRuleForm();
-      renderRules();
-    };
-
-    function resetRuleForm() {
-      editRuleIndex.value = "-1";
-      ruleForm.reset();
-      saveRuleBtn.textContent = "إضافة قانون";
-      cancelRuleEditBtn.style.display = "none";
-    }
-
-    cancelRuleEditBtn.addEventListener("click", resetRuleForm);
-
-    resetRulesBtn.addEventListener("click", () => {
-      rules = defaultRules.map((x) => ({ ...x }));
-      saveList(RULES_KEY, rules);
-      resetRuleForm();
-      renderRules();
-    });
-
-    ruleForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = ruleTitleInput.value.trim();
-      const level = ruleLevelSelect.value;
-      const desc = ruleDescInput.value.trim();
-      if (!title || !desc) return;
-      const idx = Number(editRuleIndex.value);
-      const entry = { title, level, desc };
-      if (idx >= 0 && idx < rules.length) {
-        rules[idx] = entry;
-      } else {
-        rules.push(entry);
-      }
-      saveList(RULES_KEY, rules);
-      resetRuleForm();
-      renderRules();
-    });
-
-    /* Applications, Questions & Mod Review with Confirm + Delete */
-    const appsGrid = document.getElementById("appsGrid");
-    const modAppsList = document.getElementById("modAppsList");
-    const resetAppsBtn = document.getElementById("resetAppsBtn");
-    const appFormBox = document.getElementById("appFormBox");
-    const activeAppTitle = document.getElementById("activeAppTitle");
-    const activeAppDesc = document.getElementById("activeAppDesc");
-    const selectedAppIndex = document.getElementById("selectedAppIndex");
-    const applicationSubmitForm = document.getElementById("applicationSubmitForm");
-    const closeAppFormBtn = document.getElementById("closeAppFormBtn");
-    const submitMsg = document.getElementById("submitMsg");
-    const submissionsBox = document.getElementById("submissionsBox");
-    const submissionsTitle = document.getElementById("submissionsTitle");
-    const submissionsList = document.getElementById("submissionsList");
-    const closeSubmissionsBtn = document.getElementById("closeSubmissionsBtn");
-
-    function renderApps() {
-      appsGrid.innerHTML = apps.map((app, idx) => {
-        const statusClass = app.open ? "status-open" : "status-closed";
-        const statusText = app.open ? "التقديم مفتوح" : "التقديم مقفل";
-        return `
-          <div class="card">
-            <div>
-              <span class="app-status ${statusClass}">${statusText}</span>
-              <h3>${escapeHtml(app.title)}</h3>
-              <p>${escapeHtml(app.desc)}</p>
-            </div>
-            <div>
-              <button
-                type="button"
-                class="btn ${app.open ? "btn-primary" : "btn-secondary"} btn-sm"
-                onclick="openAppQuestions(${idx})"
-                ${app.open ? "" : "disabled"}
-              >
-                ${app.open ? "بدء التقديم" : "مقفل"}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      modAppsList.innerHTML = apps.map((app, idx) => `
-        <div class="mod-row">
-          <div class="mod-row-info">
-            <strong>${escapeHtml(app.title)} — ${app.open ? "مفتوح" : "مقفل"}</strong>
-            <span>${escapeHtml(app.desc)}</span>
-          </div>
-          <div class="card-actions">
-            <button
-              type="button"
-              class="btn ${app.open ? "btn-danger" : "btn-ok"} btn-sm"
-              onclick="toggleAppOpen(${idx})"
-            >
-              ${app.open ? "قفل التقديم" : "فتح التقديم"}
+          <div class="rule-category" id="cat-${escapeHtml(cat.id)}">
+            <button type="button" class="rule-cat-btn" aria-expanded="false" onclick="toggleRuleCategory('${escapeHtml(cat.id)}', this)">
+              <div class="rule-cat-main">
+                <span class="rule-cat-title">${escapeHtml(cat.title)} (${cat.rules.length})</span>
+                <span class="rule-cat-hint">${escapeHtml(cat.hint)}</span>
+              </div>
+              <span class="rule-cat-arrow">▾</span>
             </button>
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm"
-              onclick="showAppSubmissions(${idx})"
-            >
-              إظهار التقديمات
+            <div class="rule-cat-body">
+              <div class="rules-list">${itemsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleRuleCategory = function(catId, btnEl) {
+      const box = document.getElementById("cat-" + catId);
+      if (!box) return;
+      const isOpen = box.classList.toggle("open");
+      if (btnEl) {
+        btnEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      }
+    };
+
+    /* Render Closed Applications */
+    const appsGrid = document.getElementById("appsGrid");
+
+    function renderClosedApps() {
+      appsGrid.innerHTML = closedAppsData.map((app) => `
+        <div class="card">
+          <div>
+            <span class="app-status">التقديم مغلق</span>
+            <h3>${escapeHtml(app.title)}</h3>
+            <p>${escapeHtml(app.desc)}</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" disabled>
+              مغلق حالياً
             </button>
           </div>
         </div>
       `).join("");
-
-      if (inspectedAppIndex !== null) {
-        renderSubmissionsForIndex(inspectedAppIndex);
-      }
     }
-
-    window.toggleAppOpen = function(index) {
-      if (!apps[index]) return;
-      apps[index].open = !apps[index].open;
-      saveList(APPS_KEY, apps);
-      if (!apps[index].open && Number(selectedAppIndex.value) === index) {
-        appFormBox.classList.remove("active");
-      }
-      renderApps();
-    };
-
-    window.openAppQuestions = function(index) {
-      const app = apps[index];
-      if (!app || !app.open) return;
-      selectedAppIndex.value = String(index);
-      activeAppTitle.textContent = app.title;
-      activeAppDesc.textContent = app.desc;
-      submitMsg.textContent = "";
-      submitMsg.classList.remove("submit-err");
-      appFormBox.classList.add("active");
-      appFormBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
-
-    closeAppFormBtn.addEventListener("click", () => {
-      appFormBox.classList.remove("active");
-      submitMsg.textContent = "";
-    });
-
-    applicationSubmitForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const idx = Number(selectedAppIndex.value);
-      const app = apps[idx];
-      if (!app || !app.open) return;
-
-      const rpName = document.getElementById("applicantRpName").value.trim();
-      const ageNum = Number(document.getElementById("applicantAge").value);
-      const robloxName = document.getElementById("applicantRobloxName").value.trim();
-      const exp = document.getElementById("applicantExp").value.trim();
-      const reason = document.getElementById("applicantReason").value.trim();
-
-      if (!rpName || !robloxName || !exp || !reason) return;
-      if (Number.isNaN(ageNum) || ageNum < 12 || ageNum > 50) {
-        submitMsg.classList.add("submit-err");
-        submitMsg.textContent = "العمر يجب أن يكون من 12 إلى 50 سنة كحد أقصى.";
-        return;
-      }
-
-      submissions.push({
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        appIndex: idx,
-        appTitle: app.title,
-        rpName,
-        age: ageNum,
-        robloxName,
-        exp,
-        reason
-      });
-      saveList(SUBMISSIONS_KEY, submissions);
-      applicationSubmitForm.reset();
-      submitMsg.classList.remove("submit-err");
-      submitMsg.textContent = "تم إرسال تقديمك بنجاح.";
-
-      if (inspectedAppIndex === idx) {
-        renderSubmissionsForIndex(idx);
-      }
-    });
-
-    window.chooseDecision = function(subId, decision) {
-      pendingDecisions[subId] = decision;
-      if (inspectedAppIndex !== null) {
-        renderSubmissionsForIndex(inspectedAppIndex);
-      }
-    };
-
-    window.confirmAndRemoveSubmission = function(subId) {
-      delete pendingDecisions[subId];
-      submissions = submissions.filter((s) => s.id !== subId);
-      saveList(SUBMISSIONS_KEY, submissions);
-      if (inspectedAppIndex !== null) {
-        renderSubmissionsForIndex(inspectedAppIndex);
-      }
-    };
-
-    window.cancelDecision = function(subId) {
-      delete pendingDecisions[subId];
-      if (inspectedAppIndex !== null) {
-        renderSubmissionsForIndex(inspectedAppIndex);
-      }
-    };
-
-    function renderSubmissionsForIndex(index) {
-      const app = apps[index];
-      if (!app) return;
-      submissionsTitle.textContent = `التقديمات الحالية — ${app.title}`;
-      const list = submissions.filter((s) => s.appIndex === index);
-
-      if (!list.length) {
-        submissionsList.innerHTML = `<p class="section-sub" style="margin-top: 8px;">لا توجد تقديمات حالياً لهذا القطاع.</p>`;
-        return;
-      }
-
-      submissionsList.innerHTML = list.map((item) => {
-        const chosen = pendingDecisions[item.id];
-        const confirmLabel = chosen === "accepted" ? "تأكيد القبول وحذف الطلب" : "تأكيد الرفض وحذف الطلب";
-        const displayRpName = item.rpName || item.name || "غير محدد";
-        return `
-          <div class="sub-card">
-            <div class="sub-top-bar">
-              <div>
-                <strong>1. الاسم في الرول بلاي: ${escapeHtml(displayRpName)}</strong>
-              </div>
-              <div class="card-actions">
-                <button type="button" class="trash-btn" title="حذف التقديم" onclick="confirmAndRemoveSubmission('${escapeHtml(item.id)}')">🗑️</button>
-                <button type="button" class="btn btn-ok btn-sm" onclick="chooseDecision('${escapeHtml(item.id)}', 'accepted')">قبول</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="chooseDecision('${escapeHtml(item.id)}', 'rejected')">رفض</button>
-              </div>
-            </div>
-            <p><strong>2. العمر:</strong> ${escapeHtml(item.age)} سنة</p>
-            <p><strong>3. اسم حساب روبلوكس:</strong> ${escapeHtml(item.robloxName)}</p>
-            <p><strong>4. الخبرات السابقة:</strong> ${escapeHtml(item.exp)}</p>
-            <p><strong>5. سبب اختيار القطاع والإضافة المتوقعة:</strong> ${escapeHtml(item.reason)}</p>
-            <div class="confirm-bar ${chosen ? "active" : ""}">
-              <span class="section-sub">اخترت: <strong>${chosen === "accepted" ? "قبول" : "رفض"}</strong></span>
-              <button type="button" class="btn btn-confirm btn-sm" onclick="confirmAndRemoveSubmission('${escapeHtml(item.id)}')">${confirmLabel}</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="cancelDecision('${escapeHtml(item.id)}')">إلغاء</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.showAppSubmissions = function(index) {
-      inspectedAppIndex = index;
-      submissionsBox.classList.add("active");
-      renderSubmissionsForIndex(index);
-      submissionsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
-
-    closeSubmissionsBtn.addEventListener("click", () => {
-      submissionsBox.classList.remove("active");
-      inspectedAppIndex = null;
-    });
-
-    resetAppsBtn.addEventListener("click", () => {
-      apps = defaultApps.map((x) => ({ ...x }));
-      saveList(APPS_KEY, apps);
-      renderApps();
-    });
 
     renderFixedAvatar();
     renderOwners();
-    renderRules();
-    renderApps();
+    renderRuleCategories();
+    renderClosedApps();
   </script>
 </body>
 </html>
