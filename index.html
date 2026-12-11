@@ -284,6 +284,18 @@
       border-color: transparent;
     }
 
+    .btn-mod-black {
+      background: #09090b;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-mod-black:hover {
+      background: #18181b;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
     .btn-secondary {
       background: var(--card-bg);
       color: var(--text-main);
@@ -891,20 +903,24 @@
             <input type="hidden" id="selectedAppIndex" value="0" />
             <div class="app-questions-grid">
               <div class="field">
-                <label for="applicantRobloxName">1. اسمك في روبلوكس فقط</label>
-                <input type="text" id="applicantRobloxName" placeholder="اسم حسابك في روبلوكس فقط" required />
+                <label for="applicantRpName">1. اسمك في الرول بلاي</label>
+                <input type="text" id="applicantRpName" placeholder="اكتب اسم شخصيتك في الرول بلاي" required />
               </div>
               <div class="field">
                 <label for="applicantAge">2. عمرك (الحد الأقصى 50 سنة)</label>
                 <input type="number" id="applicantAge" min="12" max="50" placeholder="من 12 إلى 50" required />
               </div>
               <div class="field">
-                <label for="applicantExp">3. خبراتك في الرول بلاي والقطاع</label>
+                <label for="applicantRobloxName">3. اسم حسابك في روبلوكس</label>
+                <input type="text" id="applicantRobloxName" placeholder="اسم حسابك في روبلوكس" required />
+              </div>
+              <div class="field">
+                <label for="applicantExp">4. خبراتك السابقة في الرول بلاي والقطاع</label>
                 <input type="text" id="applicantExp" placeholder="اكتب خبراتك السابقة" required />
               </div>
               <div class="field" style="grid-column: 1 / -1;">
-                <label for="applicantReason">4. لماذا اخترت هذا القطاع وماذا ستقدم له؟</label>
-                <textarea id="applicantReason" rows="3" placeholder="اكتب إجابتك بوضوح" required></textarea>
+                <label for="applicantReason">5. لماذا اخترت هذا القطاع وماذا ستقدم له؟</label>
+                <textarea id="applicantReason" rows="3" placeholder="اكتب إجابتك بشكل واضح ومختصر" required></textarea>
               </div>
             </div>
             <div class="card-actions" style="margin-top: 12px;">
@@ -919,7 +935,7 @@
     <!-- زر المود في آخر الصفحة + رمز الدخول المخفي -->
     <section id="modBottom" class="bottom-mod">
       <div class="container">
-        <button type="button" id="modTriggerBtn" class="btn btn-primary">قائمة المود</button>
+        <button type="button" id="modTriggerBtn" class="btn btn-mod-black">Mod Menu</button>
 
         <div id="codeGate" class="code-gate">
           <strong>إدخال رمز المود</strong>
@@ -1067,11 +1083,11 @@
 
   <script>
     const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v9";
-    const RULES_KEY = "revive_city_rules_v9";
-    const APPS_KEY = "revive_city_apps_v9";
-    const SUBMISSIONS_KEY = "revive_city_submissions_v9";
-    const AVATAR_KEY = "revive_city_avatar_v9";
+    const OWNERS_KEY = "revive_city_owners_v11";
+    const RULES_KEY = "revive_city_rules_v11";
+    const APPS_KEY = "revive_city_apps_v11";
+    const SUBMISSIONS_KEY = "revive_city_submissions_v11";
+    const AVATAR_KEY = "revive_city_avatar_v11";
 
     const defaultOwners = [
       { name: "شقى", desc: "أونر رفايف سيتي" },
@@ -1618,12 +1634,13 @@
       const app = apps[idx];
       if (!app || !app.open) return;
 
-      const robloxName = document.getElementById("applicantRobloxName").value.trim();
+      const rpName = document.getElementById("applicantRpName").value.trim();
       const ageNum = Number(document.getElementById("applicantAge").value);
+      const robloxName = document.getElementById("applicantRobloxName").value.trim();
       const exp = document.getElementById("applicantExp").value.trim();
       const reason = document.getElementById("applicantReason").value.trim();
 
-      if (!robloxName || !exp || !reason) return;
+      if (!rpName || !robloxName || !exp || !reason) return;
       if (Number.isNaN(ageNum) || ageNum < 12 || ageNum > 50) {
         submitMsg.classList.add("submit-err");
         submitMsg.textContent = "العمر يجب أن يكون من 12 إلى 50 سنة كحد أقصى.";
@@ -1634,8 +1651,9 @@
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         appIndex: idx,
         appTitle: app.title,
-        robloxName,
+        rpName,
         age: ageNum,
+        robloxName,
         exp,
         reason
       });
@@ -1686,11 +1704,12 @@
       submissionsList.innerHTML = list.map((item) => {
         const chosen = pendingDecisions[item.id];
         const confirmLabel = chosen === "accepted" ? "تأكيد القبول وحذف الطلب" : "تأكيد الرفض وحذف الطلب";
+        const displayRpName = item.rpName || item.name || "غير محدد";
         return `
           <div class="sub-card">
             <div class="sub-top-bar">
               <div>
-                <strong>اسمك في روبلوكس: ${escapeHtml(item.robloxName)} (العمر: ${escapeHtml(item.age)})</strong>
+                <strong>1. الاسم في الرول بلاي: ${escapeHtml(displayRpName)}</strong>
               </div>
               <div class="card-actions">
                 <button type="button" class="trash-btn" title="حذف التقديم" onclick="confirmAndRemoveSubmission('${escapeHtml(item.id)}')">🗑️</button>
@@ -1698,8 +1717,10 @@
                 <button type="button" class="btn btn-danger btn-sm" onclick="chooseDecision('${escapeHtml(item.id)}', 'rejected')">رفض</button>
               </div>
             </div>
-            <p><strong>الخبرات:</strong> ${escapeHtml(item.exp)}</p>
-            <p><strong>السبب والإضافة:</strong> ${escapeHtml(item.reason)}</p>
+            <p><strong>2. العمر:</strong> ${escapeHtml(item.age)} سنة</p>
+            <p><strong>3. اسم حساب روبلوكس:</strong> ${escapeHtml(item.robloxName)}</p>
+            <p><strong>4. الخبرات السابقة:</strong> ${escapeHtml(item.exp)}</p>
+            <p><strong>5. سبب اختيار القطاع والإضافة المتوقعة:</strong> ${escapeHtml(item.reason)}</p>
             <div class="confirm-bar ${chosen ? "active" : ""}">
               <span class="section-sub">اخترت: <strong>${chosen === "accepted" ? "قبول" : "رفض"}</strong></span>
               <button type="button" class="btn btn-confirm btn-sm" onclick="confirmAndRemoveSubmission('${escapeHtml(item.id)}')">${confirmLabel}</button>
