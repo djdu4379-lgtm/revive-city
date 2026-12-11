@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رفايف سيتي | Revive City</title>
+  <title>Revive City | رفايف سيتي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #140b24;
-      --bg-mid: #28134a;
-      --card-bg: rgba(45, 22, 82, 0.86);
-      --card-border: rgba(216, 180, 254, 0.24);
-      --text-main: #f5f3ff;
-      --text-muted: #c4b5fd;
-      --accent: #a855f7;
-      --accent-strong: #e9d5ff;
-      --ok: #22c55e;
+      --bg-main: #07090d;
+      --bg-elevated: #0e121a;
+      --bg-card: #121722;
+      --bg-card-hover: #171e2c;
+      --text-main: #f4f6fa;
+      --text-muted: #9aa5b8;
+      --accent: #e5b84b;
+      --accent-soft: rgba(229, 184, 75, 0.14);
       --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
     }
 
     * {
@@ -33,10 +38,13 @@
 
     body {
       font-family: "Cairo", sans-serif;
-      background: radial-gradient(circle at top, var(--bg-mid), var(--bg-dark) 72%);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(229, 184, 75, 0.12), transparent 45%),
+        var(--bg-main);
       color: var(--text-main);
       line-height: 1.75;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     a {
@@ -45,213 +53,247 @@
     }
 
     button {
-      font-family: inherit;
+      font-family: "Cairo", sans-serif;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header & Right Avatar + Drawer Button */
-    header {
+    /* Top Navigation Bar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 70;
-      background: rgba(20, 11, 36, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .nav {
+      z-index: 40;
+      height: 68px;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 13, 0.84);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
+      padding: 0 20px;
     }
 
-    .header-right-cluster {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .top-right-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(168, 85, 247, 0.22);
-      border: 1.5px solid rgba(216, 180, 254, 0.45);
+    .brand-mini {
       display: flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 0.95rem;
+      gap: 10px;
       font-weight: 800;
-      color: var(--accent-strong);
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
     }
 
-    .top-right-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.08rem;
-      color: var(--accent-strong);
-    }
-
-    .status-dot {
+    .brand-mini-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 10px var(--ok);
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
 
-    .menu-btn {
-      width: 46px;
-      height: 46px;
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      font-size: 1.35rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      transition: 0.2s ease;
     }
 
+    .menu-toggle:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .hamburger {
+      width: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: var(--text-main);
+      border-radius: 2px;
+    }
+
+    /* Drawer & Backdrop */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 4, 16, 0.72);
-      z-index: 80;
-      display: none;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s ease;
     }
 
     .drawer-backdrop.open {
-      display: block;
+      opacity: 1;
+      visibility: visible;
     }
 
     .drawer {
       position: fixed;
       top: 0;
-      right: -300px;
-      width: 280px;
-      max-width: 85vw;
+      right: 0;
+      width: min(320px, 86vw);
       height: 100vh;
-      background: #1d0e36;
-      border-left: 1px solid var(--card-border);
-      z-index: 90;
-      padding: 22px 18px;
+      background: var(--bg-elevated);
+      border-left: 1px solid var(--border-strong);
+      z-index: 70;
+      padding: 24px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: right 0.25s ease;
+      gap: 12px;
+      transform: translateX(100%);
+      transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow);
     }
 
     .drawer.open {
-      right: 0;
+      transform: translateX(0);
     }
 
-    .drawer-top {
+    .drawer-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 14px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--border);
     }
 
-    .drawer button.drawer-item {
-      width: 100%;
-      text-align: right;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .drawer button.drawer-item:hover {
-      background: rgba(168, 85, 247, 0.24);
-    }
-
-    /* Main Menu Alone */
-    .entry-hero {
-      min-height: calc(100vh - 110px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 48px 0;
-    }
-
-    .main-avatar-wrap {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 18px;
-      border-radius: 26px;
-      background: rgba(168, 85, 247, 0.22);
-      border: 2px solid rgba(216, 180, 254, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 2rem;
+    .drawer-title {
       font-weight: 800;
-      color: var(--accent-strong);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      font-size: 1.1rem;
+      color: var(--accent);
     }
 
-    .main-avatar-wrap img {
+    .close-drawer {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: 0.2s ease;
+      text-align: right;
+      width: 100%;
+    }
+
+    .drawer-link:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateX(-3px);
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .server-avatar-wrap {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), rgba(229, 184, 75, 0.2));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(229, 184, 75, 0.18);
+      margin-bottom: 22px;
+    }
+
+    .server-avatar {
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       object-fit: cover;
+      background: var(--bg-card);
       display: block;
     }
 
-    .badge {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--accent-strong);
-      font-size: 0.86rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      color: var(--accent);
+      font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 14px;
     }
 
-    .entry-hero h1 {
-      font-size: clamp(2.05rem, 5.2vw, 3.3rem);
-      font-weight: 800;
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
       margin-bottom: 12px;
-      color: #ffffff;
     }
 
-    .entry-hero p {
+    .hero p {
       max-width: 660px;
-      margin: 0 auto 26px;
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
     .btn {
@@ -259,66 +301,63 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: 1px solid var(--card-border);
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      border-color: rgba(233, 213, 255, 0.45);
-    }
-
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.96rem;
+      transition: 0.2s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #a855f7, #7e22ce);
-      color: #ffffff;
-      border-color: transparent;
+      background: var(--accent);
+      color: #0b0d12;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
     }
 
     .btn-secondary {
-      background: var(--card-bg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
       color: var(--text-main);
     }
 
-    .btn-sm {
-      padding: 7px 14px;
-      font-size: 0.84rem;
-      border-radius: 9px;
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
     }
 
-    /* Hidden Drawer Sections by Default */
-    .drawer-section {
-      display: none;
-      padding: 48px 0 64px;
+    /* Sections */
+    section.page-section {
+      padding-top: 56px;
     }
 
-    .drawer-section.active {
-      display: block;
-    }
-
-    .section-top {
+    .section-head {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
     .section-title {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: #ffffff;
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--accent);
+      display: inline-block;
     }
 
     .section-sub {
@@ -326,634 +365,823 @@
       font-size: 0.94rem;
     }
 
-    /* Luxury Owners with Black Crown */
+    /* Founders Grid */
     .owners-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
     }
 
     .owner-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(61, 28, 110, 0.92), rgba(24, 11, 46, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 22px;
-      padding: 32px 24px;
-      min-height: 230px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(229, 184, 75, 0.08), transparent 55%),
+        var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
-      overflow: hidden;
+      gap: 10px;
+      transition: 0.22s ease;
     }
 
-    .owner-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    .owner-card:hover {
+      border-color: rgba(229, 184, 75, 0.42);
+      transform: translateY(-3px);
     }
 
-    .owner-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      background: #09090b;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.92rem;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-    }
-
-    .owner-crown-svg {
-      width: 17px;
-      height: 17px;
-      fill: #09090b;
-      stroke: #ffffff;
-      stroke-width: 1.6;
+    .owner-avatar-stage {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 6px auto 8px;
       flex-shrink: 0;
     }
 
+    .owner-crown-badge {
+      position: absolute;
+      top: -11px;
+      left: -11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #090b0f;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+      display: grid;
+      place-items: center;
+      transform: rotate(-24deg);
+      z-index: 2;
+    }
+
+    .owner-crown-svg {
+      width: 19px;
+      height: 19px;
+      fill: #0b0d12;
+      stroke: #ffffff;
+      stroke-width: 1.35;
+      display: block;
+    }
+
+    .owner-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(229, 184, 75, 0.65));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .owner-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.65rem;
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    .owner-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
     .owner-card h3 {
-      font-size: 1.72rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.3;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-main);
     }
 
     .owner-card p {
       color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 320px;
+      font-size: 0.95rem;
+      max-width: 310px;
     }
 
-    /* Accordion Rule Categories */
-    .rule-categories {
+    /* Accordion Rules */
+    .accordion-list {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .rule-category {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: var(--shadow);
     }
 
-    .rule-cat-btn {
+    .accordion-trigger {
       width: 100%;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      padding: 18px 20px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       text-align: right;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .rule-cat-btn:hover {
-      background: rgba(168, 85, 247, 0.14);
-    }
-
-    .rule-cat-main {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .rule-cat-title {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      color: #ffffff;
+      transition: 0.2s ease;
     }
 
-    .rule-cat-hint {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .accordion-trigger:hover {
+      background: var(--bg-card-hover);
     }
 
-    .rule-cat-arrow {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(168, 85, 247, 0.22);
-      border: 1px solid var(--card-border);
-      display: inline-flex;
+    .accordion-left {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      color: var(--accent-strong);
-      transition: transform 0.2s ease;
+      gap: 12px;
+    }
+
+    .accordion-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .accordion-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: transform 0.25s ease;
       flex-shrink: 0;
     }
 
-    .rule-category.open .rule-cat-arrow {
+    .accordion-item.open .accordion-icon {
       transform: rotate(180deg);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    .rule-cat-body {
+    .accordion-panel {
       display: none;
-      padding: 0 18px 18px;
-      border-top: 1px solid rgba(216, 180, 254, 0.14);
+      padding: 0 22px 22px;
+      border-top: 1px solid var(--border);
     }
 
-    .rule-category.open .rule-cat-body {
+    .accordion-item.open .accordion-panel {
       display: block;
+      padding-top: 18px;
     }
 
-    .rules-list {
+    .rules-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 12px;
     }
 
     .rule-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+    }
+
+    .rule-item-head {
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: rgba(20, 11, 36, 0.58);
-      border: 1px solid rgba(216, 180, 254, 0.16);
-      border-radius: 12px;
-      padding: 14px 16px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
     .rule-num {
-      min-width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: rgba(168, 85, 247, 0.25);
-      color: var(--accent-strong);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      margin-top: 2px;
-    }
-
-    .rule-content strong {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 3px;
-    }
-
-    .rule-content span {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    /* Closed Applications */
-    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .card h3 {
-      font-size: 1.18rem;
+    .rule-item h4 {
+      font-size: 1rem;
       font-weight: 800;
-      color: #ffffff;
-      margin-top: 2px;
-      margin-bottom: 6px;
+      color: var(--text-main);
     }
 
-    .card p {
+    .rule-item p {
       color: var(--text-muted);
       font-size: 0.94rem;
+      white-space: pre-line;
     }
 
-    .app-status {
-      font-size: 0.8rem;
+    .sub-bullets {
+      margin-top: 10px;
+      padding-right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .safezone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .safezone-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(229, 184, 75, 0.1);
+      border: 1px solid rgba(229, 184, 75, 0.28);
+      color: var(--text-main);
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      display: inline-block;
+    }
+
+    /* Applications Section */
+    .apply-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .apply-info h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
       margin-bottom: 6px;
-      background: rgba(239, 68, 68, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .apply-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    .btn-disabled {
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
+      cursor: not-allowed;
+      opacity: 0.9;
     }
 
+    /* Store Notice Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .modal-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
     footer {
-      border-top: 1px solid var(--card-border);
-      padding: 22px 0;
+      border-top: 1px solid var(--border);
+      padding: 26px 20px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
-    @media (max-width: 640px) {
-      .owners-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 0 14px;
       }
 
-      .owner-card {
-        padding: 24px 16px;
-        min-height: 185px;
+      .accordion-trigger {
+        padding: 16px;
+        font-size: 1rem;
       }
 
-      .owner-card h3 {
-        font-size: 1.42rem;
+      .accordion-panel {
+        padding: 0 14px 16px;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="header-right-cluster">
-        <div id="topRightAvatarBox" class="top-right-avatar" title="أفاتار أعلى اليمين">RV</div>
-        <a href="#main-menu" class="brand" id="headerHomeLink">
-          <span class="status-dot"></span>
-          <span>رفايف سيتي | Revive City</span>
-        </a>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <a href="#top" class="brand-mini">
+      <span class="brand-mini-dot"></span>
+      <span>Revive City | رفايف سيتي</span>
+    </a>
+
+    <button class="menu-toggle" id="openDrawerBtn" type="button" aria-label="فتح القائمة الجانبية">
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
-      <button type="button" id="openDrawerBtn" class="menu-btn" aria-label="فتح القائمة">☰</button>
-    </div>
+    </button>
   </header>
 
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="navDrawer" class="drawer" aria-label="قائمة التنقل">
-    <div class="drawer-top">
-      <strong>قائمة التنقل</strong>
-      <button type="button" id="closeDrawerBtn" class="btn btn-secondary btn-sm">✕</button>
+  <!-- Drawer Backdrop & Navigation -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="navDrawer" aria-label="القائمة الجانبية">
+    <div class="drawer-header">
+      <span class="drawer-title">قائمة رفايف سيتي</span>
+      <button class="close-drawer" id="closeDrawerBtn" type="button" aria-label="إغلاق القائمة">✕</button>
     </div>
-    <button type="button" class="drawer-item" data-section="main-menu">القائمة الرئيسية</button>
-    <button type="button" class="drawer-item" data-section="owners">الأونرات</button>
-    <button type="button" class="drawer-item" data-section="rules">القوانين</button>
-    <button type="button" class="drawer-item" data-section="applications">التقديمات</button>
+
+    <nav class="drawer-nav">
+      <a href="#top" class="drawer-link drawer-jump">
+        <span>القائمة الرئيسية</span>
+        <span>←</span>
+      </a>
+      <a href="#owners" class="drawer-link drawer-jump">
+        <span>المؤسسين</span>
+        <span>←</span>
+      </a>
+      <a href="#rules" class="drawer-link drawer-jump">
+        <span>القوانين</span>
+        <span>←</span>
+      </a>
+      <a href="#applications" class="drawer-link drawer-jump">
+        <span>التقديمات</span>
+        <span class="status-pill">مغلق</span>
+      </a>
+      <button type="button" class="drawer-link" id="openStoreBtn">
+        <span>المتجر</span>
+        <span class="status-pill">مغلق حالياً</span>
+      </button>
+    </nav>
   </aside>
 
-  <main>
-    <!-- القائمة الرئيسية -->
-    <section id="main-menu" class="entry-hero">
-      <div class="container">
-        <div id="mainAvatarBox" class="main-avatar-wrap" title="أفاتار القائمة الرئيسية">RV</div>
-        <div class="badge">Revive City • القائمة الرئيسية</div>
-        <h1>رفايف سيتي للحياة الواقعية رول بلاي</h1>
-        <p>
-          مرحباً بك في رفايف سيتي للحياة الواقعية رول بلاي؛ افتح القائمة من الثلاث خطوط للانتقال إلى الأونرات، القوانين، أو التقديمات.
-        </p>
-        <button type="button" id="heroMenuBtn" class="btn btn-primary">فتح القائمة ☰</button>
+  <!-- Main Content -->
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="server-avatar-wrap">
+        <img
+          id="serverAvatarImg"
+          class="server-avatar"
+          src="https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png"
+          alt="شعار سيرفر Revive City"
+        />
+      </div>
+
+      <div class="hero-badge">Revive City Roleplay</div>
+      <h1>مرحباً بك في رفايف سيتي</h1>
+      <p>
+        مجتمع رول بلاي يركز على جودة التقمص، احترام القوانين، وتجربة لعب متوازنة وممتعة لجميع اللاعبين.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#rules" class="btn btn-primary">تصفح القوانين</a>
+        <a href="#owners" class="btn btn-secondary">المؤسسين</a>
       </div>
     </section>
 
-    <!-- الأونرات -->
-    <section id="owners" class="drawer-section">
-      <div class="container">
-        <div class="section-top">
-          <div>
-            <h2 class="section-title">الأونرات</h2>
-            <p class="section-sub">القيادة العليا لسيرفر رفايف سيتي</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
-        </div>
-        <div id="ownersGrid" class="owners-grid"></div>
+    <!-- Founders Section -->
+    <section class="page-section" id="owners">
+      <div class="section-head">
+        <h2 class="section-title">المؤسسين</h2>
+        <span class="section-sub">قيادة وإدارة سيرفر رفايف سيتي</span>
       </div>
+
+      <div class="owners-grid" id="ownersGrid"></div>
     </section>
 
-    <!-- القوانين -->
-    <section id="rules" class="drawer-section">
-      <div class="container">
-        <div class="section-top">
-          <div>
-            <h2 class="section-title">القوانين</h2>
-            <p class="section-sub">اضغط على أي قسم لفتح قوانينه وعرض الشرح</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
-        </div>
-        <div id="ruleCategories" class="rule-categories"></div>
+    <!-- Rules Section -->
+    <section class="page-section" id="rules">
+      <div class="section-head">
+        <h2 class="section-title">القوانين</h2>
+        <span class="section-sub">اضغط على أي قسم لفتح أو طي تفاصيل القوانين</span>
       </div>
+
+      <div class="accordion-list" id="rulesAccordion"></div>
     </section>
 
-    <!-- التقديمات -->
-    <section id="applications" class="drawer-section">
-      <div class="container">
-        <div class="section-top">
-          <div>
-            <h2 class="section-title">التقديمات</h2>
-            <p class="section-sub">جميع التقديمات مغلقة حالياً ولا يمكن إرسال طلبات جديدة</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="showMainMenuOnly()">العودة للقائمة الرئيسية</button>
+    <!-- Applications Section -->
+    <section class="page-section" id="applications">
+      <div class="section-head">
+        <h2 class="section-title">التقديمات</h2>
+        <span class="section-sub">حالة التقديم في السيرفر</span>
+      </div>
+
+      <div class="apply-card">
+        <div class="apply-info">
+          <h3>
+            <span>التقديمات مغلقة حالياً</span>
+            <span class="status-pill">مغلق</span>
+          </h3>
+          <p>
+            باب التقديمات متوقف في الوقت الحالي للجميع. سيتم الإعلان عن فتح التقديمات رسمياً عند توفر شواغر جديدة.
+          </p>
         </div>
-        <div id="appsGrid" class="grid-3"></div>
+
+        <button type="button" class="btn btn-disabled" disabled aria-disabled="true">
+          التقديم مغلق حالياً
+        </button>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      رفايف سيتي | Revive City — جميع الحقوق محفوظة
+  <!-- Store Closed Modal -->
+  <div class="modal-backdrop" id="storeModal" role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
+    <div class="modal-card">
+      <span class="modal-badge">المتجر</span>
+      <h3 id="storeModalTitle">المتجر مغلق حالياً</h3>
+      <p>متجر سيرفر رفايف سيتي مغلق حالياً ولا تتوفر عمليات شراء في الوقت الحالي.</p>
+      <button type="button" class="btn btn-primary" id="closeStoreBtn">حسناً</button>
     </div>
+  </div>
+
+  <footer>
+    Revive City &copy; <span id="yearSpan"></span> — جميع الحقوق محفوظة.
   </footer>
 
   <script>
-    const DEFAULT_AVATAR_URL = "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png";
+    const SERVER_AVATAR_URL =
+      "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/622BB4CB-9DF0-456E-8A46-F0BC55D28ADC.png";
 
     const ownersData = [
       {
-        name: "شقى",
-        desc: "مؤسس وأونر رفايف سيتي — الإشراف العام وتطوير السيرفر"
+        name: "أحمد الغانمي",
+        roleTitle: "مؤسس",
+        desc: "مسؤول عن سيرفر الدسكورد بالكامل ومسؤول الإدارة",
+        avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0414.jpeg"
       },
       {
-        name: "saleh",
-        desc: "أونر رفايف سيتي — متابعة النظام والقطاعات والإدارة"
+        name: "صالح",
+        roleTitle: "مؤسس",
+        desc: "أونر شيب ومبرمج الماب",
+        avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0415.jpeg"
       }
     ];
 
-    const ruleCategoriesData = [
+    const rpRulesList = [
       {
-        id: "rp-rules",
-        title: "قوانين الرول بلاي",
-        hint: "اضغط لعرض قوانين الحياة الواقعية والتصرف داخل السيرفر",
-        rules: [
-          {
-            title: "تقدير الحياة والواقعية (NVL)",
-            desc: "يجب أن تتصرف كإنسان يخاف على حياته عند تهديدك بالسلاح أو في المواقف الخطرة، ولا تستهين بالخطر."
-          },
-          {
-            title: "الالتزام بشخصيتك وعدم خلط المعلومات",
-            desc: "كل ما يحدث خارج السيرفر أو في الديسكورد أو في شخصية أخرى لا يحق لك استخدامه داخل شخصيتك الحالية."
-          },
-          {
-            title: "الاحترام المتبادل ومنع الإزعاج",
-            desc: "الالتزام بالأخلاق والاحترام مع جميع اللاعبين والإداريين، ويمنع السب أو الاستفزاز أو تعطيل اللعب."
-          },
-          {
-            title: "منع استغلال الثغرات والبرامج الخارجية",
-            desc: "يمنع تماماً استغلال أي خلل برمجي أو استخدام أي أدوات أو سكربتات خارجية تمنحك أفضلية غير عادلة."
-          }
-        ]
+        title: "قوانين الحياة الجديدة - NLR",
+        body: "في حال اغمائك بشكل كامل لا يمكنك الكلام او الحركة او فعل أي شيء في حال تم اسقاطك من قبل شخص وتم انعاشك من قبل مسعفين تستطيع تذكر جميع الاحداث في حال تم اعطائك ابرة \"في العيادة الخاصة\" من احد اللاعبين اللذين لديهم عداوة معك لا تستطيع تذكر أي شي حصل لك ( منها العداوات او الاحداث )"
       },
       {
-        id: "police-rules",
-        title: "قوانين الشرطة",
-        hint: "اضغط لعرض قوانين رجال الأمن والمباشرات الميدانية",
-        rules: [
-          {
-            title: "الانضباط والالتزام بالرتبة والتسلسل القيادي",
-            desc: "على رجل الشرطة الالتزام بتعليمات الرتب الأعلى والتصرف بمهنية وانضباط في الميدان والمركز."
-          },
-          {
-            title: "التدرج في استخدام القوة",
-            desc: "يبدأ التعامل بالنداء والتوجيه ثم القوة المناسبة للموقف، ويمنع إطلاق النار العشوائي أو غير المبرر."
-          },
-          {
-            title: "العدالة والحياد أثناء البلاغات والمطاردات",
-            desc: "التعامل مع جميع المواطنين والمشتبه بهم وفق الإجراءات النظامية دون تحيز أو تجاوز للصلاحيات."
-          },
-          {
-            title: "الالتزام بالزي والمعدات الرسمية",
-            desc: "يمنع استخدام مركبات أو أسلحة أو معدات القطاع خارج المهام الرسمية أو بدون إذن."
-          }
-        ]
+        title: "PowerGaming - الباور جيمنج",
+        body: "استخدام الوسائل غير موجودة في اللعبة للحصول على ميزة أو عدم التوافق مع العالم بطريقة معقولة وبشكل واقعي ومنها التالي وهناك الكثير من المواقف والامثلة التي تندرج تحت Powergaming"
       },
       {
-        id: "health-rules",
-        title: "قوانين الصحة",
-        hint: "اضغط لعرض قوانين الطواقم الطبية والإسعاف",
-        rules: [
-          {
-            title: "الحياد التام أثناء الاشتباكات",
-            desc: "المسعف والطبيب لا يشاركان في القتال ولا ينحازان لأي طرف، ومهمتهما إنقاذ المصابين فقط."
-          },
-          {
-            title: "عدم المباشرة في منطقة خطر نشطة",
-            desc: "لا يتم إسعاف المصاب وسط إطلاق نار أو اشتباك مباشر إلا بعد تأمين الموقع أو خروج المصاب من منطقة الخطر."
-          },
-          {
-            title: "السرعة والجدية في استقبال البلاغات",
-            desc: "التوجه للبلاغات الطبية بجدية وواقعية وتقديم الرعاية للمصاب حسب حالته دون استهتار."
-          },
-          {
-            title: "الالتزام بآداب المهنة داخل المستشفى",
-            desc: "الحفاظ على هدوء ونظام المستشفى والتعامل باحترام مع المراجعين والمرضى."
-          }
-        ]
+        title: "الخوف على الحياة - NVL",
+        body: "عدم الخوف بشكل واقعي على حياتك عندما تتعرض للتهديد بالأسلحة أو بأذى شديد من وسائل أخرى يعتبر الخوف على الحياة شي اساسي ومهم جدا\nمثال : اذا كان هناك اداة تعرض حياتك للخطر"
       },
       {
-        id: "justice-rules",
-        title: "قوانين العدل",
-        hint: "اضغط لعرض قوانين القضاء والمحاكمات والأنظمة العدلية",
-        rules: [
-          {
-            title: "الحياد والنزاهة في جميع القضايا",
-            desc: "يجب أن يكون القرار مبنياً على الأدلة والوقائع والنظام فقط بعيداً عن العلاقات الشخصية أو المجاملة."
-          },
-          {
-            title: "احترام إجراءات الجلسات والمرافعات",
-            desc: "الالتزام بالنظام والهدوء أثناء الجلسات وعدم مقاطعة المتحدث إلا بإذن الجهة المختصة."
-          },
-          {
-            title: "الالتزام بالصلاحيات وعدم تجاوز الاختصاص",
-            desc: "كل دور في قطاع العدل يعمل ضمن صلاحياته المحددة ولا يتدخل في قرارات لجان أو جهات أخرى دون وجه حق."
-          },
-          {
-            title: "الشفافية والوضوح في إصدار الأحكام",
-            desc: "توضيح سبب القرار أو الحكم بشكل واضح ومفهوم للأطراف المعنية ضمن سياق الرول بلاي."
-          }
+        title: "Metagaming الميتا جيمنج",
+        body: "اي معلومة تحصل عليها من خارج المدينة مثال معلومة حصلت عليها من بث او دسكورد او مقطع باليوتيوب كلها تعتبر مخالفة"
+      },
+      {
+        title: "القتل العشوائي - RDM",
+        body: "قتل الأشخاص دون سبب, تهديد, بصورة عشوائية او بدون عداوة يعتبر القتل العشوائي ممنوع ومخالف للنظام العام للسيرفر."
+      },
+      {
+        title: "قانون تقدير الحياة - NWL",
+        body: "هي الحفاظ على حياتك وحياة الآخرين، وعدم التهور، وأن لا تستهين بقتل الأشخاص، وأن لا تقاوم المجرم أو الشرطة او اي شحص يحمل سلاح مهما كان خصوصاً اذا كنت أعزل، وهذا لا يمنع استعمال حق الدفاع عن النفس عند الضرورة التي تمنعك من طلب مساعدة الشرطة، وبكل الأحوال يجب محاورة اللاعب بشكل جيد والتفاوض معه قبل الشروع بأي عمل يعرض حياة اللاعب الآخر للخطر."
+      },
+      {
+        title: "قوانين عامه",
+        body: "",
+        bullets: [
+          "تمنع الاتفاقيات خارج الرول بلاي .",
+          "يمنع اهانة الشخص المسقط بتاتاً .",
+          "يجب عليك بناء كركتر خاص فيك وتتقمص بشكل ممتاز بالاقوال والافعال",
+          "ممنوع اذ اسقطت تكتب ب الشات او تتكلم الا في حال تقمص الرول مثل اعع و الخ)",
+          "في حال تحللت يجب عليك نسيان المتسبب بموتك ."
         ]
       }
     ];
 
-    const closedAppsData = [
-      {
-        title: "تقديم قطاع العدل",
-        desc: "ينظم القضايا والمحاكمات ويحفظ الحقوق بالعدل والنظام.",
-        open: false
-      },
-      {
-        title: "تقديم قطاع الشرطة",
-        desc: "تحمي المدينة وتكافح الجريمة وتحافظ على الأمن والنظام.",
-        open: false
-      },
-      {
-        title: "تقديم قطاع الصحة",
-        desc: "تباشر الإصابات والحالات الطارئة وتقدم الإسعاف والرعاية الطبية.",
-        open: false
-      }
+    const policeRulesText = `يجب أن يكون رجل الأمن مهذب تجاه المواطنين ومع زملائهم , يجب أن يكون لبقاً في أداء واجبه، متحكم في اعصابه ويتحمل أقصى درجات الصبر والتقدير.
+حتى في مواجهة الاستفزاز الشديد. لا يجوز لهم استخدام لغة أو إيماءات بذيئة أو عنيفة تجاه المواطنين أو زملائه في شرطة رفايف سيتي.
+
+لا يجوز لرجال الأمن ارتكاب أي عمل من أعمال الفساد. وعليهم أيضا معارضة ومكافحة كل هذه الأعمال بصرامة و الإبلاغ عنها.
+
+يجب على رجال الأمن تطبيق القانون ، في أدائهم لواجبهم ، احترام وحماية كرامة الإنسان والحفاظ على حقوق الإنسان لجميع الأشخاص ودعمها.
+لا يجوز لرجال الأمن استخدام القوة الإجبارية إلا عند الضرورة القصوى او عند الاعتداء عليه بالضرر ويكون بالقدر المطلوب لأداء واجبهم.
+
+يمكن لرجل الأمن ممارسة عمله و تطبيق القانون كلما اقتضت الظروف ذلك ، سواء أكان بالزي الرسمي أو حتى وهو خارج العمل
+
+يجب الحفاظ على سرية الأمور العسكرية ذات الطبيعة السرية التي في متناول رجل الأمن عند تطبيق القانون ، ما لم يتطلب أداء الواجب أو متطلبات العدالة خلاف ذلك بشكل صارم.
+
+يجب على رجال الأمن ضمان الحماية الكاملة لصحة الأشخاص المحتجزين لديهم ،ويجب عليهم اتخاذ إجراءات فورية لتأمين العناية الطبية عند الاقتضاء.
+
+تعتبر الخيانة او التمرد انهيارًا خطيرًا في الانضباط والنظام داخل حكومة رفايف سيتي. لذلك، فإن أي رجل امن يكون متمردًا تجاه حكومة رفايف سيتي يخضع لإجراءات تأديبية قد تؤدي إلى إنهاء الخدمة أو الإعدام بالرصاص.
+
+يشمل التمرد او الخيانة ما يلي:-
+لغة وقحة أو مسيئة أو أفعال تجاه الضابط المشرف أو غيره. ( عضو معين للقيادة) .
+الإخفاق أو الرفض المتعمد للامتثال لأمر قانوني صادر عن هذا الضابط أو من القيادات .
+السخرية من أوامر عضو معين في القيادة أو الضابط المشرف سواء حضورهم او غيابهم .
+
+لا يجوز لرجال الأمن ، في أي وقت ، عدم احترام رئيسهم بأي طريقة كانت.`;
+
+    const safeZonesList = [
+      "المحكمة",
+      "مركز الشرطة",
+      "المستشفى",
+      "المعرض",
+      "مركز الوظائف",
+      "الشقق",
+      "جميع مقرات الوظائف تعتبر آمنة"
     ];
 
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = String(text ?? "");
-      return div.innerHTML;
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    /* Fixed Avatar */
-    const mainAvatarBox = document.getElementById("mainAvatarBox");
-    const topRightAvatarBox = document.getElementById("topRightAvatarBox");
+    function renderOwners() {
+      const ownersGrid = document.getElementById("ownersGrid");
+      ownersGrid.innerHTML = ownersData
+        .map((item) => {
+          const initial = escapeHtml((item.name || "M").trim().charAt(0).toUpperCase());
+          const hasAvatar = Boolean(item.avatar && item.avatar.trim());
+          const avatarContent = hasAvatar
+            ? `<img src="${escapeHtml(item.avatar.trim())}" alt="${escapeHtml(item.name)}" onerror="this.remove(); this.parentElement.textContent='${initial}';" />`
+            : initial;
+          const crownLabel = escapeHtml(`${item.roleTitle || "مؤسس"} ${item.name || ""}`.trim());
 
-    function renderFixedAvatar() {
-      const imgHtml = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
-      mainAvatarBox.innerHTML = imgHtml;
-      topRightAvatarBox.innerHTML = `<img src="${escapeHtml(DEFAULT_AVATAR_URL)}" alt="أفاتار RV" onerror="this.parentElement.textContent='RV'" />`;
+          return `
+            <article class="owner-card">
+              <div class="owner-avatar-stage">
+                <span class="owner-crown-badge" title="${crownLabel}" aria-label="${crownLabel}">
+                  <svg class="owner-crown-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 18l-1-9 6 4 4-7 4 7 6-4-1 9H3zm0 2h18v2H3v-2z" />
+                  </svg>
+                </span>
+                <div class="owner-avatar">
+                  <div class="owner-avatar-inner">${avatarContent}</div>
+                </div>
+              </div>
+              <h3>${escapeHtml(item.name)}</h3>
+              <p>${escapeHtml(item.desc)}</p>
+            </article>
+          `;
+        })
+        .join("");
     }
 
-    /* Navigation & Drawer */
-    const mainMenuSection = document.getElementById("main-menu");
-    const drawerSections = document.querySelectorAll(".drawer-section");
-    const navDrawer = document.getElementById("navDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function renderRulesAccordion() {
+      const container = document.getElementById("rulesAccordion");
+
+      const rpItemsHtml = rpRulesList
+        .map((rule, idx) => {
+          const bulletsHtml =
+            Array.isArray(rule.bullets) && rule.bullets.length
+              ? `<ul class="sub-bullets">${rule.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+              : "";
+          const bodyHtml = rule.body ? `<p>${escapeHtml(rule.body)}</p>` : "";
+
+          return `
+            <div class="rule-item">
+              <div class="rule-item-head">
+                <span class="rule-num">${idx + 1}</span>
+                <h4>${escapeHtml(rule.title)}</h4>
+              </div>
+              ${bodyHtml}
+              ${bulletsHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const policeHtml = `
+        <div class="rule-item">
+          <div class="rule-item-head">
+            <span class="rule-num">1</span>
+            <h4>قوانين الشرطة</h4>
+          </div>
+          <p>${escapeHtml(policeRulesText)}</p>
+        </div>
+      `;
+
+      const safeZonePillsHtml = safeZonesList
+        .map((zone) => `<span class="safezone-pill">${escapeHtml(zone)}</span>`)
+        .join("");
+
+      const safeZoneHtml = `
+        <div class="rule-item">
+          <div class="rule-item-head">
+            <span class="rule-num">1</span>
+            <h4>الآمنة</h4>
+          </div>
+          <p>المناطق التالية تعتبر آمنة داخل المدينة:</p>
+          <div class="safezone-pills">${safeZonePillsHtml}</div>
+          <p>جميع مقرات الوظائف تعتبر آمنة.</p>
+        </div>
+      `;
+
+      const healthHtml = `
+        <div class="rule-item">
+          <div class="rule-item-head">
+            <span class="rule-num">1</span>
+            <h4>قوانين الصحة</h4>
+          </div>
+          <p>الالتزام بتقمص دور المريض والمسعف بواقعية، واحترام طاقم المستشفى وعدم افتعال المشاكل أو الشجار داخل المنشآت الطبية.</p>
+        </div>
+      `;
+
+      const justiceHtml = `
+        <div class="rule-item">
+          <div class="rule-item-head">
+            <span class="rule-num">1</span>
+            <h4>قوانين العدل</h4>
+          </div>
+          <p>الالتزام بالأنظمة القضائية والإجراءات القانونية داخل المدينة، واحترام قرارات المحكمة والجهات المختصة أثناء القضايا والمحاكمات.</p>
+        </div>
+      `;
+
+      const sections = [
+        {
+          id: "rp-rules",
+          title: "قوانين الرول بلاي",
+          count: `${rpRulesList.length} خانات`,
+          content: `<div class="rules-stack">${rpItemsHtml}</div>`
+        },
+        {
+          id: "police-rules",
+          title: "قوانين الشرطة",
+          count: "خانة واحدة",
+          content: `<div class="rules-stack">${policeHtml}</div>`
+        },
+        {
+          id: "safe-zones",
+          title: "الآمنة",
+          count: "خانة واحدة",
+          content: `<div class="rules-stack">${safeZoneHtml}</div>`
+        },
+        {
+          id: "health-rules",
+          title: "قوانين الصحة",
+          count: "قسم القوانين",
+          content: `<div class="rules-stack">${healthHtml}</div>`
+        },
+        {
+          id: "justice-rules",
+          title: "قوانين العدل",
+          count: "قسم القوانين",
+          content: `<div class="rules-stack">${justiceHtml}</div>`
+        }
+      ];
+
+      container.innerHTML = sections
+        .map(
+          (sec) => `
+          <div class="accordion-item" data-section-id="${sec.id}">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <div class="accordion-left">
+                <span>${escapeHtml(sec.title)}</span>
+                <span class="accordion-count">${escapeHtml(sec.count)}</span>
+              </div>
+              <span class="accordion-icon">⌄</span>
+            </button>
+            <div class="accordion-panel">${sec.content}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll(".accordion-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".accordion-item");
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+    }
+
+    // Drawer Controls
+    const drawer = document.getElementById("navDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
     const openDrawerBtn = document.getElementById("openDrawerBtn");
     const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-    const heroMenuBtn = document.getElementById("heroMenuBtn");
-    const headerHomeLink = document.getElementById("headerHomeLink");
-
-    function showMainMenuOnly() {
-      mainMenuSection.style.display = "flex";
-      drawerSections.forEach((sec) => sec.classList.remove("active"));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openDrawerSection(sectionId) {
-      closeDrawer();
-      if (sectionId === "main-menu") {
-        showMainMenuOnly();
-        return;
-      }
-      mainMenuSection.style.display = "none";
-      drawerSections.forEach((sec) => {
-        sec.classList.toggle("active", sec.id === sectionId);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
 
     function openDrawer() {
-      navDrawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
     }
 
     function closeDrawer() {
-      navDrawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
     }
 
     openDrawerBtn.addEventListener("click", openDrawer);
-    heroMenuBtn.addEventListener("click", openDrawer);
     closeDrawerBtn.addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-    headerHomeLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      showMainMenuOnly();
+    backdrop.addEventListener("click", closeDrawer);
+
+    document.querySelectorAll(".drawer-jump").forEach((link) => {
+      link.addEventListener("click", closeDrawer);
     });
 
-    document.querySelectorAll(".drawer-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openDrawerSection(btn.dataset.section);
-      });
+    // Store Modal Controls
+    const storeModal = document.getElementById("storeModal");
+    const openStoreBtn = document.getElementById("openStoreBtn");
+    const closeStoreBtn = document.getElementById("closeStoreBtn");
+
+    openStoreBtn.addEventListener("click", () => {
+      closeDrawer();
+      storeModal.classList.add("open");
     });
 
-    /* Render Owners with Black Crown */
-    const ownersGrid = document.getElementById("ownersGrid");
+    closeStoreBtn.addEventListener("click", () => {
+      storeModal.classList.remove("open");
+    });
 
-    function renderOwners() {
-      ownersGrid.innerHTML = ownersData.map((item) => `
-        <div class="owner-card">
-          <div class="owner-box">
-            <svg class="owner-crown-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 18l-1-9 6 4 4-7 4 7 6-4-1 9H3zm0 2h18v2H3v-2z" />
-            </svg>
-            <span>أونر</span>
-          </div>
-          <h3>${escapeHtml(item.name)}</h3>
-          <p>${escapeHtml(item.desc)}</p>
-        </div>
-      `).join("");
-    }
-
-    /* Render Collapsed Rule Categories */
-    const ruleCategoriesContainer = document.getElementById("ruleCategories");
-
-    function renderRuleCategories() {
-      ruleCategoriesContainer.innerHTML = ruleCategoriesData.map((cat) => {
-        const itemsHtml = cat.rules.map((rule, idx) => `
-          <div class="rule-item">
-            <div class="rule-num">${idx + 1}</div>
-            <div class="rule-content">
-              <strong>${escapeHtml(rule.title)}</strong>
-              <span>${escapeHtml(rule.desc)}</span>
-            </div>
-          </div>
-        `).join("");
-
-        return `
-          <div class="rule-category" id="cat-${escapeHtml(cat.id)}">
-            <button type="button" class="rule-cat-btn" aria-expanded="false" onclick="toggleRuleCategory('${escapeHtml(cat.id)}', this)">
-              <div class="rule-cat-main">
-                <span class="rule-cat-title">${escapeHtml(cat.title)} (${cat.rules.length})</span>
-                <span class="rule-cat-hint">${escapeHtml(cat.hint)}</span>
-              </div>
-              <span class="rule-cat-arrow">▾</span>
-            </button>
-            <div class="rule-cat-body">
-              <div class="rules-list">${itemsHtml}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.toggleRuleCategory = function(catId, btnEl) {
-      const box = document.getElementById("cat-" + catId);
-      if (!box) return;
-      const isOpen = box.classList.toggle("open");
-      if (btnEl) {
-        btnEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    storeModal.addEventListener("click", (e) => {
+      if (e.target === storeModal) {
+        storeModal.classList.remove("open");
       }
-    };
+    });
 
-    /* Render Closed Applications */
-    const appsGrid = document.getElementById("appsGrid");
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDrawer();
+        storeModal.classList.remove("open");
+      }
+    });
 
-    function renderClosedApps() {
-      appsGrid.innerHTML = closedAppsData.map((app) => `
-        <div class="card">
-          <div>
-            <span class="app-status">التقديم مغلق</span>
-            <h3>${escapeHtml(app.title)}</h3>
-            <p>${escapeHtml(app.desc)}</p>
-          </div>
-          <div>
-            <button type="button" class="btn btn-secondary btn-sm" disabled>
-              مغلق حالياً
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    renderFixedAvatar();
+    // Init
+    document.getElementById("serverAvatarImg").src = SERVER_AVATAR_URL;
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
     renderOwners();
-    renderRuleCategories();
-    renderClosedApps();
+    renderRulesAccordion();
   </script>
 </body>
 </html>
