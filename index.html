@@ -384,7 +384,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 6px;
       transition: 0.22s ease;
     }
 
@@ -395,9 +395,9 @@
 
     .owner-avatar-stage {
       position: relative;
-      width: 96px;
-      height: 96px;
-      margin: 6px auto 8px;
+      width: 98px;
+      height: 98px;
+      margin: 6px auto 10px;
       flex-shrink: 0;
     }
 
@@ -409,7 +409,7 @@
       height: 36px;
       border-radius: 50%;
       background: #090b0f;
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
       display: grid;
       place-items: center;
@@ -433,8 +433,6 @@
       padding: 3px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(229, 184, 75, 0.65));
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      display: grid;
-      place-items: center;
       overflow: hidden;
     }
 
@@ -459,13 +457,20 @@
       display: block;
     }
 
-    .owner-card h3 {
+    .owner-name {
       font-size: 1.25rem;
       font-weight: 900;
       color: var(--text-main);
     }
 
-    .owner-card p {
+    .owner-role-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .owner-desc {
       color: var(--text-muted);
       font-size: 0.95rem;
       max-width: 310px;
@@ -619,7 +624,7 @@
       font-weight: 700;
     }
 
-    /* Applications Section */
+    /* Applications & Store Cards */
     .apply-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -776,10 +781,10 @@
         <span>التقديمات</span>
         <span class="status-pill">مغلق</span>
       </a>
-      <button type="button" class="drawer-link" id="openStoreBtn">
+      <a href="#store" class="drawer-link drawer-jump" id="drawerStoreLink">
         <span>المتجر</span>
         <span class="status-pill">مغلق حالياً</span>
-      </button>
+      </a>
     </nav>
   </aside>
 
@@ -851,6 +856,30 @@
         </button>
       </div>
     </section>
+
+    <!-- Store Section -->
+    <section class="page-section" id="store">
+      <div class="section-head">
+        <h2 class="section-title">المتجر</h2>
+        <span class="section-sub">متجر سيرفر رفايف سيتي</span>
+      </div>
+
+      <div class="apply-card">
+        <div class="apply-info">
+          <h3>
+            <span>المتجر</span>
+            <span class="status-pill">مغلق حالياً</span>
+          </h3>
+          <p>
+            المتجر مغلق حالياً ولا تتوفر عمليات شراء في الوقت الحالي.
+          </p>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="openStoreBtn">
+          المتجر مغلق حالياً
+        </button>
+      </div>
+    </section>
   </main>
 
   <!-- Store Closed Modal -->
@@ -874,14 +903,14 @@
     const ownersData = [
       {
         name: "أحمد الغانمي",
-        roleTitle: "مؤسس",
-        desc: "مسؤول عن سيرفر الدسكورد بالكامل ومسؤول الإدارة",
+        roleLabel: "الاونر",
+        desc: "مسوؤل عن الدسكورد بالكامل ومسوؤل الاداره",
         avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0414.jpeg"
       },
       {
         name: "صالح",
-        roleTitle: "مؤسس",
-        desc: "أونر شيب ومبرمج الماب",
+        roleLabel: "الاونر",
+        desc: "الاونر شيب ومبرمج الماب",
         avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0415.jpeg"
       }
     ];
@@ -971,16 +1000,16 @@
       ownersGrid.innerHTML = ownersData
         .map((item) => {
           const initial = escapeHtml((item.name || "M").trim().charAt(0).toUpperCase());
-          const hasAvatar = Boolean(item.avatar && item.avatar.trim());
-          const avatarContent = hasAvatar
-            ? `<img src="${escapeHtml(item.avatar.trim())}" alt="${escapeHtml(item.name)}" onerror="this.remove(); this.parentElement.textContent='${initial}';" />`
+          const avatarUrl = item.avatar && item.avatar.trim() ? escapeHtml(item.avatar.trim()) : "";
+          const avatarContent = avatarUrl
+            ? `<img src="${avatarUrl}" alt="${escapeHtml(item.name)}" loading="eager" onerror="this.remove(); this.parentElement.textContent='${initial}';" />`
             : initial;
-          const crownLabel = escapeHtml(`${item.roleTitle || "مؤسس"} ${item.name || ""}`.trim());
+          const crownTitle = escapeHtml(`${item.roleLabel || "الاونر"} ${item.name || ""}`.trim());
 
           return `
             <article class="owner-card">
               <div class="owner-avatar-stage">
-                <span class="owner-crown-badge" title="${crownLabel}" aria-label="${crownLabel}">
+                <span class="owner-crown-badge" title="${crownTitle}" aria-label="${crownTitle}">
                   <svg class="owner-crown-svg" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3 18l-1-9 6 4 4-7 4 7 6-4-1 9H3zm0 2h18v2H3v-2z" />
                   </svg>
@@ -989,8 +1018,9 @@
                   <div class="owner-avatar-inner">${avatarContent}</div>
                 </div>
               </div>
-              <h3>${escapeHtml(item.name)}</h3>
-              <p>${escapeHtml(item.desc)}</p>
+              <h3 class="owner-name">${escapeHtml(item.name)}</h3>
+              <div class="owner-role-label">${escapeHtml(item.roleLabel || "الاونر")}</div>
+              <p class="owner-desc">${escapeHtml(item.desc)}</p>
             </article>
           `;
         })
@@ -1155,10 +1185,12 @@
     const openStoreBtn = document.getElementById("openStoreBtn");
     const closeStoreBtn = document.getElementById("closeStoreBtn");
 
-    openStoreBtn.addEventListener("click", () => {
+    function openStoreModal() {
       closeDrawer();
       storeModal.classList.add("open");
-    });
+    }
+
+    openStoreBtn.addEventListener("click", openStoreModal);
 
     closeStoreBtn.addEventListener("click", () => {
       storeModal.classList.remove("open");
