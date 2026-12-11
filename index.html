@@ -60,7 +60,7 @@
       padding: 0 20px;
     }
 
-    /* Header & Drawer */
+    /* Header & Right Avatar + Drawer Button */
     header {
       position: sticky;
       top: 0;
@@ -76,6 +76,35 @@
       justify-content: space-between;
       gap: 14px;
       padding: 12px 0;
+    }
+
+    .header-right-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .top-right-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1.5px solid rgba(216, 180, 254, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-strong);
+    }
+
+    .top-right-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand {
@@ -170,7 +199,7 @@
 
     /* Main Menu Alone */
     .entry-hero {
-      min-height: calc(100vh - 72px);
+      min-height: calc(100vh - 110px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -179,8 +208,8 @@
     }
 
     .main-avatar-wrap {
-      width: 112px;
-      height: 112px;
+      width: 116px;
+      height: 116px;
       margin: 0 auto 18px;
       border-radius: 26px;
       background: rgba(168, 85, 247, 0.22);
@@ -282,6 +311,12 @@
       background: rgba(34, 197, 94, 0.18);
       color: #86efac;
       border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-confirm {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      border-color: transparent;
     }
 
     /* Hidden Drawer Sections by Default */
@@ -710,6 +745,20 @@
       color: #fca5a5;
     }
 
+    .confirm-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--card-border);
+    }
+
+    .confirm-bar.active {
+      display: flex;
+    }
+
     .card-actions {
       display: flex;
       gap: 8px;
@@ -752,10 +801,13 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#main-menu" class="brand" id="headerHomeLink">
-        <span class="status-dot"></span>
-        <span>رفايف سيتي | Revive City</span>
-      </a>
+      <div class="header-right-cluster">
+        <div id="topRightAvatarBox" class="top-right-avatar" title="أفاتار أعلى اليمين">RC</div>
+        <a href="#main-menu" class="brand" id="headerHomeLink">
+          <span class="status-dot"></span>
+          <span>رفايف سيتي | Revive City</span>
+        </a>
+      </div>
       <button type="button" id="openDrawerBtn" class="menu-btn" aria-label="فتح القائمة">☰</button>
     </div>
   </header>
@@ -776,7 +828,7 @@
     <!-- القائمة الرئيسية لحالها مع الأفاتار -->
     <section id="main-menu" class="entry-hero">
       <div class="container">
-        <div id="mainAvatarBox" class="main-avatar-wrap" title="أفاتار رفايف سيتي">RC</div>
+        <div id="mainAvatarBox" class="main-avatar-wrap" title="أفاتار القائمة الرئيسية">RC</div>
         <div class="badge">Revive City • القائمة الرئيسية</div>
         <h1>رفايف سيتي للحياة الواقعية رول بلاي</h1>
         <p>
@@ -962,7 +1014,7 @@
             <div id="modRulesList" class="mod-list"></div>
           </div>
 
-          <!-- التقديمات: قفل/فتح + إظهار التقديمات + قبول/رفض -->
+          <!-- التقديمات: قفل/فتح + إظهار التقديمات + قبول/رفض + زر تأكيد -->
           <div id="modAppsSection" class="mod-section">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
               <strong>حالة التقديمات وإدارة الطلبات</strong>
@@ -980,10 +1032,10 @@
             </div>
           </div>
 
-          <!-- إضافة وتعديل الأفاتار للقائمة الرئيسية -->
+          <!-- إضافة وتعديل الأفاتار للقائمة الرئيسية وأعلى اليمين -->
           <div id="modAvatarSection" class="mod-section">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>أفاتار القائمة الرئيسية</strong>
+              <strong>أفاتار القائمة الرئيسية وأعلى اليمين</strong>
               <button type="button" id="resetAvatarBtn" class="btn btn-warn btn-sm">إزالة الأفاتار</button>
             </div>
 
@@ -1014,11 +1066,11 @@
 
   <script>
     const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v7";
-    const RULES_KEY = "revive_city_rules_v7";
-    const APPS_KEY = "revive_city_apps_v7";
-    const SUBMISSIONS_KEY = "revive_city_submissions_v7";
-    const AVATAR_KEY = "revive_city_avatar_v7";
+    const OWNERS_KEY = "revive_city_owners_v8";
+    const RULES_KEY = "revive_city_rules_v8";
+    const APPS_KEY = "revive_city_apps_v8";
+    const SUBMISSIONS_KEY = "revive_city_submissions_v8";
+    const AVATAR_KEY = "revive_city_avatar_v8";
 
     const defaultOwners = [
       { name: "شقى", desc: "أونر رفايف سيتي" },
@@ -1098,6 +1150,7 @@
     let submissions = loadSubmissions();
     let avatarSrc = localStorage.getItem(AVATAR_KEY) || "";
     let inspectedAppIndex = null;
+    let pendingDecisions = {};
 
     function escapeHtml(text) {
       const div = document.createElement("div");
@@ -1159,19 +1212,31 @@
       });
     });
 
-    /* Avatar on Main Menu */
+    /* Avatar on Main Menu & Top Right */
     const mainAvatarBox = document.getElementById("mainAvatarBox");
+    const topRightAvatarBox = document.getElementById("topRightAvatarBox");
     const avatarUrlInput = document.getElementById("avatarUrlInput");
     const avatarFileInput = document.getElementById("avatarFileInput");
     const saveAvatarUrlBtn = document.getElementById("saveAvatarUrlBtn");
     const resetAvatarBtn = document.getElementById("resetAvatarBtn");
 
-    function renderAvatar() {
+    function applyAvatarSrc(newSrc) {
+      avatarSrc = newSrc || "";
       if (avatarSrc) {
-        mainAvatarBox.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار القائمة الرئيسية" />`;
+        try {
+          localStorage.setItem(AVATAR_KEY, avatarSrc);
+        } catch (err) {
+          // تجاهل في حال تجاوز حجم التخزين المحلي
+        }
+        const imgHtml = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار" />`;
+        mainAvatarBox.innerHTML = imgHtml;
+        topRightAvatarBox.innerHTML = imgHtml;
       } else {
+        localStorage.removeItem(AVATAR_KEY);
         mainAvatarBox.textContent = "RC";
+        topRightAvatarBox.textContent = "RC";
       }
+
       if (avatarSrc && !avatarSrc.startsWith("data:")) {
         avatarUrlInput.value = avatarSrc;
       } else if (!avatarSrc) {
@@ -1185,9 +1250,7 @@
       if (!/^https?:\/\//i.test(val)) {
         val = "https://" + val;
       }
-      avatarSrc = val;
-      localStorage.setItem(AVATAR_KEY, avatarSrc);
-      renderAvatar();
+      applyAvatarSrc(val);
     });
 
     avatarFileInput.addEventListener("change", () => {
@@ -1195,18 +1258,14 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        avatarSrc = String(reader.result || "");
-        localStorage.setItem(AVATAR_KEY, avatarSrc);
-        renderAvatar();
+        applyAvatarSrc(String(reader.result || ""));
       };
       reader.readAsDataURL(file);
     });
 
     resetAvatarBtn.addEventListener("click", () => {
-      avatarSrc = "";
-      localStorage.removeItem(AVATAR_KEY);
       avatarFileInput.value = "";
-      renderAvatar();
+      applyAvatarSrc("");
     });
 
     /* Mod Code Gate */
@@ -1454,7 +1513,7 @@
       renderRules();
     });
 
-    /* Applications, Questions & Mod Review */
+    /* Applications, Questions & Mod Review with Confirm */
     const appsGrid = document.getElementById("appsGrid");
     const modAppsList = document.getElementById("modAppsList");
     const resetAppsBtn = document.getElementById("resetAppsBtn");
@@ -1588,6 +1647,33 @@
       return `<span class="sub-badge sub-pending">قيد المراجعة</span>`;
     }
 
+    window.chooseDecision = function(subId, decision) {
+      pendingDecisions[subId] = decision;
+      if (inspectedAppIndex !== null) {
+        renderSubmissionsForIndex(inspectedAppIndex);
+      }
+    };
+
+    window.confirmDecision = function(subId) {
+      const decision = pendingDecisions[subId];
+      if (!decision) return;
+      const target = submissions.find((s) => s.id === subId);
+      if (!target) return;
+      target.status = decision;
+      delete pendingDecisions[subId];
+      saveList(SUBMISSIONS_KEY, submissions);
+      if (inspectedAppIndex !== null) {
+        renderSubmissionsForIndex(inspectedAppIndex);
+      }
+    };
+
+    window.cancelDecision = function(subId) {
+      delete pendingDecisions[subId];
+      if (inspectedAppIndex !== null) {
+        renderSubmissionsForIndex(inspectedAppIndex);
+      }
+    };
+
     function renderSubmissionsForIndex(index) {
       const app = apps[index];
       if (!app) return;
@@ -1599,21 +1685,30 @@
         return;
       }
 
-      submissionsList.innerHTML = list.map((item) => `
-        <div class="sub-card">
-          <div class="mod-head" style="margin-bottom: 8px; padding-bottom: 8px;">
-            <div>
-              <strong>${escapeHtml(item.name)} (العمر: ${escapeHtml(item.age)}) ${getStatusBadge(item.status)}</strong>
+      submissionsList.innerHTML = list.map((item) => {
+        const chosen = pendingDecisions[item.id];
+        const chosenText = chosen === "accepted" ? "تأكيد القبول" : chosen === "rejected" ? "تأكيد الرفض" : "";
+        return `
+          <div class="sub-card">
+            <div class="mod-head" style="margin-bottom: 8px; padding-bottom: 8px;">
+              <div>
+                <strong>${escapeHtml(item.name)} (العمر: ${escapeHtml(item.age)}) ${getStatusBadge(item.status)}</strong>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-ok btn-sm" onclick="chooseDecision('${escapeHtml(item.id)}', 'accepted')">قبول</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="chooseDecision('${escapeHtml(item.id)}', 'rejected')">رفض</button>
+              </div>
             </div>
-            <div class="card-actions">
-              <button type="button" class="btn btn-ok btn-sm" onclick="decideSubmission('${escapeHtml(item.id)}', 'accepted')">قبول</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="decideSubmission('${escapeHtml(item.id)}', 'rejected')">رفض</button>
+            <p><strong>الخبرات:</strong> ${escapeHtml(item.exp)}</p>
+            <p><strong>السبب والإضافة:</strong> ${escapeHtml(item.reason)}</p>
+            <div class="confirm-bar ${chosen ? "active" : ""}">
+              <span class="section-sub">اخترت: <strong>${chosen === "accepted" ? "قبول" : "رفض"}</strong></span>
+              <button type="button" class="btn btn-confirm btn-sm" onclick="confirmDecision('${escapeHtml(item.id)}')">${chosenText}</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="cancelDecision('${escapeHtml(item.id)}')">إلغاء</button>
             </div>
           </div>
-          <p><strong>الخبرات:</strong> ${escapeHtml(item.exp)}</p>
-          <p><strong>السبب والإضافة:</strong> ${escapeHtml(item.reason)}</p>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     window.showAppSubmissions = function(index) {
@@ -1621,16 +1716,6 @@
       submissionsBox.classList.add("active");
       renderSubmissionsForIndex(index);
       submissionsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
-
-    window.decideSubmission = function(subId, decision) {
-      const target = submissions.find((s) => s.id === subId);
-      if (!target) return;
-      target.status = decision;
-      saveList(SUBMISSIONS_KEY, submissions);
-      if (inspectedAppIndex !== null) {
-        renderSubmissionsForIndex(inspectedAppIndex);
-      }
     };
 
     closeSubmissionsBtn.addEventListener("click", () => {
@@ -1644,7 +1729,7 @@
       renderApps();
     });
 
-    renderAvatar();
+    applyAvatarSrc(avatarSrc);
     renderOwners();
     renderRules();
     renderApps();
