@@ -286,7 +286,6 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 8px;
     }
 
     /* Mod Panel */
@@ -310,8 +309,40 @@
       gap: 12px;
       flex-wrap: wrap;
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--card-border);
+    }
+
+    .mod-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .mod-tab {
+      padding: 8px 16px;
+      border-radius: 9px;
+      background: var(--bg-dark);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mod-tab.active {
+      background: var(--accent-strong);
+      color: var(--bg-dark);
+      border-color: transparent;
+    }
+
+    .mod-section {
+      display: none;
+    }
+
+    .mod-section.active {
+      display: block;
     }
 
     .mod-form {
@@ -319,6 +350,10 @@
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
+      background: rgba(28, 31, 36, 0.55);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
     }
 
     .field {
@@ -555,48 +590,99 @@
         <div class="section-top">
           <div>
             <h2 class="section-title">الأونرات وفريق الإدارة</h2>
-            <p class="section-sub">أضف أو عدّل أو احذف أي اسم أو رتبة من لوحة المود مباشرة</p>
+            <p class="section-sub">أضف أو عدّل أو احذف الأونرات والقوانين من لوحة المود المنظمة</p>
           </div>
-          <button type="button" id="toggleModBtn" class="btn btn-secondary btn-sm">إدارة قائمة المود</button>
+          <div class="card-actions">
+            <button type="button" id="openModOwnersBtn" class="btn btn-secondary btn-sm">مود الأونرات</button>
+            <button type="button" id="openModRulesBtn" class="btn btn-secondary btn-sm">مود القوانين</button>
+          </div>
         </div>
 
         <div id="modPanel" class="mod-panel">
           <div class="mod-head">
             <div>
-              <strong>لوحة المود — إدارة الأونرات</strong>
-              <p class="section-sub">أي إضافة أو تعديل أو حذف ينحفظ تلقائياً في المتصفح</p>
+              <strong>لوحة المود المنظمة</strong>
+              <p class="section-sub">كل التعديلات تنحفظ تلقائياً في المتصفح وتظهر مباشرة في الموقع</p>
             </div>
-            <button type="button" id="resetOwnersBtn" class="btn btn-warn btn-sm">استعادة الافتراضي</button>
+            <button type="button" id="closeModBtn" class="btn btn-secondary btn-sm">إغلاق اللوحة</button>
           </div>
 
-          <form id="ownerForm" class="mod-form">
-            <input type="hidden" id="editIndex" value="-1" />
-            <div class="field">
-              <label for="ownerName">الاسم</label>
-              <input type="text" id="ownerName" placeholder="مثال: أبو فهد" required />
-            </div>
-            <div class="field">
-              <label for="ownerRole">الرتبة</label>
-              <select id="ownerRole">
-                <option value="Founder">المؤسس / Founder</option>
-                <option value="Co-Owner">نائب المؤسس / Co-Owner</option>
-                <option value="Management">الإدارة العليا / Management</option>
-                <option value="Mod">مشرف / Mod</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ownerDesc">الوصف المختصر</label>
-              <input type="text" id="ownerDesc" placeholder="مثال: الإشراف العام ومتابعة السيرفر" required />
-            </div>
-            <div class="field" style="justify-content: flex-end;">
-              <div class="card-actions">
-                <button type="submit" id="saveOwnerBtn" class="btn btn-primary btn-sm">إضافة للقائمة</button>
-                <button type="button" id="cancelEditBtn" class="btn btn-secondary btn-sm" style="display:none;">إلغاء</button>
-              </div>
-            </div>
-          </form>
+          <div class="mod-tabs">
+            <button type="button" class="mod-tab active" data-tab="owners">إدارة الأونرات</button>
+            <button type="button" class="mod-tab" data-tab="rules">إدارة القوانين</button>
+          </div>
 
-          <div id="modList" class="mod-list"></div>
+          <!-- قسم إدارة الأونرات -->
+          <div id="modOwnersSection" class="mod-section active">
+            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
+              <strong>إضافة أو تعديل أونر / مشرف</strong>
+              <button type="button" id="resetOwnersBtn" class="btn btn-warn btn-sm">استعادة الأونرات الافتراضية</button>
+            </div>
+
+            <form id="ownerForm" class="mod-form">
+              <input type="hidden" id="editOwnerIndex" value="-1" />
+              <div class="field">
+                <label for="ownerName">الاسم</label>
+                <input type="text" id="ownerName" placeholder="مثال: أبو فهد" required />
+              </div>
+              <div class="field">
+                <label for="ownerRole">الرتبة</label>
+                <select id="ownerRole">
+                  <option value="Founder">المؤسس / Founder</option>
+                  <option value="Co-Owner">نائب المؤسس / Co-Owner</option>
+                  <option value="Management">الإدارة العليا / Management</option>
+                  <option value="Mod">مشرف / Mod</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ownerDesc">الوصف المختصر</label>
+                <input type="text" id="ownerDesc" placeholder="مثال: الإشراف العام ومتابعة السيرفر" required />
+              </div>
+              <div class="field" style="justify-content: flex-end;">
+                <div class="card-actions">
+                  <button type="submit" id="saveOwnerBtn" class="btn btn-primary btn-sm">إضافة أونر</button>
+                  <button type="button" id="cancelOwnerEditBtn" class="btn btn-secondary btn-sm" style="display:none;">إلغاء</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="modOwnersList" class="mod-list"></div>
+          </div>
+
+          <!-- قسم إدارة القوانين -->
+          <div id="modRulesSection" class="mod-section">
+            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
+              <strong>إضافة أو تعديل قانون</strong>
+              <button type="button" id="resetRulesBtn" class="btn btn-warn btn-sm">استعادة القوانين الافتراضية</button>
+            </div>
+
+            <form id="ruleForm" class="mod-form">
+              <input type="hidden" id="editRuleIndex" value="-1" />
+              <div class="field">
+                <label for="ruleTitle">عنوان القانون</label>
+                <input type="text" id="ruleTitle" placeholder="مثال: الالتزام بأسلوب الرول بلاي" required />
+              </div>
+              <div class="field">
+                <label for="ruleLevel">مستوى القانون</label>
+                <select id="ruleLevel">
+                  <option value="high">أساسي / مشدد</option>
+                  <option value="mid">مهم</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ruleDesc">شرح القانون</label>
+                <input type="text" id="ruleDesc" placeholder="مثال: التصرف بواقعية وعدم الخروج عن السيناريو" required />
+              </div>
+              <div class="field" style="justify-content: flex-end;">
+                <div class="card-actions">
+                  <button type="submit" id="saveRuleBtn" class="btn btn-primary btn-sm">إضافة قانون</button>
+                  <button type="button" id="cancelRuleEditBtn" class="btn btn-secondary btn-sm" style="display:none;">إلغاء</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="modRulesList" class="mod-list"></div>
+          </div>
         </div>
 
         <div id="ownersGrid" class="grid-3"></div>
@@ -612,40 +698,7 @@
           </div>
         </div>
 
-        <div class="rules-list">
-          <div class="rule-item">
-            <div class="rule-num">1</div>
-            <div class="rule-content">
-              <strong>تقدير الحياة والواقعية (NVL)</strong>
-              <span>التصرف بواقعية تامة وتقدير قيمة الحياة أثناء المواقف الخطرة والمطاردات.</span>
-            </div>
-            <span class="rule-level level-high">أساسي</span>
-          </div>
-          <div class="rule-item">
-            <div class="rule-num">2</div>
-            <div class="rule-content">
-              <strong>الاحترام وحسن التعامل</strong>
-              <span>يمنع الإساءة أو الاستفزاز أو التقليل من اللاعبين والإداريين داخل السيرفر وخارجه.</span>
-            </div>
-            <span class="rule-level level-high">أساسي</span>
-          </div>
-          <div class="rule-item">
-            <div class="rule-num">3</div>
-            <div class="rule-content">
-              <strong>منع الثغرات والبرامج الخارجية</strong>
-              <span>يمنع استغلال أي خلل أو استخدام أدوات خارجية تمنح أفضلية غير عادلة.</span>
-            </div>
-            <span class="rule-level level-high">مشدد</span>
-          </div>
-          <div class="rule-item">
-            <div class="rule-num">4</div>
-            <div class="rule-content">
-              <strong>عدم خلط معلومات الشخصية</strong>
-              <span>عدم استخدام معلومات خارج سياق الشخصية الحالية داخل سيناريو الرول بلاي.</span>
-            </div>
-            <span class="rule-level level-mid">مهم</span>
-          </div>
-        </div>
+        <div id="rulesList" class="rules-list"></div>
       </div>
     </section>
 
@@ -755,7 +808,9 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "revive_city_owners_v1";
+    const OWNERS_KEY = "revive_city_owners_v1";
+    const RULES_KEY = "revive_city_rules_v1";
+
     const defaultOwners = [
       {
         name: "المؤسس الأول",
@@ -774,35 +829,76 @@
       }
     ];
 
-    function loadOwners() {
+    const defaultRules = [
+      {
+        title: "تقدير الحياة والواقعية (NVL)",
+        desc: "التصرف بواقعية تامة وتقدير قيمة الحياة أثناء المواقف الخطرة والمطاردات.",
+        level: "high"
+      },
+      {
+        title: "الاحترام وحسن التعامل",
+        desc: "يمنع الإساءة أو الاستفزاز أو التقليل من اللاعبين والإداريين داخل السيرفر وخارجه.",
+        level: "high"
+      },
+      {
+        title: "منع الثغرات والبرامج الخارجية",
+        desc: "يمنع استغلال أي خلل أو استخدام أدوات خارجية تمنح أفضلية غير عادلة.",
+        level: "high"
+      },
+      {
+        title: "عدم خلط معلومات الشخصية",
+        desc: "عدم استخدام معلومات خارج سياق الشخصية الحالية داخل سيناريو الرول بلاي.",
+        level: "mid"
+      }
+    ];
+
+    function loadList(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [...defaultOwners];
+        const raw = localStorage.getItem(key);
+        if (!raw) return [...fallback];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultOwners];
+        return Array.isArray(parsed) && parsed.length ? parsed : [...fallback];
       } catch (e) {
-        return [...defaultOwners];
+        return [...fallback];
       }
     }
 
-    function saveOwners(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function saveList(key, list) {
+      localStorage.setItem(key, JSON.stringify(list));
     }
 
-    let owners = loadOwners();
+    let owners = loadList(OWNERS_KEY, defaultOwners);
+    let rules = loadList(RULES_KEY, defaultRules);
+
+    const modPanel = document.getElementById("modPanel");
+    const openModOwnersBtn = document.getElementById("openModOwnersBtn");
+    const openModRulesBtn = document.getElementById("openModRulesBtn");
+    const closeModBtn = document.getElementById("closeModBtn");
+    const modTabs = document.querySelectorAll(".mod-tab");
+    const modOwnersSection = document.getElementById("modOwnersSection");
+    const modRulesSection = document.getElementById("modRulesSection");
 
     const ownersGrid = document.getElementById("ownersGrid");
-    const modList = document.getElementById("modList");
-    const modPanel = document.getElementById("modPanel");
-    const toggleModBtn = document.getElementById("toggleModBtn");
+    const modOwnersList = document.getElementById("modOwnersList");
     const ownerForm = document.getElementById("ownerForm");
-    const editIndexInput = document.getElementById("editIndex");
+    const editOwnerIndex = document.getElementById("editOwnerIndex");
     const ownerNameInput = document.getElementById("ownerName");
     const ownerRoleSelect = document.getElementById("ownerRole");
     const ownerDescInput = document.getElementById("ownerDesc");
     const saveOwnerBtn = document.getElementById("saveOwnerBtn");
-    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const cancelOwnerEditBtn = document.getElementById("cancelOwnerEditBtn");
     const resetOwnersBtn = document.getElementById("resetOwnersBtn");
+
+    const rulesList = document.getElementById("rulesList");
+    const modRulesList = document.getElementById("modRulesList");
+    const ruleForm = document.getElementById("ruleForm");
+    const editRuleIndex = document.getElementById("editRuleIndex");
+    const ruleTitleInput = document.getElementById("ruleTitle");
+    const ruleLevelSelect = document.getElementById("ruleLevel");
+    const ruleDescInput = document.getElementById("ruleDesc");
+    const saveRuleBtn = document.getElementById("saveRuleBtn");
+    const cancelRuleEditBtn = document.getElementById("cancelRuleEditBtn");
+    const resetRulesBtn = document.getElementById("resetRulesBtn");
 
     function getRoleLabel(role) {
       if (role === "Founder") return "المؤسس / Founder";
@@ -811,11 +907,37 @@
       return "مشرف / Mod";
     }
 
+    function getLevelLabel(level) {
+      return level === "mid" ? "مهم" : "أساسي";
+    }
+
     function escapeHtml(text) {
       const div = document.createElement("div");
       div.textContent = text;
       return div.innerHTML;
     }
+
+    function switchTab(tabName) {
+      modTabs.forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === tabName);
+      });
+      modOwnersSection.classList.toggle("active", tabName === "owners");
+      modRulesSection.classList.toggle("active", tabName === "rules");
+    }
+
+    function openPanelOnTab(tabName) {
+      modPanel.classList.add("active");
+      switchTab(tabName);
+      modPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    openModOwnersBtn.addEventListener("click", () => openPanelOnTab("owners"));
+    openModRulesBtn.addEventListener("click", () => openPanelOnTab("rules"));
+    closeModBtn.addEventListener("click", () => modPanel.classList.remove("active"));
+
+    modTabs.forEach((tab) => {
+      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    });
 
     function renderOwners() {
       ownersGrid.innerHTML = owners.map((item) => {
@@ -832,7 +954,7 @@
         `;
       }).join("");
 
-      modList.innerHTML = owners.map((item, idx) => `
+      modOwnersList.innerHTML = owners.map((item, idx) => `
         <div class="mod-row">
           <div class="mod-row-info">
             <strong>${escapeHtml(item.name)} — ${escapeHtml(getRoleLabel(item.role))}</strong>
@@ -849,42 +971,38 @@
     window.startEditOwner = function(index) {
       const target = owners[index];
       if (!target) return;
-      editIndexInput.value = String(index);
+      openPanelOnTab("owners");
+      editOwnerIndex.value = String(index);
       ownerNameInput.value = target.name;
       ownerRoleSelect.value = target.role;
       ownerDescInput.value = target.desc;
       saveOwnerBtn.textContent = "حفظ التعديل";
-      cancelEditBtn.style.display = "inline-flex";
-      modPanel.classList.add("active");
+      cancelOwnerEditBtn.style.display = "inline-flex";
       ownerNameInput.focus();
     };
 
     window.deleteOwner = function(index) {
       owners.splice(index, 1);
-      saveOwners(owners);
-      if (Number(editIndexInput.value) === index) {
-        resetForm();
+      saveList(OWNERS_KEY, owners);
+      if (Number(editOwnerIndex.value) === index) {
+        resetOwnerForm();
       }
       renderOwners();
     };
 
-    function resetForm() {
-      editIndexInput.value = "-1";
+    function resetOwnerForm() {
+      editOwnerIndex.value = "-1";
       ownerForm.reset();
-      saveOwnerBtn.textContent = "إضافة للقائمة";
-      cancelEditBtn.style.display = "none";
+      saveOwnerBtn.textContent = "إضافة أونر";
+      cancelOwnerEditBtn.style.display = "none";
     }
 
-    toggleModBtn.addEventListener("click", () => {
-      modPanel.classList.toggle("active");
-    });
-
-    cancelEditBtn.addEventListener("click", resetForm);
+    cancelOwnerEditBtn.addEventListener("click", resetOwnerForm);
 
     resetOwnersBtn.addEventListener("click", () => {
       owners = [...defaultOwners];
-      saveOwners(owners);
-      resetForm();
+      saveList(OWNERS_KEY, owners);
+      resetOwnerForm();
       renderOwners();
     });
 
@@ -895,7 +1013,7 @@
       const desc = ownerDescInput.value.trim();
       if (!name || !desc) return;
 
-      const idx = Number(editIndexInput.value);
+      const idx = Number(editOwnerIndex.value);
       const entry = { name, role, desc };
 
       if (idx >= 0 && idx < owners.length) {
@@ -904,9 +1022,97 @@
         owners.push(entry);
       }
 
-      saveOwners(owners);
-      resetForm();
+      saveList(OWNERS_KEY, owners);
+      resetOwnerForm();
       renderOwners();
+    });
+
+    function renderRules() {
+      rulesList.innerHTML = rules.map((rule, idx) => {
+        const levelClass = rule.level === "mid" ? "level-mid" : "level-high";
+        return `
+          <div class="rule-item">
+            <div class="rule-num">${idx + 1}</div>
+            <div class="rule-content">
+              <strong>${escapeHtml(rule.title)}</strong>
+              <span>${escapeHtml(rule.desc)}</span>
+            </div>
+            <span class="rule-level ${levelClass}">${escapeHtml(getLevelLabel(rule.level))}</span>
+          </div>
+        `;
+      }).join("");
+
+      modRulesList.innerHTML = rules.map((rule, idx) => `
+        <div class="mod-row">
+          <div class="mod-row-info">
+            <strong>${idx + 1}. ${escapeHtml(rule.title)} (${escapeHtml(getLevelLabel(rule.level))})</strong>
+            <span>${escapeHtml(rule.desc)}</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="startEditRule(${idx})">تعديل</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteRule(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.startEditRule = function(index) {
+      const target = rules[index];
+      if (!target) return;
+      openPanelOnTab("rules");
+      editRuleIndex.value = String(index);
+      ruleTitleInput.value = target.title;
+      ruleLevelSelect.value = target.level;
+      ruleDescInput.value = target.desc;
+      saveRuleBtn.textContent = "حفظ التعديل";
+      cancelRuleEditBtn.style.display = "inline-flex";
+      ruleTitleInput.focus();
+    };
+
+    window.deleteRule = function(index) {
+      rules.splice(index, 1);
+      saveList(RULES_KEY, rules);
+      if (Number(editRuleIndex.value) === index) {
+        resetRuleForm();
+      }
+      renderRules();
+    };
+
+    function resetRuleForm() {
+      editRuleIndex.value = "-1";
+      ruleForm.reset();
+      saveRuleBtn.textContent = "إضافة قانون";
+      cancelRuleEditBtn.style.display = "none";
+    }
+
+    cancelRuleEditBtn.addEventListener("click", resetRuleForm);
+
+    resetRulesBtn.addEventListener("click", () => {
+      rules = [...defaultRules];
+      saveList(RULES_KEY, rules);
+      resetRuleForm();
+      renderRules();
+    });
+
+    ruleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = ruleTitleInput.value.trim();
+      const level = ruleLevelSelect.value;
+      const desc = ruleDescInput.value.trim();
+      if (!title || !desc) return;
+
+      const idx = Number(editRuleIndex.value);
+      const entry = { title, level, desc };
+
+      if (idx >= 0 && idx < rules.length) {
+        rules[idx] = entry;
+      } else {
+        rules.push(entry);
+      }
+
+      saveList(RULES_KEY, rules);
+      resetRuleForm();
+      renderRules();
     });
 
     window.openAppLink = function(inputId) {
@@ -924,6 +1130,7 @@
     };
 
     renderOwners();
+    renderRules();
   </script>
 </body>
 </html>
