@@ -164,7 +164,7 @@
       border-color: var(--card-border);
     }
 
-    /* Entry / Hero */
+    /* Main Menu / Entry Hero */
     .entry-hero {
       min-height: calc(100vh - 74px);
       display: flex;
@@ -189,17 +189,17 @@
     }
 
     .entry-hero h1 {
-      font-size: clamp(2.1rem, 5.5vw, 3.45rem);
+      font-size: clamp(2rem, 5.2vw, 3.25rem);
       font-weight: 800;
       margin-bottom: 14px;
       color: #ffffff;
     }
 
     .entry-hero p {
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto 28px;
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
     }
 
     .btn {
@@ -290,7 +290,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     /* Owner Card with Crown & Box */
@@ -319,6 +319,7 @@
       font-weight: 800;
       color: #ffffff;
       margin-top: 2px;
+      margin-bottom: 4px;
     }
 
     .card p {
@@ -610,7 +611,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#entry" class="brand">
+      <a href="#main-menu" class="brand">
         <span class="status-dot"></span>
         <span>رفايف سيتي | Revive City</span>
       </a>
@@ -624,21 +625,20 @@
       <strong>أقسام رفايف سيتي</strong>
       <button type="button" id="closeDrawerBtn" class="btn btn-secondary btn-sm">✕</button>
     </div>
-    <a href="#entry" class="drawer-link">الدخولية</a>
+    <a href="#main-menu" class="drawer-link">القائمة الأساسية</a>
     <a href="#owners" class="drawer-link">الأونرات</a>
     <a href="#rules" class="drawer-link">القوانين</a>
     <a href="#applications" class="drawer-link">التقديمات</a>
-    <a href="#modBottom" class="drawer-link">قائمة المود</a>
   </aside>
 
   <main>
-    <!-- الدخولية لحالها -->
-    <section id="entry" class="entry-hero">
+    <!-- القائمة الأساسية (الواجهة الرئيسية / الدخولية) -->
+    <section id="main-menu" class="entry-hero">
       <div class="container">
-        <div class="badge">Revive City • رفايف سيتي</div>
-        <h1>مرحباً بك في رفايف سيتي</h1>
+        <div class="badge">Revive City • القائمة الأساسية</div>
+        <h1>رفايف سيتي للحياة الواقعية رول بلاي</h1>
         <p>
-          اضغط على الثلاث خطوط بالأعلى للانتقال إلى الأونرات، القوانين، أو التقديمات.
+          مرحباً بك في رفايف سيتي للحياة الواقعية رول بلاي؛ افتح القائمة من الثلاث خطوط للانتقال بين الأقسام والتقديمات.
         </p>
         <button type="button" id="heroMenuBtn" class="btn btn-primary">فتح القائمة ☰</button>
       </div>
@@ -671,7 +671,7 @@
       <div class="container">
         <div class="section-top">
           <h2 class="section-title">التقديمات</h2>
-          <p class="section-sub">حالة التقديمات وروابطها المباشرة</p>
+          <p class="section-sub">اختر القطاع المناسب واطّلع على شرحه قبل التقديم</p>
         </div>
         <div id="appsGrid" class="grid-3"></div>
       </div>
@@ -796,9 +796,9 @@
 
   <script>
     const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v4";
-    const RULES_KEY = "revive_city_rules_v4";
-    const APPS_KEY = "revive_city_apps_v4";
+    const OWNERS_KEY = "revive_city_owners_v5";
+    const RULES_KEY = "revive_city_rules_v5";
+    const APPS_KEY = "revive_city_apps_v5";
 
     const defaultOwners = [
       { name: "شقى", desc: "أونر رفايف سيتي" },
@@ -830,21 +830,21 @@
 
     const defaultApps = [
       {
-        title: "تقديم القطاعات",
-        desc: "التقديم على القطاعات المعتمدة داخل المدينة.",
+        title: "تقديم قطاع العدل",
+        desc: "ينظم القضايا والمحاكمات ويحفظ الحقوق بالعدل والنظام.",
         open: true,
         url: ""
       },
       {
-        title: "تقديم الإدارة والمود",
-        desc: "مخصص للأعضاء الملتزمين بالقوانين.",
+        title: "تقديم قطاع الشرطة",
+        desc: "تحمي المدينة وتكافح الجريمة وتحافظ على الأمن والنظام.",
         open: true,
         url: ""
       },
       {
-        title: "تقديم المشاريع",
-        desc: "تقديم أفكار المشاريع والكيانات.",
-        open: false,
+        title: "تقديم قطاع الصحة",
+        desc: "تباشر الإصابات والحالات الطارئة وتقدم الإسعاف والرعاية الطبية.",
+        open: true,
         url: ""
       }
     ];
