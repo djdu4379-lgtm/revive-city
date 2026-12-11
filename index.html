@@ -1,0 +1,918 @@
+ html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفايف سيتي | Revive City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #1c1f24;
+      --bg-mid: #282c34;
+      --card-bg: rgba(43, 48, 58, 0.9);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f3f4f6;
+      --text-muted: #a1a8b3;
+      --accent: #9ca3af;
+      --accent-strong: #d1d5db;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top, #363c47 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* شريط التنبيه الإداري */
+    #alertBanner {
+      display: none;
+      background: linear-gradient(90deg, #3b4252, #2e3440, #3b4252);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    #alertBanner .timer-badge {
+      display: inline-block;
+      margin-right: 10px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-strong);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* شريط التنقل العلوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(28, 31, 36, 0.82);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-circle {
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: #23272e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-circle.sm {
+      width: 48px;
+      height: 48px;
+    }
+
+    .avatar-circle.lg {
+      width: 148px;
+      height: 148px;
+      border-width: 3px;
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: "Cairo", sans-serif;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #e5e7eb;
+      color: #181a1f;
+      border-color: #e5e7eb;
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* الواجهة الترحيبية */
+    .hero {
+      text-align: center;
+      padding: 28px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 660px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* شبكة القطاعات */
+    .section-heading {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .grid-sectors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-open {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-closed {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* نموذج التقديم */
+    .apply-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    input, select, textarea {
+      font-family: "Cairo", sans-serif;
+      background: rgba(24, 27, 32, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-strong);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .msg-feedback {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* نافذة لوحة MOD */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 14, 18, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #23272f;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .mod-block {
+      background: rgba(28, 31, 36, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .mod-block h4 {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .apps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .app-item {
+      background: rgba(35, 39, 47, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .app-meta {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding: 20px;
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنبيه الإداري -->
+  <div id="alertBanner" role="status">
+    <span id="alertText"></span>
+    <span id="alertTimer" class="timer-badge" style="display:none;"></span>
+  </div>
+
+  <!-- شريط التنقل -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand-nav">
+        <div class="avatar-circle sm">
+          <img class="rv-avatar-img" src="rv-avatar.jpg" alt="شعار Rv" />
+        </div>
+        <div>
+          <div class="brand-title">رفايف سيتي | Revive City</div>
+          <div class="brand-sub">بوابة القطاعات والتقديمات الرسمية</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#sectors" class="btn">القطاعات</a>
+        <a href="#apply" class="btn btn-primary">تقديم طلب</a>
+        <button type="button" class="btn" id="openModBtn">لوحة MOD</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الواجهة الرئيسية -->
+    <section class="hero">
+      <div class="avatar-circle lg">
+        <img class="rv-avatar-img" src="rv-avatar.jpg" alt="أفاتار سيرفر رفايف سيتي Rv" />
+      </div>
+      <h1>مرحباً بك في رفايف سيتي (Revive City)</h1>
+      <p>
+        مجتمع رول بلاي متكامل يركز على جدية السيناريوهات وتنظيم العمل الميداني والإداري عبر
+        <strong>قطاع العدل</strong> و<strong>قطاع الشرطة</strong> و<strong>قطاع الصحة</strong>.
+      </p>
+    </section>
+
+    <!-- القطاعات الثلاثة -->
+    <section id="sectors">
+      <div class="section-heading">
+        <h2>القطاعات المعتمدة</h2>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">تحديث حالة التقديم مباشر عبر لوحة الإدارة</span>
+      </div>
+      <div class="grid-sectors" id="sectorsGrid"></div>
+    </section>
+
+    <!-- نموذج التقديم -->
+    <section id="apply" class="apply-box">
+      <h2>نموذج التقديم على القطاعات</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;">
+        اختر القطاع المفتوح واملأ بياناتك بدقة لإرسال طلب التقديم.
+      </p>
+
+      <form id="applicationForm" class="form-grid">
+        <div class="field">
+          <label for="applicantName">الاسم / المعرف</label>
+          <input type="text" id="applicantName" required placeholder="مثال: خالد العتيبي" />
+        </div>
+
+        <div class="field">
+          <label for="discordTag">حساب ديسكورد (Discord)</label>
+          <input type="text" id="discordTag" required placeholder="مثال: rv_user" />
+        </div>
+
+        <div class="field">
+          <label for="applicantAge">العمر</label>
+          <input type="number" id="applicantAge" min="13" max="99" required placeholder="مثال: 18" />
+        </div>
+
+        <div class="field">
+          <label for="sectorSelect">القطاع المطلوب</label>
+          <select id="sectorSelect" required></select>
+        </div>
+
+        <div class="field full">
+          <label for="experienceNote">نبذة عن خبرتك في الرول بلاي</label>
+          <textarea id="experienceNote" required placeholder="اذكر خبرتك السابقة ولماذا اخترت هذا القطاع..."></textarea>
+        </div>
+
+        <div class="field full">
+          <button type="submit" class="btn btn-primary" style="width: fit-content;">إرسال التقديم</button>
+        </div>
+      </form>
+      <div id="formFeedback" class="msg-feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    رفايف سيتي (Revive City) — جميع الحقوق محفوظة.
+  </footer>
+
+  <!-- نافذة لوحة MOD -->
+  <div class="modal-backdrop" id="modModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>لوحة تحكم الإدارة (MOD)</h3>
+        <button type="button" class="btn" id="closeModBtn">إغلاق</button>
+      </div>
+
+      <!-- تسجيل الدخول -->
+      <div id="modLoginView" class="mod-block">
+        <h4>تسجيل الدخول إلى لوحة MOD</h4>
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="modPasswordInput">رمز المرور</label>
+          <input type="password" id="modPasswordInput" placeholder="أدخل رمز المرور" />
+        </div>
+        <button type="button" class="btn btn-primary" id="modLoginBtn">دخول</button>
+        <div id="modLoginError" class="msg-feedback" style="color: #fca5a5;"></div>
+      </div>
+
+      <!-- محتوى لوحة التحكم بعد الدخول -->
+      <div id="modDashboardView" style="display:none;">
+        <!-- التحكم بحالة القطاعات -->
+        <div class="mod-block">
+          <h4>حالة التقديم في القطاعات</h4>
+          <div id="modSectorToggles"></div>
+        </div>
+
+        <!-- التحكم بشريط التنبيه والمؤقت -->
+        <div class="mod-block">
+          <h4>شريط التنبيه والمؤقت</h4>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="alertInput">نص التنبيه</label>
+              <input type="text" id="alertInput" placeholder="مثال: فتح التقديم على قطاع الشرطة لفترة محدودة" />
+            </div>
+            <div class="field">
+              <label for="timerMinutesInput">مدة المؤقت (بالدقائق - 0 لإلغاء المؤقت)</label>
+              <input type="number" id="timerMinutesInput" min="0" max="1440" value="0" />
+            </div>
+            <div class="field" style="justify-content: flex-end;">
+              <label style="opacity: 0;">أزرار</label>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="saveAlertBtn">تفعيل التنبيه</button>
+                <button type="button" class="btn btn-danger" id="clearAlertBtn">إخفاء التنبيه</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تحديث رابط صورة الأفاتار -->
+        <div class="mod-block">
+          <h4>رابط صورة الأفاتار الدائري (Rv)</h4>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="avatarUrlInput">مسار أو رابط الصورة المباشر</label>
+              <input type="text" id="avatarUrlInput" placeholder="rv-avatar.jpg أو https://..." />
+            </div>
+            <div class="field full">
+              <button type="button" class="btn btn-primary" style="width: fit-content;" id="saveAvatarBtn">تحديث صورة الأفاتار</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- التقديمات المسجلة محلياً -->
+        <div class="mod-block">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <h4 style="margin: 0;">التقديمات المسجلة (<span id="appsCount">0</span>)</h4>
+            <button type="button" class="btn btn-danger" id="clearAppsBtn">مسح التقديمات</button>
+          </div>
+          <div id="appsList" class="apps-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MOD_PASS = "Sa654123";
+    const STORAGE_KEY = "revive_city_state_v1";
+
+    const DEFAULT_SECTORS = [
+      {
+        id: "justice",
+        name: "قطاع العدل",
+        description: "تطبيق الأنظمة، إدارة الجلسات القضائية، النظر في القضايا والبلاغات، وضمان نزاهة الإجراءات القانونية داخل المدينة.",
+        open: true
+      },
+      {
+        id: "police",
+        name: "قطاع الشرطة",
+        description: "حفظ الأمن العام، الدوريات الميدانية، التحقيق الجنائي، الاستجابة للبلاغات الطارئة، والتعامل مع العمليات الأمنية.",
+        open: true
+      },
+      {
+        id: "health",
+        name: "قطاع الصحة",
+        description: "الإسعاف والطوارئ، الرعاية الطبية في المستشفيات، الاستجابة للحوادث والإصابات، وتقديم الدعم الصحي للمواطنين.",
+        open: true
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      sectors: DEFAULT_SECTORS,
+      avatarUrl: "rv-avatar.jpg",
+      alert: {
+        active: false,
+        text: "",
+        expiresAt: null
+      },
+      applications: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          sectors: Array.isArray(parsed.sectors) && parsed.sectors.length ? parsed.sectors : structuredClone(DEFAULT_SECTORS),
+          avatarUrl: parsed.avatarUrl || "rv-avatar.jpg",
+          alert: parsed.alert || { active: false, text: "", expiresAt: null },
+          applications: Array.isArray(parsed.applications) ? parsed.applications : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let isModAuthenticated = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
+    }
+
+    function applyAvatar() {
+      document.querySelectorAll(".rv-avatar-img").forEach((img) => {
+        img.src = state.avatarUrl || "rv-avatar.jpg";
+      });
+    }
+
+    function renderSectors() {
+      const grid = document.getElementById("sectorsGrid");
+      const select = document.getElementById("sectorSelect");
+      const currentSelected = select.value;
+
+      grid.innerHTML = "";
+      select.innerHTML = "";
+
+      state.sectors.forEach((sec) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <h3>${escapeHtml(sec.name)}</h3>
+              <span class="status-pill ${sec.open ? "status-open" : "status-closed"}">
+                ${sec.open ? "التقديم مفتوح" : "التقديم مغلق"}
+              </span>
+            </div>
+            <p>${escapeHtml(sec.description)}</p>
+          </div>
+          <div>
+            <button type="button" class="btn ${sec.open ? "btn-primary" : ""}" ${sec.open ? "" : "disabled"} data-select-sector="${escapeHtml(sec.name)}">
+              ${sec.open ? "التقديم على القطاع" : "مغلق حالياً"}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = sec.name;
+        opt.textContent = `${sec.name} (${sec.open ? "مفتوح" : "مغلق"})`;
+        opt.disabled = !sec.open;
+        select.appendChild(opt);
+      });
+
+      if (currentSelected) {
+        const matchingOpt = Array.from(select.options).find((o) => o.value === currentSelected && !o.disabled);
+        if (matchingOpt) select.value = currentSelected;
+      }
+      const firstOpen = Array.from(select.options).find((o) => !o.disabled);
+      if (firstOpen && select.options[select.selectedIndex]?.disabled) {
+        select.value = firstOpen.value;
+      }
+
+      grid.querySelectorAll("[data-select-sector]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetName = btn.getAttribute("data-select-sector");
+          select.value = targetName;
+          document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("applicantName").focus();
+        });
+      });
+    }
+
+    function updateAlertBanner() {
+      const banner = document.getElementById("alertBanner");
+      const textEl = document.getElementById("alertText");
+      const timerEl = document.getElementById("alertTimer");
+
+      if (!state.alert || !state.alert.active || !state.alert.text) {
+        banner.style.display = "none";
+        return;
+      }
+
+      let remainingText = "";
+      if (state.alert.expiresAt) {
+        const diffMs = state.alert.expiresAt - Date.now();
+        if (diffMs <= 0) {
+          state.alert.active = false;
+          state.alert.expiresAt = null;
+          saveState();
+          banner.style.display = "none";
+          return;
+        }
+        const totalSec = Math.floor(diffMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        remainingText = `الوقت المتبقي: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      textEl.textContent = state.alert.text;
+      banner.style.display = "block";
+
+      if (remainingText) {
+        timerEl.style.display = "inline-block";
+        timerEl.textContent = remainingText;
+      } else {
+        timerEl.style.display = "none";
+      }
+    }
+
+    function renderModDashboard() {
+      const togglesWrap = document.getElementById("modSectorToggles");
+      togglesWrap.innerHTML = "";
+
+      state.sectors.forEach((sec, idx) => {
+        const row = document.createElement("div");
+        row.className = "toggle-row";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(sec.name)}</strong>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">الحالة الحالية: ${sec.open ? "مفتوح" : "مغلق"}</div>
+          </div>
+          <button type="button" class="btn ${sec.open ? "btn-danger" : "btn-primary"}" data-toggle-idx="${idx}">
+            ${sec.open ? "إغلاق التقديم" : "فتح التقديم"}
+          </button>
+        `;
+        togglesWrap.appendChild(row);
+      });
+
+      togglesWrap.querySelectorAll("[data-toggle-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-toggle-idx"));
+          state.sectors[i].open = !state.sectors[i].open;
+          saveState();
+          renderSectors();
+          renderModDashboard();
+        });
+      });
+
+      document.getElementById("alertInput").value = state.alert.text || "";
+      document.getElementById("avatarUrlInput").value = state.avatarUrl || "rv-avatar.jpg";
+
+      const appsList = document.getElementById("appsList");
+      const appsCount = document.getElementById("appsCount");
+      appsCount.textContent = String(state.applications.length);
+
+      if (!state.applications.length) {
+        appsList.innerHTML = `<div style="color: var(--text-muted); font-size: 0.9rem;">لا توجد تقديمات مسجلة حتى الآن.</div>`;
+        return;
+      }
+
+      appsList.innerHTML = state.applications
+        .slice()
+        .reverse()
+        .map((app) => `
+          <div class="app-item">
+            <div><strong>${escapeHtml(app.name)}</strong> — <span style="color: var(--accent-strong);">${escapeHtml(app.sector)}</span></div>
+            <div style="margin-top: 6px;">${escapeHtml(app.note)}</div>
+            <div class="app-meta">ديسكورد: ${escapeHtml(app.discord)} | العمر: ${escapeHtml(app.age)} | ${escapeHtml(app.createdAt)}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    // إرسال التقديم
+    document.getElementById("applicationForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById("formFeedback");
+      const sectorName = document.getElementById("sectorSelect").value;
+      const sectorObj = state.sectors.find((s) => s.name === sectorName);
+
+      if (!sectorObj || !sectorObj.open) {
+        feedback.style.color = "#fca5a5";
+        feedback.textContent = "عذراً، التقديم على هذا القطاع مغلق حالياً.";
+        return;
+      }
+
+      const entry = {
+        name: document.getElementById("applicantName").value.trim(),
+        discord: document.getElementById("discordTag").value.trim(),
+        age: document.getElementById("applicantAge").value.trim(),
+        sector: sectorName,
+        note: document.getElementById("experienceNote").value.trim(),
+        createdAt: new Date().toLocaleString("ar-SA")
+      };
+
+      state.applications.push(entry);
+      saveState();
+
+      e.target.reset();
+      renderSectors();
+      if (isModAuthenticated) renderModDashboard();
+
+      feedback.style.color = "#86efac";
+      feedback.textContent = "تم إرسال طلب التقديم بنجاح.";
+    });
+
+    // نافذة MOD
+    const modModal = document.getElementById("modModal");
+    document.getElementById("openModBtn").addEventListener("click", () => {
+      modModal.classList.add("show");
+      document.getElementById("modLoginView").style.display = isModAuthenticated ? "none" : "block";
+      document.getElementById("modDashboardView").style.display = isModAuthenticated ? "block" : "none";
+      if (isModAuthenticated) renderModDashboard();
+    });
+
+    document.getElementById("closeModBtn").addEventListener("click", () => {
+      modModal.classList.remove("show");
+    });
+
+    modModal.addEventListener("click", (e) => {
+      if (e.target === modModal) modModal.classList.remove("show");
+    });
+
+    document.getElementById("modLoginBtn").addEventListener("click", () => {
+      const pass = document.getElementById("modPasswordInput").value;
+      const err = document.getElementById("modLoginError");
+      if (pass === MOD_PASS) {
+        isModAuthenticated = true;
+        err.textContent = "";
+        document.getElementById("modPasswordInput").value = "";
+        document.getElementById("modLoginView").style.display = "none";
+        document.getElementById("modDashboardView").style.display = "block";
+        renderModDashboard();
+      } else {
+        err.textContent = "رمز المرور غير صحيح.";
+      }
+    });
+
+    document.getElementById("saveAlertBtn").addEventListener("click", () => {
+      const txt = document.getElementById("alertInput").value.trim();
+      const mins = Math.max(0, Number(document.getElementById("timerMinutesInput").value || 0));
+      if (!txt) return;
+
+      state.alert = {
+        active: true,
+        text: txt,
+        expiresAt: mins > 0 ? Date.now() + mins * 60 * 1000 : null
+      };
+      saveState();
+      updateAlertBanner();
+    });
+
+    document.getElementById("clearAlertBtn").addEventListener("click", () => {
+      state.alert = { active: false, text: "", expiresAt: null };
+      document.getElementById("alertInput").value = "";
+      document.getElementById("timerMinutesInput").value = "0";
+      saveState();
+      updateAlertBanner();
+    });
+
+    document.getElementById("saveAvatarBtn").addEventListener("click", () => {
+      const newUrl = document.getElementById("avatarUrlInput").value.trim();
+      if (!newUrl) return;
+      state.avatarUrl = newUrl;
+      saveState();
+      applyAvatar();
+    });
+
+    document.getElementById("clearAppsBtn").addEventListener("click", () => {
+      state.applications = [];
+      saveState();
+      renderModDashboard();
+    });
+
+    // تهيئة أولية وتحديث المؤقت كل ثانية
+    applyAvatar();
+    renderSectors();
+    updateAlertBanner();
+    setInterval(updateAlertBanner, 1000);
+  </script>
+</body>
+</html>
