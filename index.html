@@ -11,8 +11,8 @@
     :root {
       --bg-dark: #140b24;
       --bg-mid: #28134a;
-      --card-bg: rgba(45, 22, 82, 0.78);
-      --card-border: rgba(216, 180, 254, 0.22);
+      --card-bg: rgba(45, 22, 82, 0.82);
+      --card-border: rgba(216, 180, 254, 0.24);
       --text-main: #f5f3ff;
       --text-muted: #c4b5fd;
       --accent: #a855f7;
@@ -48,7 +48,8 @@
 
     button,
     input,
-    select {
+    select,
+    textarea {
       font-family: inherit;
     }
 
@@ -64,7 +65,7 @@
       position: sticky;
       top: 0;
       z-index: 70;
-      background: rgba(20, 11, 36, 0.9);
+      background: rgba(20, 11, 36, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--card-border);
     }
@@ -74,15 +75,44 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 14px 0;
+      padding: 12px 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1.5px solid var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--accent-strong);
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       color: var(--accent-strong);
     }
 
@@ -95,8 +125,8 @@
     }
 
     .menu-btn {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -164,9 +194,9 @@
       border-color: var(--card-border);
     }
 
-    /* Main Menu / Entry Hero */
+    /* Main Menu Alone on Entry */
     .entry-hero {
-      min-height: calc(100vh - 74px);
+      min-height: calc(100vh - 72px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -189,7 +219,7 @@
     }
 
     .entry-hero h1 {
-      font-size: clamp(2rem, 5.2vw, 3.25rem);
+      font-size: clamp(2.1rem, 5.4vw, 3.35rem);
       font-weight: 800;
       margin-bottom: 14px;
       color: #ffffff;
@@ -257,7 +287,7 @@
     }
 
     section {
-      padding: 46px 0;
+      padding: 48px 0;
     }
 
     .section-top {
@@ -265,7 +295,7 @@
     }
 
     .section-title {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 800;
       margin-bottom: 4px;
       color: #ffffff;
@@ -273,58 +303,59 @@
 
     .section-sub {
       color: var(--text-muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
-    .grid-3 {
+    /* Owners: Large Cards, 2 Side by Side */
+    .owners-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .card {
+    .owner-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      min-height: 210px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
     }
 
-    /* Owner Card with Crown & Box */
     .owner-box {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      padding: 10px 20px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 2px solid rgba(251, 191, 36, 0.65);
       color: var(--gold);
       font-weight: 800;
-      font-size: 0.82rem;
-      align-self: flex-start;
+      font-size: 0.95rem;
     }
 
     .owner-crown {
-      font-size: 1.05rem;
+      font-size: 1.35rem;
       line-height: 1;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
+    .owner-card h3 {
+      font-size: 1.65rem;
       font-weight: 800;
       color: #ffffff;
-      margin-top: 2px;
-      margin-bottom: 4px;
+      line-height: 1.3;
     }
 
-    .card p {
+    .owner-card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 1.02rem;
     }
 
     /* Rules */
@@ -391,7 +422,37 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    /* Applications */
+    /* Applications (Single Unified Link + In-Page View) */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
     .app-status {
       font-size: 0.8rem;
       font-weight: 700;
@@ -413,21 +474,34 @@
       border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
-    .app-link-box {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
+    .app-embed-box {
+      display: none;
+      margin-top: 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
     }
 
-    .app-link-box input {
-      flex: 1;
-      background: var(--bg-dark);
+    .app-embed-box.active {
+      display: block;
+    }
+
+    .app-embed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .app-frame {
+      width: 100%;
+      min-height: 460px;
       border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      outline: none;
+      border-radius: 12px;
+      background: #140b24;
     }
 
     /* Bottom Mod Trigger */
@@ -598,6 +672,20 @@
     }
 
     @media (max-width: 640px) {
+      .owners-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .owner-card {
+        padding: 20px 12px;
+        min-height: 170px;
+      }
+
+      .owner-card h3 {
+        font-size: 1.25rem;
+      }
+
       .rule-item {
         flex-wrap: wrap;
       }
@@ -611,10 +699,13 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#main-menu" class="brand">
-        <span class="status-dot"></span>
-        <span>رفايف سيتي | Revive City</span>
-      </a>
+      <div class="header-right">
+        <div id="siteAvatarBox" class="avatar-box" title="أفاتار رفايف سيتي">RC</div>
+        <a href="#main-menu" class="brand">
+          <span class="status-dot"></span>
+          <span>رفايف سيتي | Revive City</span>
+        </a>
+      </div>
       <button type="button" id="openDrawerBtn" class="menu-btn" aria-label="فتح القائمة">☰</button>
     </div>
   </header>
@@ -625,33 +716,33 @@
       <strong>أقسام رفايف سيتي</strong>
       <button type="button" id="closeDrawerBtn" class="btn btn-secondary btn-sm">✕</button>
     </div>
-    <a href="#main-menu" class="drawer-link">القائمة الأساسية</a>
+    <a href="#main-menu" class="drawer-link">القائمة الرئيسية</a>
     <a href="#owners" class="drawer-link">الأونرات</a>
     <a href="#rules" class="drawer-link">القوانين</a>
     <a href="#applications" class="drawer-link">التقديمات</a>
   </aside>
 
   <main>
-    <!-- القائمة الأساسية (الواجهة الرئيسية / الدخولية) -->
+    <!-- القائمة الرئيسية لحالها أول ما تدخل -->
     <section id="main-menu" class="entry-hero">
       <div class="container">
-        <div class="badge">Revive City • القائمة الأساسية</div>
+        <div class="badge">Revive City • القائمة الرئيسية</div>
         <h1>رفايف سيتي للحياة الواقعية رول بلاي</h1>
         <p>
-          مرحباً بك في رفايف سيتي للحياة الواقعية رول بلاي؛ افتح القائمة من الثلاث خطوط للانتقال بين الأقسام والتقديمات.
+          مرحباً بك في رفايف سيتي للحياة الواقعية رول بلاي؛ افتح القائمة من الثلاث خطوط للانتقال إلى القوانين والتقديمات والأونرات.
         </p>
         <button type="button" id="heroMenuBtn" class="btn btn-primary">فتح القائمة ☰</button>
       </div>
     </section>
 
-    <!-- الأونرات -->
+    <!-- الأونرات (مربعات كبيرة، كل اثنين جنب بعض، تاج ومربع فوق الاسم) -->
     <section id="owners">
       <div class="container">
         <div class="section-top">
           <h2 class="section-title">الأونرات</h2>
           <p class="section-sub">فريق أونرات رفايف سيتي</p>
         </div>
-        <div id="ownersGrid" class="grid-3"></div>
+        <div id="ownersGrid" class="owners-grid"></div>
       </div>
     </section>
 
@@ -666,14 +757,23 @@
       </div>
     </section>
 
-    <!-- التقديمات -->
+    <!-- التقديمات (رابط واحد موحد يفتح داخل الصفحة بدون انتقال لرابط خارجي) -->
     <section id="applications">
       <div class="container">
         <div class="section-top">
           <h2 class="section-title">التقديمات</h2>
-          <p class="section-sub">اختر القطاع المناسب واطّلع على شرحه قبل التقديم</p>
+          <p class="section-sub">اختر القطاع المناسب وافتح نموذج التقديم مباشرة داخل الموقع</p>
         </div>
         <div id="appsGrid" class="grid-3"></div>
+
+        <div id="appEmbedBox" class="app-embed-box">
+          <div class="app-embed-top">
+            <strong id="appEmbedTitle">نموذج التقديم</strong>
+            <button type="button" id="closeAppEmbedBtn" class="btn btn-secondary btn-sm">إغلاق</button>
+          </div>
+          <div id="appEmbedNotice" class="section-sub" style="margin-bottom: 10px;"></div>
+          <iframe id="appEmbedFrame" class="app-frame" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
       </div>
     </section>
 
@@ -701,7 +801,7 @@
           <div class="mod-head">
             <div>
               <strong>قائمة المود المنظمة</strong>
-              <p class="section-sub">إدارة الأونرات، القوانين، وفتح/قفل التقديمات</p>
+              <p class="section-sub">إدارة الأونرات، القوانين، التقديمات، والأفاتار</p>
             </div>
             <button type="button" id="lockModBtn" class="btn btn-secondary btn-sm">إغلاق القائمة</button>
           </div>
@@ -710,6 +810,7 @@
             <button type="button" class="mod-tab active" data-tab="owners">إدارة الأونرات</button>
             <button type="button" class="mod-tab" data-tab="rules">إدارة القوانين</button>
             <button type="button" class="mod-tab" data-tab="apps">التقديمات</button>
+            <button type="button" class="mod-tab" data-tab="avatar">الأفاتار</button>
           </div>
 
           <!-- إدارة الأونرات -->
@@ -775,13 +876,46 @@
             <div id="modRulesList" class="mod-list"></div>
           </div>
 
-          <!-- فتح وقفل التقديمات -->
+          <!-- فتح وقفل التقديمات + الرابط الواحد -->
           <div id="modAppsSection" class="mod-section">
             <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
-              <strong>فتح وقفل التقديمات</strong>
+              <strong>الرابط الموحد وحالة التقديمات</strong>
               <button type="button" id="resetAppsBtn" class="btn btn-warn btn-sm">استعادة التقديمات</button>
             </div>
+
+            <div class="mod-form">
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="unifiedAppUrlInput">رابط التقديم الموحد (يفتح داخل الصفحة)</label>
+                <div class="card-actions">
+                  <input type="url" id="unifiedAppUrlInput" placeholder="https://..." style="flex: 1; min-width: 200px;" />
+                  <button type="button" id="saveUnifiedAppUrlBtn" class="btn btn-primary btn-sm">حفظ الرابط</button>
+                </div>
+              </div>
+            </div>
+
             <div id="modAppsList" class="mod-list"></div>
+          </div>
+
+          <!-- إضافة وتعديل الأفاتار -->
+          <div id="modAvatarSection" class="mod-section">
+            <div class="mod-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
+              <strong>إضافة أو تعديل الأفاتار (فوق القائمة الرئيسية ويمين الثلاث خطوط)</strong>
+              <button type="button" id="resetAvatarBtn" class="btn btn-warn btn-sm">إزالة الأفاتار</button>
+            </div>
+
+            <div class="mod-form">
+              <div class="field">
+                <label for="avatarUrlInput">رابط صورة الأفاتار</label>
+                <input type="url" id="avatarUrlInput" placeholder="https://example.com/avatar.png" />
+              </div>
+              <div class="field">
+                <label for="avatarFileInput">أو اختر صورة من جهازك</label>
+                <input type="file" id="avatarFileInput" accept="image/*" />
+              </div>
+              <div class="field" style="justify-content: flex-end;">
+                <button type="button" id="saveAvatarUrlBtn" class="btn btn-primary btn-sm">حفظ رابط الأفاتار</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -796,9 +930,11 @@
 
   <script>
     const MOD_CODE = "Sa654123";
-    const OWNERS_KEY = "revive_city_owners_v5";
-    const RULES_KEY = "revive_city_rules_v5";
-    const APPS_KEY = "revive_city_apps_v5";
+    const OWNERS_KEY = "revive_city_owners_v6";
+    const RULES_KEY = "revive_city_rules_v6";
+    const APPS_KEY = "revive_city_apps_v6";
+    const UNIFIED_URL_KEY = "revive_city_unified_app_url_v6";
+    const AVATAR_KEY = "revive_city_avatar_v6";
 
     const defaultOwners = [
       { name: "شقى", desc: "أونر رفايف سيتي" },
@@ -832,20 +968,17 @@
       {
         title: "تقديم قطاع العدل",
         desc: "ينظم القضايا والمحاكمات ويحفظ الحقوق بالعدل والنظام.",
-        open: true,
-        url: ""
+        open: true
       },
       {
         title: "تقديم قطاع الشرطة",
         desc: "تحمي المدينة وتكافح الجريمة وتحافظ على الأمن والنظام.",
-        open: true,
-        url: ""
+        open: true
       },
       {
         title: "تقديم قطاع الصحة",
         desc: "تباشر الإصابات والحالات الطارئة وتقدم الإسعاف والرعاية الطبية.",
-        open: true,
-        url: ""
+        open: true
       }
     ];
 
@@ -867,6 +1000,58 @@
     let owners = loadList(OWNERS_KEY, defaultOwners);
     let rules = loadList(RULES_KEY, defaultRules);
     let apps = loadList(APPS_KEY, defaultApps);
+    let unifiedAppUrl = localStorage.getItem(UNIFIED_URL_KEY) || "";
+    let avatarSrc = localStorage.getItem(AVATAR_KEY) || "";
+
+    /* Avatar */
+    const siteAvatarBox = document.getElementById("siteAvatarBox");
+    const avatarUrlInput = document.getElementById("avatarUrlInput");
+    const avatarFileInput = document.getElementById("avatarFileInput");
+    const saveAvatarUrlBtn = document.getElementById("saveAvatarUrlBtn");
+    const resetAvatarBtn = document.getElementById("resetAvatarBtn");
+
+    function renderAvatar() {
+      if (avatarSrc) {
+        siteAvatarBox.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="أفاتار" />`;
+      } else {
+        siteAvatarBox.textContent = "RC";
+      }
+      if (avatarSrc && !avatarSrc.startsWith("data:")) {
+        avatarUrlInput.value = avatarSrc;
+      } else if (!avatarSrc) {
+        avatarUrlInput.value = "";
+      }
+    }
+
+    saveAvatarUrlBtn.addEventListener("click", () => {
+      let val = avatarUrlInput.value.trim();
+      if (!val) return;
+      if (!/^https?:\/\//i.test(val)) {
+        val = "https://" + val;
+      }
+      avatarSrc = val;
+      localStorage.setItem(AVATAR_KEY, avatarSrc);
+      renderAvatar();
+    });
+
+    avatarFileInput.addEventListener("change", () => {
+      const file = avatarFileInput.files && avatarFileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarSrc = String(reader.result || "");
+        localStorage.setItem(AVATAR_KEY, avatarSrc);
+        renderAvatar();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetAvatarBtn.addEventListener("click", () => {
+      avatarSrc = "";
+      localStorage.removeItem(AVATAR_KEY);
+      avatarFileInput.value = "";
+      renderAvatar();
+    });
 
     /* Drawer */
     const navDrawer = document.getElementById("navDrawer");
@@ -935,17 +1120,20 @@
 
     /* Mod Tabs */
     const modTabs = document.querySelectorAll(".mod-tab");
-    const modOwnersSection = document.getElementById("modOwnersSection");
-    const modRulesSection = document.getElementById("modRulesSection");
-    const modAppsSection = document.getElementById("modAppsSection");
+    const modSections = {
+      owners: document.getElementById("modOwnersSection"),
+      rules: document.getElementById("modRulesSection"),
+      apps: document.getElementById("modAppsSection"),
+      avatar: document.getElementById("modAvatarSection")
+    };
 
     modTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const target = tab.dataset.tab;
         modTabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
-        modOwnersSection.classList.toggle("active", target === "owners");
-        modRulesSection.classList.toggle("active", target === "rules");
-        modAppsSection.classList.toggle("active", target === "apps");
+        Object.keys(modSections).forEach((key) => {
+          modSections[key].classList.toggle("active", key === target);
+        });
       });
     });
 
@@ -968,15 +1156,13 @@
 
     function renderOwners() {
       ownersGrid.innerHTML = owners.map((item) => `
-        <div class="card">
-          <div>
-            <div class="owner-box">
-              <span class="owner-crown">👑</span>
-              <span>أونر</span>
-            </div>
-            <h3>${escapeHtml(item.name)}</h3>
-            <p>${escapeHtml(item.desc)}</p>
+        <div class="owner-card">
+          <div class="owner-box">
+            <span class="owner-crown">👑</span>
+            <span>أونر</span>
           </div>
+          <h3>${escapeHtml(item.name)}</h3>
+          <p>${escapeHtml(item.desc)}</p>
         </div>
       `).join("");
 
@@ -1143,12 +1329,21 @@
       renderRules();
     });
 
-    /* Applications Open/Close & Links */
+    /* Applications (Single Unified Link + In-Page View) */
     const appsGrid = document.getElementById("appsGrid");
     const modAppsList = document.getElementById("modAppsList");
+    const unifiedAppUrlInput = document.getElementById("unifiedAppUrlInput");
+    const saveUnifiedAppUrlBtn = document.getElementById("saveUnifiedAppUrlBtn");
     const resetAppsBtn = document.getElementById("resetAppsBtn");
+    const appEmbedBox = document.getElementById("appEmbedBox");
+    const appEmbedTitle = document.getElementById("appEmbedTitle");
+    const appEmbedNotice = document.getElementById("appEmbedNotice");
+    const appEmbedFrame = document.getElementById("appEmbedFrame");
+    const closeAppEmbedBtn = document.getElementById("closeAppEmbedBtn");
 
     function renderApps() {
+      unifiedAppUrlInput.value = unifiedAppUrl;
+
       appsGrid.innerHTML = apps.map((app, idx) => {
         const statusClass = app.open ? "status-open" : "status-closed";
         const statusText = app.open ? "التقديم مفتوح" : "التقديم مقفل";
@@ -1159,21 +1354,14 @@
               <h3>${escapeHtml(app.title)}</h3>
               <p>${escapeHtml(app.desc)}</p>
             </div>
-            <div class="app-link-box">
-              <input
-                type="url"
-                id="app-url-${idx}"
-                value="${escapeHtml(app.url || "")}"
-                placeholder="https://..."
-                ${app.open ? "" : "disabled"}
-              />
+            <div>
               <button
                 type="button"
                 class="btn ${app.open ? "btn-primary" : "btn-secondary"} btn-sm"
-                onclick="openApp(${idx})"
+                onclick="openInPageApp(${idx})"
                 ${app.open ? "" : "disabled"}
               >
-                ${app.open ? "فتح" : "مقفل"}
+                ${app.open ? "دخول التقديم" : "مقفل"}
               </button>
             </div>
           </div>
@@ -1184,17 +1372,9 @@
         <div class="mod-row">
           <div class="mod-row-info">
             <strong>${escapeHtml(app.title)} — ${app.open ? "مفتوح" : "مقفل"}</strong>
-            <span>${escapeHtml(app.url || "لا يوجد رابط محدد")}</span>
+            <span>${escapeHtml(app.desc)}</span>
           </div>
-          <div class="card-actions" style="flex: 1; justify-content: flex-end; min-width: 240px;">
-            <input
-              type="url"
-              id="mod-app-url-${idx}"
-              value="${escapeHtml(app.url || "")}"
-              placeholder="رابط التقديم https://..."
-              style="flex: 1; min-width: 150px; background: var(--bg-dark); border: 1px solid var(--card-border); color: var(--text-main); padding: 7px 10px; border-radius: 8px; font-size: 0.82rem;"
-            />
-            <button type="button" class="btn btn-secondary btn-sm" onclick="saveAppUrl(${idx})">حفظ الرابط</button>
+          <div class="card-actions">
             <button
               type="button"
               class="btn ${app.open ? "btn-danger" : "btn-ok"} btn-sm"
@@ -1207,6 +1387,16 @@
       `).join("");
     }
 
+    saveUnifiedAppUrlBtn.addEventListener("click", () => {
+      let val = unifiedAppUrlInput.value.trim();
+      if (val && !/^https?:\/\//i.test(val)) {
+        val = "https://" + val;
+      }
+      unifiedAppUrl = val;
+      localStorage.setItem(UNIFIED_URL_KEY, unifiedAppUrl);
+      unifiedAppUrlInput.value = unifiedAppUrl;
+    });
+
     window.toggleAppOpen = function(index) {
       if (!apps[index]) return;
       apps[index].open = !apps[index].open;
@@ -1214,34 +1404,27 @@
       renderApps();
     };
 
-    window.saveAppUrl = function(index) {
-      const input = document.getElementById(`mod-app-url-${index}`);
-      if (!input || !apps[index]) return;
-      let val = input.value.trim();
-      if (val && !/^https?:\/\//i.test(val)) {
-        val = "https://" + val;
-      }
-      apps[index].url = val;
-      saveList(APPS_KEY, apps);
-      renderApps();
-    };
-
-    window.openApp = function(index) {
+    window.openInPageApp = function(index) {
       const app = apps[index];
       if (!app || !app.open) return;
-      const input = document.getElementById(`app-url-${index}`);
-      let url = (input ? input.value.trim() : "") || (app.url || "").trim();
-      if (!url) {
-        if (input) input.focus();
-        return;
+      appEmbedTitle.textContent = app.title;
+      appEmbedBox.classList.add("active");
+      if (unifiedAppUrl) {
+        appEmbedNotice.textContent = "نموذج التقديم الموحد داخل الصفحة:";
+        appEmbedFrame.style.display = "block";
+        appEmbedFrame.src = unifiedAppUrl;
+      } else {
+        appEmbedNotice.textContent = "لم يتم ضبط الرابط الموحد بعد من قائمة المود.";
+        appEmbedFrame.style.display = "none";
+        appEmbedFrame.removeAttribute("src");
       }
-      if (!/^https?:\/\//i.test(url)) {
-        url = "https://" + url;
-      }
-      app.url = url;
-      saveList(APPS_KEY, apps);
-      window.open(url, "_blank", "noopener,noreferrer");
+      appEmbedBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
+
+    closeAppEmbedBtn.addEventListener("click", () => {
+      appEmbedBox.classList.remove("active");
+      appEmbedFrame.removeAttribute("src");
+    });
 
     resetAppsBtn.addEventListener("click", () => {
       apps = defaultApps.map((x) => ({ ...x }));
@@ -1249,6 +1432,7 @@
       renderApps();
     });
 
+    renderAvatar();
     renderOwners();
     renderRules();
     renderApps();
