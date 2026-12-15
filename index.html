@@ -269,26 +269,39 @@
     }
 
     .server-avatar-wrap {
-      width: 176px;
-      height: 176px;
+      width: 174px;
+      height: 174px;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #c084fc, #9b4dff, #6d28d9);
+      box-shadow:
+        0 18px 44px rgba(4, 2, 10, 0.78),
+        0 0 36px rgba(155, 77, 255, 0.36);
       margin-bottom: 22px;
       overflow: hidden;
       display: grid;
       place-items: center;
-      background: transparent;
-      box-shadow:
-        0 18px 46px rgba(4, 2, 10, 0.78),
-        0 0 38px rgba(155, 77, 255, 0.34);
+    }
+
+    .server-avatar-clip {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #090612;
+      display: grid;
+      place-items: center;
     }
 
     .server-avatar {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center center;
+      transform: scale(1.08);
+      transform-origin: center center;
       display: block;
     }
 
@@ -774,8 +787,8 @@
       }
 
       .server-avatar-wrap {
-        width: 160px;
-        height: 160px;
+        width: 158px;
+        height: 158px;
       }
 
       .home-view h1 {
@@ -849,12 +862,14 @@
     <section class="view-panel active" id="view-home" aria-label="القائمة الرئيسية">
       <div class="home-view">
         <div class="server-avatar-wrap">
-          <img
-            id="serverAvatarImg"
-            class="server-avatar"
-            src="https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0455.png"
-            alt="شعار سيرفر Revive City"
-          />
+          <div class="server-avatar-clip">
+            <img
+              id="serverAvatarImg"
+              class="server-avatar"
+              src="https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0458.jpeg"
+              alt="شعار سيرفر Revive City"
+            />
+          </div>
         </div>
 
         <div class="hero-badge">Revive City Roleplay</div>
@@ -962,7 +977,7 @@
 
   <script>
     const SERVER_AVATAR_URL =
-      "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0455.png";
+      "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0458.jpeg";
 
     const ownersData = [
       {
