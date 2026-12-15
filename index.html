@@ -285,13 +285,23 @@
       place-items: center;
     }
 
-    .server-avatar {
+    .server-avatar-clip {
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      overflow: hidden;
+      background: #090612;
+      display: grid;
+      place-items: center;
+    }
+
+    .server-avatar {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center center;
-      background: #090612;
+      transform: scale(1.42) translateY(1%);
+      transform-origin: center center;
       display: block;
     }
 
@@ -852,12 +862,14 @@
     <section class="view-panel active" id="view-home" aria-label="القائمة الرئيسية">
       <div class="home-view">
         <div class="server-avatar-wrap">
-          <img
-            id="serverAvatarImg"
-            class="server-avatar"
-            src="https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0447.jpeg"
-            alt="شعار سيرفر Revive City"
-          />
+          <div class="server-avatar-clip">
+            <img
+              id="serverAvatarImg"
+              class="server-avatar"
+              src="https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0447.jpeg"
+              alt="شعار سيرفر Revive City"
+            />
+          </div>
         </div>
 
         <div class="hero-badge">Revive City Roleplay</div>
