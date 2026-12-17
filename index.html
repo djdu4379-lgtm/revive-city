@@ -229,6 +229,17 @@
       flex-shrink: 0;
     }
 
+    .discord-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      border: 1px solid rgba(184, 125, 255, 0.35);
+      flex-shrink: 0;
+    }
+
     /* Main Container */
     .container {
       max-width: 980px;
@@ -334,6 +345,14 @@
       margin-bottom: 24px;
     }
 
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
     .home-nav-btn {
       display: inline-flex;
       align-items: center;
@@ -354,6 +373,27 @@
       background: linear-gradient(135deg, rgba(155, 77, 255, 0.36), rgba(29, 20, 56, 0.98));
       border-color: var(--accent-light);
       box-shadow: 0 12px 30px rgba(155, 77, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .home-discord-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-light);
+      font-size: 0.98rem;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .home-discord-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-light);
       transform: translateY(-2px);
     }
 
@@ -849,6 +889,10 @@
         <span>التقديمات</span>
         <span class="status-pill">مقفل</span>
       </button>
+      <a id="drawerDiscordLink" class="drawer-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span>الدسكورد</span>
+        <span class="discord-pill">دخول</span>
+      </a>
       <button type="button" class="drawer-link" id="openStoreBtn">
         <span>المتجر</span>
         <span class="status-pill">مغلق حالياً</span>
@@ -878,10 +922,17 @@
           مجتمع رول بلاي يركز على جودة التقمص، احترام القوانين، وتجربة لعب متوازنة وممتعة لجميع اللاعبين.
         </p>
 
-        <button type="button" class="home-nav-btn" id="homeOpenMenuBtn">
-          <span>☰</span>
-          <span>قائمة الانتقال</span>
-        </button>
+        <div class="home-actions">
+          <button type="button" class="home-nav-btn" id="homeOpenMenuBtn">
+            <span>☰</span>
+            <span>قائمة الانتقال</span>
+          </button>
+
+          <a id="homeDiscordLink" class="home-discord-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span>الدسكورد</span>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -976,6 +1027,9 @@
   </footer>
 
   <script>
+    // عدّل رابط الدسكورد هنا متى ما تغير:
+    const DISCORD_INVITE_URL = "https://discord.gg/WGmx6Gr3k";
+
     const SERVER_AVATAR_URL =
       "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0458.jpeg";
 
@@ -988,7 +1042,7 @@
       },
       {
         name: "أحمد الغانمي",
-        roleLabel: "كو اونر",
+        roleLabel: "الاونر",
         desc: "مسوؤل عن الدسكورد بالكامل ومسوؤل الاداره",
         avatar: "https://raw.githubusercontent.com/djdu4379-lgtm/revive-city/main/IMG_0414.jpeg"
       }
@@ -1418,6 +1472,8 @@
     });
 
     // Init
+    document.getElementById("drawerDiscordLink").href = DISCORD_INVITE_URL;
+    document.getElementById("homeDiscordLink").href = DISCORD_INVITE_URL;
     document.getElementById("serverAvatarImg").src = SERVER_AVATAR_URL;
     document.getElementById("yearSpan").textContent = new Date().getFullYear();
     renderOwners();
