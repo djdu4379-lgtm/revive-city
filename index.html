@@ -229,17 +229,6 @@
       flex-shrink: 0;
     }
 
-    .discord-pill {
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-light);
-      border: 1px solid rgba(184, 125, 255, 0.35);
-      flex-shrink: 0;
-    }
-
     /* Main Container */
     .container {
       max-width: 980px;
@@ -894,10 +883,6 @@
         <span>التقديمات</span>
         <span class="status-pill">مقفل</span>
       </button>
-      <a id="drawerDiscordLink" class="drawer-link" href="#" target="_blank" rel="noopener noreferrer">
-        <span>روابط السيرفر</span>
-        <span class="discord-pill">دخول</span>
-      </a>
       <button type="button" class="drawer-link" id="openStoreBtn">
         <span>المتجر</span>
         <span class="status-pill">مغلق حالياً</span>
@@ -1478,7 +1463,6 @@
     });
 
     // Init
-    document.getElementById("drawerDiscordLink").href = DISCORD_INVITE_URL;
     document.getElementById("homeDiscordLink").href = DISCORD_INVITE_URL;
     document.getElementById("serverAvatarImg").src = SERVER_AVATAR_URL;
     document.getElementById("yearSpan").textContent = new Date().getFullYear();
